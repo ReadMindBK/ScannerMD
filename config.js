@@ -286,52 +286,47 @@ personajesES.forEach((nombre, i) => {
   }
 
   if (i === 21) {
-    objetivo.cover = "./assets/mito_book/CM_portada21.png";
-    objetivo.audio = "./assets/mito_book/CM_audio21.mp3";
-    objetivo.page = "./assets/mito_book/CM21.html";
-  }
-  if (i === 22) {
     objetivo.cover = "./assets/mito_book/CM_portada22.png";
-    objetivo.audio = "./assets/mito_book/CM_audio22.mp3";
+    objetivo.audio = "./assets/mito_book/CM_audio2.mp3";
     objetivo.page = "./assets/mito_book/CM22.html";
   }
-
-  if (i === 23) {
+  if (i === 22) {
     objetivo.cover = "./assets/mito_book/CM_portada23.png";
     objetivo.audio = "./assets/mito_book/CM_audio23.mp3";
     objetivo.page = "./assets/mito_book/CM23.html";
   }
-  if (i === 24) {
+
+  if (i === 23) {
     objetivo.cover = "./assets/mito_book/CM_portada24.png";
     objetivo.audio = "./assets/mito_book/CM_audio24.mp3";
     objetivo.page = "./assets/mito_book/CM24.html";
   }
-  if (i === 25) {
+  if (i === 24) {
     objetivo.cover = "./assets/mito_book/CM_portada25.png";
     objetivo.audio = "./assets/mito_book/CM_audio25.mp3";
     objetivo.page = "./assets/mito_book/CM25.html";
   }
-  if (i === 26) {
+  if (i === 25) {
     objetivo.cover = "./assets/mito_book/CM_portada26.png";
     objetivo.audio = "./assets/mito_book/CM_audio26.mp3";
     objetivo.page = "./assets/mito_book/CM26.html";
   }
-  if (i === 27) {
+  if (i === 26) {
     objetivo.cover = "./assets/mito_book/CM_portada27.png";
     objetivo.audio = "./assets/mito_book/CM_audio27.mp3";
     objetivo.page = "./assets/mito_book/CM27.html";
   }
-  if (i === 28) {
-    objetivo.cover = "./assets/mito_book/CM_portada288.png";
+  if (i === 27) {
+    objetivo.cover = "./assets/mito_book/CM_portada28.png";
     objetivo.audio = "./assets/mito_book/CM_audio28.mp3";
     objetivo.page = "./assets/mito_book/CM28.html";
   }
-  if (i === 29) {
+  if (i === 28) {
     objetivo.cover = "./assets/mito_book/CM_portada29.png";
     objetivo.audio = "./assets/mito_book/CM_audio29.mp3";
     objetivo.page = "./assets/mito_book/CM29.html";
   }
-  if (i === 30) {
+  if (i === 29) {
     objetivo.cover = "./assets/mito_book/CM_portada30.png";
     objetivo.audio = "./assets/mito_book/CM_audio30.mp3";
     objetivo.page = "./assets/mito_book/CM30.html";
