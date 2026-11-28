@@ -287,7 +287,7 @@ personajesES.forEach((nombre, i) => {
 
   if (i === 21) {
     objetivo.cover = "./assets/mito_book/CM_portada22.png";
-    objetivo.audio = "./assets/mito_book/CM_audio2.mp3";
+    objetivo.audio = "./assets/mito_book/CM_audio22.mp3";
     objetivo.page = "./assets/mito_book/CM22.html";
   }
   if (i === 22) {
