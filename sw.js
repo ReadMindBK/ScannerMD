@@ -1,107 +1,268 @@
-Proximamente/* ================================================================
+
+/* ================================================================
    SERVICE WORKER READMIND
-   Versión nueva para invalidar la caché anterior.
-   config.js y los archivos .mind usan red primero, para que al
-   publicar nuevos libros no quede una lista vieja en el celular.
+   Descarga automática por libro y funcionamiento sin conexión.
    ================================================================ */
-const CACHE_NAME = "readmind-scanner-books-v10";
+
+const CACHE_NAME = "readmind-scanner-books-v11";
+
 const APP_FILES = [
   "./",
   "./index.html",
   "./config.js",
-  "./manifest.webmanifest",
-  "./assets/icon.ico",
-  "./assets/header-scanner.png",
-  "./assets/header-scanner2.jpg",
-  "./assets/sonido-libro.mp3",
-  "./assets/sonido-error.mp3",
-  "./assets/sonido-escanear.mp3",
-  "./assets/sonido-reconocido.mp3",
-  "./assets/sonido-volver.mp3",
-  "./assets/sonido-otra-imagen.mp3",
-  "./assets/sonido-descubrir.mp3",
-  "./assets/web/book1.png",
-  "./assets/web/book2.png",
-  "./assets/web/book3.png",
-  "./assets/mito/1.jpg",
-  "./assets/mito/2.jpg",
-  "./assets/mito/3.jpg",
-  "./assets/mito/4.jpg",
-  "./assets/mito/5.jpg",
-  "./assets/mito/6.jpg",
-  "./assets/mito/7.jpg",
-  "./assets/mito/8.jpg",
-  "./assets/mito/9.jpg",
-  "./assets/mito/10.jpg",
-  "./assets/mito/11.jpg",
-  "./assets/mito/12.jpg",
-  "./assets/mito/13.jpg",
-  "./assets/mito/14.jpg",
-  "./assets/mito/15.jpg",
-  "./assets/mito/16.jpg",
-  "./assets/mito/17.jpg",
-  "./assets/mito/18.jpg",
-  "./assets/mito/19.jpg",
-  "./assets/mito/20.jpg",
-  "./assets/mito/21.jpg",
-  "./assets/mito/22.jpg",
-  "./assets/mito/23.jpg",
-  "./assets/mito/24.jpg",
-  "./assets/mito/25.jpg",
-  "./assets/mito/26.jpg",
-  "./assets/mito/27.jpg",
-  "./assets/mito/28.jpg",
-  "./assets/mito/29.jpg",
-  "./assets/mito/30.jpg",
-  "./assets/mito/31.jpg",
+  "./manifest.webmanifest"
 ];
 
+/* INSTALACIÓN */
 self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(cache => cache.addAll(APP_FILES))
   );
+
   self.skipWaiting();
 });
 
+/* ACTIVACIÓN */
 self.addEventListener("activate", event => {
   event.waitUntil(
     caches.keys().then(keys =>
-      Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key)))
+      Promise.all(
+        keys
+          .filter(key => key !== CACHE_NAME)
+          .map(key => caches.delete(key))
+      )
     )
   );
+
   self.clients.claim();
 });
 
-self.addEventListener("fetch", event => {
-  if (event.request.method !== "GET") return;
-  const url = new URL(event.request.url);
-  if (url.origin !== self.location.origin) return;
+/* ================================================================
+   DESCARGAR LOS ARCHIVOS SOLICITADOS POR EL LIBRO SELECCIONADO
+   ================================================================ */
 
-  const isConfig = url.pathname.endsWith("/config.js");
-  const isMind = url.pathname.endsWith(".mind");
+self.addEventListener("message", event => {
 
-  if (isConfig || isMind) {
-    event.respondWith(
-      fetch(event.request).then(response => {
-        if (response && response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
+  if (event.data?.type !== "READMIND_CACHE_URLS") return;
+
+  const port = event.ports[0];
+  const urls = event.data.urls || [];
+
+  event.waitUntil((async () => {
+
+    const cache = await caches.open(CACHE_NAME);
+    const failed = [];
+    let completed = 0;
+
+    for (const url of urls) {
+
+      let ok = false;
+      let source = "download";
+
+      try {
+
+        const parsed = new URL(url);
+
+        if (parsed.origin !== self.location.origin) {
+          throw new Error("Archivo fuera del sitio READMIND");
         }
-        return response;
-      }).catch(() => caches.match(event.request))
-    );
-    return;
+
+        const request = new Request(parsed.href);
+
+        // Comprobar si ya existe una copia.
+        const existing = await cache.match(request);
+
+        if (existing) {
+
+          try {
+            const head = await fetch(parsed.href, {
+              method: "HEAD",
+              cache: "no-cache"
+            });
+
+            const newETag = head.headers.get("ETag");
+            const oldETag = existing.headers.get("ETag");
+
+            const newDate = head.headers.get("Last-Modified");
+            const oldDate = existing.headers.get("Last-Modified");
+
+            if (
+              head.ok &&
+              (
+                (newETag && oldETag && newETag === oldETag) ||
+                (newDate && oldDate && newDate === oldDate)
+              )
+            ) {
+              ok = true;
+              source = "cached";
+            }
+
+          } catch (error) {
+            // Si no hay conexión, conservar la copia existente.
+            ok = true;
+            source = "cached";
+          }
+        }
+
+        // Descargar si no existe o si cambió en el servidor.
+        if (!ok) {
+
+          const response = await fetch(parsed.href, {
+            cache: "no-cache"
+          });
+
+          if (!response.ok || response.status !== 200) {
+            throw new Error("No se pudo descargar");
+          }
+
+          await cache.put(request, response.clone());
+
+          ok = true;
+          source = "download";
+        }
+
+      } catch (error) {
+        failed.push(url);
+      }
+
+      completed++;
+
+      if (port) {
+        port.postMessage({
+          type: "READMIND_CACHE_PROGRESS",
+          completed,
+          total: urls.length,
+          url,
+          ok,
+          source
+        });
+      }
+    }
+
+    if (port) {
+      port.postMessage({
+        type: "READMIND_CACHE_DONE",
+        total: urls.length,
+        failed
+      });
+    }
+
+  })());
+
+});
+
+/* ================================================================
+   RECUPERAR AUDIO Y OTROS ARCHIVOS CON SOLICITUDES RANGE
+   ================================================================ */
+
+async function getCachedRange(request) {
+
+  const url = new URL(request.url);
+  const cache = await caches.open(CACHE_NAME);
+
+  const cached = await cache.match(
+    new Request(url.href, { method: "GET" })
+  );
+
+  if (!cached) return null;
+
+  const range = request.headers.get("Range");
+  const match = range && range.match(/bytes=(\d+)-(\d*)/);
+
+  if (!match) return cached;
+
+  const blob = await cached.blob();
+
+  const start = Number(match[1]);
+  const end = match[2]
+    ? Math.min(Number(match[2]), blob.size - 1)
+    : blob.size - 1;
+
+  if (start >= blob.size || end < start) {
+    return new Response(null, {
+      status: 416,
+      headers: {
+        "Content-Range": `bytes */${blob.size}`
+      }
+    });
   }
 
-  event.respondWith(
-    caches.match(event.request).then(cached =>
-      cached || fetch(event.request).then(response => {
-        if (response && response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
+  const part = blob.slice(start, end + 1);
+
+  return new Response(part, {
+    status: 206,
+    headers: {
+      "Content-Type": cached.headers.get("Content-Type") || "application/octet-stream",
+      "Content-Range": `bytes ${start}-${end}/${blob.size}`,
+      "Accept-Ranges": "bytes",
+      "Content-Length": String(part.size)
+    }
+  });
+}
+
+/* ================================================================
+   CONTROL DE DESCARGAS Y USO SIN CONEXIÓN
+   ================================================================ */
+
+self.addEventListener("fetch", event => {
+
+  if (event.request.method !== "GET") return;
+
+  const url = new URL(event.request.url);
+
+  if (url.origin !== self.location.origin) return;
+
+  event.respondWith((async () => {
+
+    try {
+
+      const response = await fetch(
+        new Request(event.request, { cache: "no-cache" })
+      );
+
+      if (response && response.status === 200) {
+
+        const cache = await caches.open(CACHE_NAME);
+
+        cache.put(
+          event.request,
+          response.clone()
+        ).catch(error => {
+          console.warn("No se pudo guardar en caché:", error);
+        });
+
+      }
+
+      return response;
+
+    } catch (error) {
+
+      if (event.request.headers.has("Range")) {
+        const ranged = await getCachedRange(event.request);
+        if (ranged) return ranged;
+      }
+
+      const cached = await caches.match(event.request);
+
+      if (cached) return cached;
+
+      if (event.request.mode === "navigate") {
+        const home = await caches.match("./index.html");
+        if (home) return home;
+      }
+
+      return new Response(
+        "Sin conexión. Este archivo todavía no está descargado.",
+        {
+          status: 503,
+          headers: {
+            "Content-Type": "text/plain; charset=utf-8"
+          }
         }
-        return response;
-      })
-    )
-  );
+      );
+
+    }
+
+  })());
+
 });
