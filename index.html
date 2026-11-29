@@ -1338,7 +1338,7 @@ body > main {
   padding-left: 0;
   padding-right: 0;
 
-  min-height: max(0px, calc(100dvh - 359px));
+min-height: 0 !important;
 
   display: block;
   box-sizing: border-box;
@@ -1561,6 +1561,63 @@ main.content-open .scan-area { display: none !important; }
   margin: 0;
   padding: 0;
   background: #ffffff;
+}
+
+/* ==========================================
+   AJUSTE FINAL: ELIMINAR ESPACIO INFERIOR
+   ========================================== */
+
+html, body {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+body {
+  min-height: 100dvh;
+  height: auto !important;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* El panel central no debe imponer altura adicional */
+body > main {
+  min-height: 0 !important;
+  height: auto !important;
+  margin-bottom: 0 !important;
+}
+
+/* El footer termina exactamente donde termina su diseño */
+.page-footer {
+  margin: 0 !important;
+  flex-shrink: 0;
+  overflow: hidden !important;
+}
+
+/* Evitar espacio adicional debajo del footer */
+body > .page-footer {
+  margin-bottom: 0 !important;
+}
+
+
+/* ELIMINAR ALTURA VACÍA DEBAJO DEL FOOTER */
+html,
+body {
+  min-height: 0 !important;
+  height: auto !important;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+body > main {
+  min-height: 0 !important;
+  height: auto !important;
+}
+
+.page-footer {
+  margin-bottom: 0 !important;
 }
 
   </style>
