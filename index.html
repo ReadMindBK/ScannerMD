@@ -1826,6 +1826,8 @@ main.content-open .scan-area { display: none !important; }
     const scanBookTitle = document.querySelector("#scanBookTitle");
     const books = Array.isArray(window.READMIND_BOOKS) ? window.READMIND_BOOKS : [];
     let selectedBook = null;
+let readyBookFile = null;
+let bookDownloadToken = 0;
 
 /* ===== SISTEMA DE SONIDOS ===== */
 
@@ -1859,6 +1861,234 @@ function playSound(sound) {
     const targets = Array.isArray(window.READMIND_TARGETS)
       ? window.READMIND_TARGETS
       : [];
+
+
+/* ================================================================
+   DESCARGA AUTOMÁTICA DEL CONTENIDO DE CADA LIBRO
+   Obtiene las rutas directamente de config.js.
+   ================================================================ */
+
+function resolveReadmindUrl(path) {
+  return new URL(path, document.baseURI).href;
+}
+
+/* Reunir todos los archivos asociados al libro. */
+async function getBookResourceUrls(book) {
+
+  const bookTargets = targets.filter(
+    item => item.file === book.file
+  );
+
+  const resources = new Set();
+
+  function addResource(path, base = document.baseURI) {
+
+    if (!path || typeof path !== "string") return;
+
+    try {
+
+      const url = new URL(path, base);
+
+      if (url.origin === location.origin) {
+        resources.add(url.href);
+      }
+
+    } catch (error) {
+      console.warn("Ruta no válida:", path);
+    }
+  }
+
+  // Archivo de reconocimiento y portada del libro.
+  addResource(book.file);
+  addResource(book.image);
+
+  // Archivos de todos los personajes e idiomas.
+  for (const item of bookTargets) {
+
+    addResource(item.image);
+    addResource(item.page);
+    addResource(item.cover);
+    addResource(item.audio);
+
+  }
+
+  // Revisar también los recursos incluidos en las páginas HTML.
+  const pages = bookTargets
+    .filter(item => item.page)
+    .map(item => item.page);
+
+  for (const page of pages) {
+
+    const pageUrl = resolveReadmindUrl(page);
+
+    try {
+
+      const response = await fetch(pageUrl, {
+        cache: "no-cache"
+      });
+
+      if (!response.ok) continue;
+
+      const html = await response.text();
+
+      const doc = new DOMParser().parseFromString(
+        html,
+        "text/html"
+      );
+
+      const elements = doc.querySelectorAll(
+        "img[src], audio[src], source[src], video[src], " +
+        "script[src], link[href], iframe[src], [poster]"
+      );
+
+      elements.forEach(element => {
+
+        addResource(element.getAttribute("src"), pageUrl);
+        addResource(element.getAttribute("href"), pageUrl);
+        addResource(element.getAttribute("poster"), pageUrl);
+
+      });
+
+      // Detectar también imágenes utilizadas en CSS.
+      const cssUrls = html.matchAll(
+        /url\(\s*['"]?([^'")]+)['"]?\s*\)/gi
+      );
+
+      for (const match of cssUrls) {
+        addResource(match[1], pageUrl);
+      }
+
+    } catch (error) {
+
+      console.warn("No se pudieron revisar los recursos de:", page);
+
+    }
+  }
+
+  return [...resources];
+}
+
+/* Solicitar al Service Worker que guarde los archivos. */
+async function sendBookToCache(urls, onProgress) {
+
+  const registration = await navigator.serviceWorker.ready;
+
+  const worker =
+    navigator.serviceWorker.controller ||
+    registration.active;
+
+  if (!worker) {
+    throw new Error("El Service Worker todavía no está disponible.");
+  }
+
+  return new Promise((resolve, reject) => {
+
+    const channel = new MessageChannel();
+
+    channel.port1.onmessage = event => {
+
+      const data = event.data;
+
+      if (data.type === "READMIND_CACHE_PROGRESS") {
+        onProgress(data);
+      }
+
+      if (data.type === "READMIND_CACHE_DONE") {
+        channel.port1.close();
+        resolve(data);
+      }
+
+    };
+
+    channel.port1.onmessageerror = () => {
+      channel.port1.close();
+      reject(new Error("No se pudo recibir el resultado de la descarga."));
+    };
+
+    worker.postMessage(
+      {
+        type: "READMIND_CACHE_URLS",
+        urls
+      },
+      [channel.port2]
+    );
+
+  });
+}
+
+/* Preparar un libro completo. */
+async function prepareBookOffline(book, token) {
+
+  readyBookFile = null;
+  startBtn.disabled = true;
+
+  try {
+
+    status.textContent = "Preparando archivos del libro…";
+
+    const urls = await getBookResourceUrls(book);
+
+    if (token !== bookDownloadToken) return;
+
+    if (!urls.length) {
+      throw new Error("No se encontraron archivos para descargar.");
+    }
+
+    const result = await sendBookToCache(
+      urls,
+      progress => {
+
+        if (token !== bookDownloadToken) return;
+
+        status.textContent =
+          `Preparando libro: ${progress.completed} de ${progress.total}`;
+
+      }
+    );
+
+    if (token !== bookDownloadToken) return;
+
+    const mindUrl = resolveReadmindUrl(book.file);
+
+    // El archivo .mind es indispensable para escanear.
+    if (result.failed.includes(mindUrl)) {
+      throw new Error("No se pudo descargar el archivo de reconocimiento.");
+    }
+
+    readyBookFile = book.file;
+
+    if (result.failed.length > 0) {
+
+      status.textContent =
+        `Libro preparado. ${result.failed.length} recursos necesitan conexión.`;
+
+    } else {
+
+      status.textContent =
+        `¡${book.name} está preparado para funcionar sin conexión!`;
+
+    }
+
+  } catch (error) {
+
+    if (token !== bookDownloadToken) return;
+
+    console.error("Error preparando el libro:", error);
+
+    readyBookFile = null;
+
+    status.textContent =
+      "No se pudo preparar el libro. Comprobá tu conexión e intentá nuevamente.";
+
+  } finally {
+
+    if (token === bookDownloadToken) {
+      startBtn.disabled = false;
+    }
+
+  }
+}
+
 
     /* =========================================================
        20. AJUSTES DEL ESCANEO
@@ -2087,6 +2317,11 @@ skipNextScanSound = false;
         showError("Primero seleccioná un libro");
         return;
       }
+
+if (readyBookFile !== selectedBook.file) {
+  showError("Esperá a que termine la preparación del libro.");
+  return;
+}
       const bookTargets = targets.filter(item => item.file === selectedBook.file);
       if (!bookTargets.length) {
       showError("¡Libro disponible proximamente!");;
@@ -2127,25 +2362,40 @@ scanBookTitle.textContent = selectedBook.name || "";
       image.src = book.image;
       image.alt = book.name;
       button.appendChild(image);
-      button.addEventListener("click", () => {
-        if (scanning) return;
-        selectedBook = book;
 
-        // Actualizar el logo que se mostrará sobre el marco de la cámara.
-        scanBookLogoImage.src = book.image || "";
-        scanBookLogoImage.alt = book.name || "Libro";
-        scanBookTitle.textContent = book.name || "";
+button.addEventListener("click", async () => {
 
-        playSound(soundBook);
-        bookOptions.querySelectorAll(".book-option").forEach(el => {
-          el.classList.remove("selected");
-          el.setAttribute("aria-pressed", "false");
-        });
-        button.classList.add("selected");
-        button.setAttribute("aria-pressed", "true");
-        errorBox.classList.remove("show");
-        status.textContent = `Libro: ${book.name}`;
-      });
+  if (scanning) return;
+
+  selectedBook = book;
+
+  // Cada nueva selección invalida la descarga anterior.
+  const token = ++bookDownloadToken;
+
+  readyBookFile = null;
+
+  scanBookLogoImage.src = book.image || "";
+  scanBookLogoImage.alt = book.name || "Libro";
+  scanBookTitle.textContent = book.name || "";
+
+  playSound(soundBook);
+
+  bookOptions.querySelectorAll(".book-option").forEach(el => {
+    el.classList.remove("selected");
+    el.setAttribute("aria-pressed", "false");
+  });
+
+  button.classList.add("selected");
+  button.setAttribute("aria-pressed", "true");
+
+  errorBox.classList.remove("show");
+
+  status.textContent = `Preparando ${book.name}…`;
+
+  await prepareBookOffline(book, token);
+
+});
+
       bookOptions.appendChild(button);
     });
 
