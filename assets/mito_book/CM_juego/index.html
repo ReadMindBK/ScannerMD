@@ -1,0 +1,1437 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dado Virtual</title>
+
+    <style>
+
+        /* ================================================= */
+        /* CONFIGURACIÓN GENERAL                             */
+        /* ================================================= */
+
+        :root {
+
+            /* TAMAÑO DEL DADO */
+
+            --dado-tamano: 210px;
+            --punto-tamano: 40px;
+
+            /* COLORES DEL DADO */
+
+            --dado-color: #ffffff;
+            --dado-color-presionado: #ffd92f;
+            --punto-color: #007bff;
+            --dado-radio: 22px;
+
+            /* BOTÓN CÓMO JUGAR */
+
+            --boton-ancho: 220px;
+            --boton-alto: 45px;
+            --boton-texto: 20px;
+            --boton-color: #007bff;
+            --boton-texto-color: #ffffff;
+            --boton-color-presionado: #007bff;
+            --boton-radio: 14px;
+
+        }
+
+
+        /* ================================================= */
+        /* PÁGINA                                             */
+        /* ================================================= */
+
+        body {
+
+            margin: 0;
+            background: #ffffff;
+            font-family: Arial, Helvetica, sans-serif;
+
+        }
+
+
+        /* ================================================= */
+        /* TARJETA                                            */
+        /* ================================================= */
+
+        .card {
+
+            position: relative;
+            width: calc(100% - 32px);
+            max-width: 420px;
+            margin: 20px auto;
+            border-radius: 20px;
+            overflow: visible;
+
+        }
+
+
+        /* ================================================= */
+        /* PORTADA                                            */
+        /* ================================================= */
+
+        .cover {
+
+            display: block;
+            width: 100%;
+            border-radius: 20px;
+            transition: opacity .20s ease;
+
+        }
+
+
+        /* ================================================= */
+        /* BOTÓN CÓMO JUGAR                                   */
+        /* ================================================= */
+
+        .contenedor-tutorial {
+
+            width: auto;
+            text-align: center;
+            margin-top: 0px;
+            margin-bottom: 10px;
+
+        }
+
+
+        .boton-tutorial {
+
+            width: var(--boton-ancho);
+            height: var(--boton-alto);
+            background: var(--boton-color);
+            color: var(--boton-texto-color);
+            font-size: var(--boton-texto);
+            font-weight: bold;
+            border: none;
+            border-radius: var(--boton-radio);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+
+            transition:
+                background-color .15s ease,
+                transform .15s ease;
+
+            -webkit-tap-highlight-color: transparent;
+            outline: none;
+
+        }
+
+
+        .boton-tutorial:hover {
+            transform: scale(1.04);
+        }
+
+
+        .boton-tutorial:active {
+
+            background: var(--boton-color-presionado);
+            transform: scale(.96);
+
+        }
+
+
+        .boton-tutorial:focus,
+        .boton-tutorial:focus-visible {
+
+            outline: none;
+            box-shadow: none;
+
+        }
+
+
+        /* ================================================= */
+        /* BOTONES DE IMAGEN LATERALES                         */
+        /* ================================================= */
+
+        .contenedor-botones-tutorial {
+
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 0px;
+            margin-bottom: 10px;
+
+        }
+
+
+        .boton-imagen-lateral {
+
+            border: none;
+            background: transparent;
+            padding: 0;
+            margin: 0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 auto;
+
+            -webkit-tap-highlight-color: transparent;
+            outline: none;
+
+        }
+
+
+        .imagen-boton-lateral {
+
+            width: 50px;
+            height: 45px;
+            object-fit: contain;
+            display: block;
+            transition: transform .15s ease;
+
+            -webkit-user-drag: none;
+            user-select: none;
+
+        }
+
+
+        .boton-imagen-lateral:hover .imagen-boton-lateral {
+            transform: scale(1.20);
+        }
+
+
+        .boton-imagen-lateral:active .imagen-boton-lateral {
+            transform: scale(1);
+        }
+
+
+        .boton-imagen-lateral:focus,
+        .boton-imagen-lateral:focus-visible {
+
+            outline: none;
+            box-shadow: none;
+
+        }
+
+
+        /* ================================================= */
+        /* VENTANA DE IMAGEN AGRANDADA                        */
+        /* ================================================= */
+
+        .visor-imagen {
+
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,.75);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            box-sizing: border-box;
+            cursor: pointer;
+
+        }
+
+
+        .visor-imagen img {
+
+            max-width: 95%;
+            max-height: 90%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 10px;
+            cursor: default;
+
+        }
+
+
+        .cerrar-visor {
+
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            color: #ffffff;
+            font-size: 38px;
+            font-weight: bold;
+            line-height: 1;
+            cursor: pointer;
+            user-select: none;
+
+        }
+
+
+        /* ================================================= */
+        /* DADO                                              */
+        /* ================================================= */
+
+        .dado {
+
+            transform: translateY(-5px);
+            position: relative;
+            margin: 35px auto 0 auto;
+            width: var(--dado-tamano);
+            height: var(--dado-tamano);
+            background: var(--dado-color);
+            border-radius: var(--dado-radio);
+            z-index: 10;
+            cursor: pointer;
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr 1fr;
+            grid-template-rows: 1fr 1fr 1fr;
+
+            padding: 18px;
+            box-sizing: border-box;
+
+            box-shadow:
+                0 10px 18px rgba(0,0,0,.28),
+                0 3px 5px rgba(0,0,0,.15),
+                inset 0 -5px 0 rgba(0,0,0,.08);
+
+            transition:
+                background-color .15s ease,
+                box-shadow .15s ease;
+
+            /* EVITAR RECUADRO AZUL AL TOCAR */
+
+            -webkit-tap-highlight-color: transparent;
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            user-select: none;
+            outline: none;
+            touch-action: manipulation;
+
+        }
+
+
+        .dado:focus,
+        .dado:focus-visible,
+        .dado:active {
+
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+
+        }
+
+
+        /* ================================================= */
+        /* DADO PRESIONADO                                    */
+        /* ================================================= */
+
+        .dado.presionado {
+
+            background: var(--dado-color-presionado);
+
+            box-shadow:
+                0 10px 18px rgba(0,0,0,.30),
+                0 4px 7px rgba(0,0,0,.18),
+                inset 0 -5px 0 rgba(0,0,0,.08);
+
+        }
+
+
+        /* ================================================= */
+        /* EFECTO AL PRESIONAR                                */
+        /* ================================================= */
+
+        .dado:active {
+
+            transform: scale(.94);
+
+            box-shadow:
+                0 5px 10px rgba(0,0,0,.25),
+                inset 0 -3px 0 rgba(0,0,0,.08);
+
+        }
+
+
+        /* ================================================= */
+        /* PUNTOS DEL DADO                                    */
+        /* ================================================= */
+
+        .punto {
+
+            width: var(--punto-tamano);
+            height: var(--punto-tamano);
+            background: var(--punto-color);
+            border-radius: 50%;
+            align-self: center;
+            justify-self: center;
+
+            pointer-events: none;
+
+        }
+
+
+        /* ================================================= */
+        /* POSICIONES                                         */
+        /* ================================================= */
+
+        .p1 {
+            grid-column: 1;
+            grid-row: 1;
+        }
+
+        .p2 {
+            grid-column: 2;
+            grid-row: 1;
+        }
+
+        .p3 {
+            grid-column: 3;
+            grid-row: 1;
+        }
+
+        .p4 {
+            grid-column: 1;
+            grid-row: 2;
+        }
+
+        .p5 {
+            grid-column: 2;
+            grid-row: 2;
+        }
+
+        .p6 {
+            grid-column: 3;
+            grid-row: 2;
+        }
+
+        .p7 {
+            grid-column: 1;
+            grid-row: 3;
+        }
+
+        .p8 {
+            grid-column: 2;
+            grid-row: 3;
+        }
+
+        .p9 {
+            grid-column: 3;
+            grid-row: 3;
+        }
+
+
+        /* ================================================= */
+        /* ANIMACIÓN DEL DADO                                 */
+        /* ================================================= */
+
+        .tirando {
+            animation: tirarDado .45s ease;
+        }
+
+
+        @keyframes tirarDado {
+
+            0% {
+
+                transform: rotate(0deg) scale(1);
+
+                box-shadow:
+                    0 10px 18px rgba(0,0,0,.28),
+                    0 3px 5px rgba(0,0,0,.15),
+                    inset 0 -5px 0 rgba(0,0,0,.08);
+
+            }
+
+            30% {
+
+                transform: rotate(15deg) scale(1.08);
+
+                box-shadow:
+                    0 16px 25px rgba(0,0,0,.30),
+                    0 5px 8px rgba(0,0,0,.18),
+                    inset 0 -5px 0 rgba(0,0,0,.08);
+
+            }
+
+            60% {
+
+                transform: rotate(-15deg) scale(1.08);
+
+                box-shadow:
+                    0 16px 25px rgba(0,0,0,.30),
+                    0 5px 8px rgba(0,0,0,.18),
+                    inset 0 -5px 0 rgba(0,0,0,.08);
+
+            }
+
+            100% {
+
+                transform: rotate(0deg) scale(1);
+
+                box-shadow:
+                    0 10px 18px rgba(0,0,0,.28),
+                    0 3px 5px rgba(0,0,0,.15),
+                    inset 0 -5px 0 rgba(0,0,0,.08);
+
+            }
+
+        }
+
+
+        /* ================================================= */
+        /* BOTÓN SITIO WEB                                    */
+        /* ================================================= */
+
+        .contenedor-enlace-web {
+
+            text-align: center;
+            margin-top: 50px;
+            margin-bottom: 20px;
+            width: 100%;
+
+        }
+
+
+        .enlace-imagen {
+
+            display: inline-block;
+            text-decoration: none;
+
+        }
+
+
+        .imagen-boton {
+
+            max-width: 260px;
+            width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+            transition: transform .2s ease;
+
+        }
+
+
+        .imagen-boton:hover {
+
+            transform: scale(1.05);
+            cursor: pointer;
+
+        }
+
+
+        /* ================================================= */
+        /* BOTONES DE PREGUNTAS                               */
+        /* ================================================= */
+
+        .contenedor-preguntas {
+
+            width: calc(90% - 50px);
+            max-width: 420px;
+            margin: 50px auto 0 auto;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+
+        }
+
+
+        .boton-pregunta {
+
+            width: 100%;
+            padding: 10px 8px;
+            border: none;
+            border-radius: 12px;
+            background: #007bff;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.13);
+            transition: 0.2s;
+
+            -webkit-tap-highlight-color: transparent;
+            outline: none;
+
+        }
+
+
+        .boton-pregunta.activo {
+
+            background: #ff8c1a !important;
+            color: white;
+            transform: scale(1.03);
+
+        }
+
+
+        .boton-pregunta:hover {
+            transform: scale(1.04);
+        }
+
+
+        .boton-pregunta:active {
+
+            transform: scale(0.97);
+            background: #ff8c1a;
+
+        }
+
+
+        .boton-pregunta:focus,
+        .boton-pregunta:focus-visible {
+
+            outline: none;
+            box-shadow: none;
+
+        }
+
+
+        /* ================================================= */
+        /* BOTÓN VOLVER                                       */
+        /* ================================================= */
+
+        .contenedor-volver {
+
+            text-align: center;
+            width: 100%;
+            margin-top: 22px;
+            margin-bottom: 12px;
+
+        }
+
+
+        .boton-volver {
+
+            position: relative;
+            top: 0px;
+
+            background: #984d6a;
+            color: white;
+            width: 136px;
+            border-radius: 11px;
+            font-size: 16px;
+            padding: 13px;
+
+            cursor: pointer;
+            border: none;
+            box-shadow: none;
+            outline: none;
+
+            -webkit-tap-highlight-color: transparent;
+
+        }
+
+
+        .boton-volver:focus,
+        .boton-volver:focus-visible,
+        .boton-volver:active {
+
+            outline: none;
+            box-shadow: none;
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <!-- ================================================= -->
+    <!-- TARJETA                                           -->
+    <!-- ================================================= -->
+
+    <div class="card">
+
+        <!-- PORTADA -->
+
+        <img
+            id="portada"
+            class="cover"
+            src="portada.png"
+            alt="Portada"
+        >
+
+
+        <!-- BOTONES DE TUTORIAL -->
+
+        <div class="contenedor-botones-tutorial">
+
+            <button
+                class="boton-imagen-lateral"
+                onclick="abrirImagenGrande()"
+                aria-label="Ver imagen"
+                type="button"
+            >
+
+                <img
+                    class="imagen-boton-lateral"
+                    src="boton-ojo.png"
+                    alt="Ver imagen"
+                >
+
+            </button>
+
+
+            <div class="contenedor-tutorial">
+
+                <button
+                    id="botonTutorial"
+                    class="boton-tutorial"
+                    onclick="controlarTutorial()"
+                    type="button"
+                >
+                    ¿CÓMO JUGAR?
+                </button>
+
+            </div>
+
+
+            <button
+                class="boton-imagen-lateral"
+                onclick="descargarPDF()"
+                aria-label="Descargar PDF"
+                type="button"
+            >
+
+                <img
+                    class="imagen-boton-lateral"
+                    src="boton-flecha.png"
+                    alt="Descargar PDF"
+                >
+
+            </button>
+
+        </div>
+
+
+        <!-- DADO -->
+
+        <div
+            id="dado"
+            class="dado"
+            onclick="tirarDado()"
+        >
+
+            <div id="p1" class="punto p1"></div>
+            <div id="p2" class="punto p2"></div>
+            <div id="p3" class="punto p3"></div>
+            <div id="p4" class="punto p4"></div>
+            <div id="p5" class="punto p5"></div>
+            <div id="p6" class="punto p6"></div>
+            <div id="p7" class="punto p7"></div>
+            <div id="p8" class="punto p8"></div>
+            <div id="p9" class="punto p9"></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- 30 BOTONES DE PREGUNTAS                            -->
+    <!-- ================================================= -->
+
+    <div
+        id="botonesPreguntas"
+        class="contenedor-preguntas"
+    ></div>
+
+
+    <!-- ================================================= -->
+    <!-- BOTÓN VOLVER A SCANNER MIND                        -->
+    <!-- ================================================= -->
+
+    <div class="contenedor-volver">
+
+        <button
+            class="boton-volver"
+            id="volver"
+            type="button"
+        >
+            VOLVER
+        </button>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- VISOR DE IMAGEN AGRANDADA                           -->
+    <!-- ================================================= -->
+
+    <div
+        id="visorImagen"
+        class="visor-imagen"
+        onclick="cerrarImagenGrande(event)"
+    >
+
+        <span
+            class="cerrar-visor"
+            onclick="cerrarImagenGrande(event)"
+        >
+            &times;
+        </span>
+
+        <img
+            id="imagenGrande"
+            src="imagen-grande.jpg"
+            alt="Imagen ampliada"
+        >
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!-- JAVASCRIPT                                         -->
+    <!-- ================================================= -->
+
+    <script>
+
+        /* ================================================= */
+        /* CONFIGURACIÓN DEL BOTÓN VOLVER                    */
+        /* ================================================= */
+
+        // Número positivo: baja el botón.
+        // Número negativo: sube el botón.
+
+        const ALTURA_BOTON_VOLVER = 15;
+
+        const botonVolver = document.getElementById("volver");
+
+        botonVolver.style.top =
+            ALTURA_BOTON_VOLVER + "px";
+
+        // Regresar al mapa de SCANNER MIND
+
+        botonVolver.onclick = () => {
+
+            window.parent.postMessage(
+                { type: "READMIND_CLOSE_CONTENT" },
+                "*"
+            );
+
+        };
+
+
+        /* ================================================= */
+        /* BOTÓN IZQUIERDO: IMAGEN AGRANDADA                 */
+        /* ================================================= */
+
+        function abrirImagenGrande() {
+
+            document.getElementById("visorImagen").style.display =
+                "flex";
+
+        }
+
+
+        function cerrarImagenGrande(event) {
+
+            if (
+                event.target.id === "visorImagen" ||
+                event.target.classList.contains("cerrar-visor")
+            ) {
+
+                document.getElementById("visorImagen").style.display =
+                    "none";
+
+            }
+
+        }
+
+
+        /* ================================================= */
+        /* BOTÓN DERECHO: DESCARGAR PDF                      */
+        /* ================================================= */
+
+        function descargarPDF() {
+
+            window.open("instructivo.pdf", "_blank");
+
+        }
+
+
+        /* ================================================= */
+        /* SONIDO DEL DADO                                    */
+        /* ================================================= */
+
+        const sonidoDado =
+            new Audio("dado.mp3");
+
+
+        /* ================================================= */
+        /* AUDIO DEL TUTORIAL                                 */
+        /* ================================================= */
+
+        const audioTutorial =
+            new Audio("tutorial.mp3");
+
+
+        /* ================================================= */
+        /* AUDIO DE PREGUNTAS                                 */
+        /* ================================================= */
+
+        const audioPreguntas =
+            new Audio("preguntas.mp3");
+
+        audioPreguntas.preload = "auto";
+
+
+        /* ================================================= */
+        /* TIEMPOS DE LAS 30 PREGUNTAS                        */
+        /* ================================================= */
+
+        const preguntas = [
+
+            { t: 0, n: "1" },
+            { t: 2.5, n: "2" },
+            { t: 5.5, n: "3" },
+            { t: 8.5, n: "4" },
+            { t: 11, n: "5" },
+            { t: 13, n: "6" },
+            { t: 16, n: "7" },
+            { t: 19, n: "8" },
+            { t: 22, n: "9" },
+            { t: 24.5, n: "10" },
+            { t: 27, n: "11" },
+            { t: 30.5, n: "12" },
+            { t: 33.5, n: "13" },
+            { t: 36, n: "14" },
+            { t: 38.5, n: "15" },
+            { t: 41, n: "16" },
+            { t: 43.5, n: "17" },
+            { t: 46, n: "18" },
+            { t: 49, n: "19" },
+            { t: 51.5, n: "20" },
+            { t: 55, n: "21" },
+            { t: 57.5, n: "22" },
+            { t: 60, n: "23" },
+            { t: 63.5, n: "24" },
+            { t: 66.5, n: "25" },
+            { t: 69.5, n: "26" },
+            { t: 73, n: "27" },
+            { t: 76, n: "28" },
+            { t: 79.5, n: "29" },
+            { t: 82, n: "30" }
+
+        ];
+
+
+        const botonesPreguntas =
+            document.getElementById("botonesPreguntas");
+
+        let preguntaActiva = -1;
+
+
+        /* ================================================= */
+        /* CREAR LOS 30 BOTONES                               */
+        /* ================================================= */
+
+        preguntas.forEach(function(pregunta, indice) {
+
+            const boton =
+                document.createElement("button");
+
+            boton.className =
+                "boton-pregunta";
+
+            boton.textContent =
+                pregunta.n;
+
+            boton.type = "button";
+
+            boton.addEventListener(
+                "click",
+                function() {
+
+                    reproducirPregunta(indice);
+
+                }
+            );
+
+            botonesPreguntas.appendChild(boton);
+
+        });
+
+
+        /* ================================================= */
+        /* REPRODUCIR UNA PREGUNTA                            */
+        /* ================================================= */
+
+        function reproducirPregunta(indice) {
+
+            const pregunta =
+                preguntas[indice];
+
+
+            /* Si el tutorial está sonando, se pausa. */
+
+            if (
+                !audioTutorial.paused &&
+                !audioTutorial.ended
+            ) {
+
+                audioTutorial.pause();
+
+                botonTutorial.textContent =
+                    "PAUSA";
+
+            }
+
+
+            /* Detener cualquier pregunta anterior. */
+
+            audioPreguntas.pause();
+
+
+            preguntaActiva = indice;
+
+            actualizarBotonesPreguntas();
+
+
+            audioPreguntas.currentTime =
+                pregunta.t;
+
+
+            audioPreguntas.play().catch(function(error) {
+
+                console.error(
+                    "No se pudo reproducir preguntas.mp3:",
+                    error
+                );
+
+            });
+
+        }
+
+
+        /* ================================================= */
+        /* MARCAR EL BOTÓN ACTIVO                             */
+        /* ================================================= */
+
+        function actualizarBotonesPreguntas() {
+
+            const botones =
+                botonesPreguntas.querySelectorAll(".boton-pregunta");
+
+            botones.forEach(function(boton) {
+
+                boton.classList.remove("activo");
+
+            });
+
+            if (preguntaActiva >= 0) {
+
+                botones[preguntaActiva].classList.add("activo");
+
+            }
+
+        }
+
+
+        /* ================================================= */
+        /* DETENER AL LLEGAR AL FINAL DE LA PREGUNTA          */
+        /* ================================================= */
+
+        audioPreguntas.addEventListener(
+            "timeupdate",
+            function() {
+
+                if (preguntaActiva < 0) {
+                    return;
+                }
+
+                const siguiente =
+                    preguntas[preguntaActiva + 1];
+
+                if (
+                    siguiente &&
+                    audioPreguntas.currentTime >= siguiente.t
+                ) {
+
+                    audioPreguntas.pause();
+
+                    preguntaActiva = -1;
+
+                    actualizarBotonesPreguntas();
+
+                }
+
+            }
+        );
+
+
+        /* ================================================= */
+        /* CUANDO TERMINA LA ÚLTIMA PREGUNTA                  */
+        /* ================================================= */
+
+        audioPreguntas.addEventListener(
+            "ended",
+            function() {
+
+                preguntaActiva = -1;
+
+                actualizarBotonesPreguntas();
+
+            }
+        );
+
+
+        /* ================================================= */
+        /* CONFIGURACIÓN DE LAS IMÁGENES                      */
+        /* ================================================= */
+
+        const pasosTutorial = [
+
+            {
+                segundo: 15,
+                imagen: "tuto1.png"
+            },
+            {
+                segundo: 28,
+                imagen: "tuto2.png"
+            },
+            {
+                segundo: 31,
+                imagen: "tuto3.png"
+            },
+            {
+                segundo: 37,
+                imagen: "tuto4.png"
+            },
+            {
+                segundo: 49,
+                imagen: "tuto5.png"
+            },
+            {
+                segundo: 54,
+                imagen: "portada.png"
+            }
+
+        ];
+
+
+        /* ================================================= */
+        /* ELEMENTOS HTML                                     */
+        /* ================================================= */
+
+        const portada =
+            document.getElementById("portada");
+
+        const botonTutorial =
+            document.getElementById("botonTutorial");
+
+
+        /* ================================================= */
+        /* CONTROLAR TUTORIAL                                 */
+        /* ================================================= */
+
+        function controlarTutorial() {
+
+            /* Si hay una pregunta reproduciéndose, se detiene. */
+
+            if (
+                !audioPreguntas.paused &&
+                !audioPreguntas.ended
+            ) {
+
+                audioPreguntas.pause();
+
+                preguntaActiva = -1;
+
+                actualizarBotonesPreguntas();
+
+            }
+
+
+            /* SI ESTÁ REPRODUCIENDO → PAUSAR */
+
+            if (
+                !audioTutorial.paused &&
+                !audioTutorial.ended
+            ) {
+
+                audioTutorial.pause();
+
+                botonTutorial.textContent =
+                    "PAUSA";
+
+                return;
+
+            }
+
+
+            /* SI TERMINÓ → VOLVER AL PRINCIPIO */
+
+            if (audioTutorial.ended) {
+
+                audioTutorial.currentTime =
+                    100;
+
+            }
+
+
+            /* REPRODUCIR */
+
+            audioTutorial.play();
+
+            botonTutorial.textContent =
+                "REPRODUCIENDO";
+
+        }
+
+
+        /* ================================================= */
+        /* ACTUALIZAR IMAGEN SEGÚN TIEMPO                     */
+        /* ================================================= */
+
+        audioTutorial.addEventListener(
+            "timeupdate",
+            function() {
+
+                cambiarImagenSegunTiempo();
+
+            }
+        );
+
+
+        /* ================================================= */
+        /* CAMBIAR IMAGEN SEGÚN SEGUNDO                       */
+        /* ================================================= */
+
+        function cambiarImagenSegunTiempo() {
+
+            let imagenActual =
+                "portada.png";
+
+
+            for (
+                let i = 0;
+                i < pasosTutorial.length;
+                i++
+            ) {
+
+                if (
+                    audioTutorial.currentTime >=
+                    pasosTutorial[i].segundo
+                ) {
+
+                    imagenActual =
+                        pasosTutorial[i].imagen;
+
+                }
+
+            }
+
+
+            /* CAMBIAR SOLAMENTE SI ES NECESARIO */
+
+            if (
+                portada.getAttribute("src") !==
+                imagenActual
+            ) {
+
+                portada.style.opacity =
+                    "100";
+
+                setTimeout(
+                    function() {
+
+                        portada.src =
+                            imagenActual;
+
+                        portada.style.opacity =
+                            "1";
+
+                    },
+                    100
+                );
+
+            }
+
+        }
+
+
+        /* ================================================= */
+        /* CUANDO TERMINA EL AUDIO                            */
+        /* ================================================= */
+
+        audioTutorial.addEventListener(
+            "ended",
+            function() {
+
+                botonTutorial.textContent =
+                    "CÓMO JUGAR";
+
+
+                setTimeout(
+                    function() {
+
+                        portada.style.opacity =
+                            "0";
+
+                        setTimeout(
+                            function() {
+
+                                portada.src =
+                                    "portada.png";
+
+                                portada.style.opacity =
+                                    "1";
+
+                            },
+                            100
+                        );
+
+                    },
+                    500
+                );
+
+            }
+        );
+
+
+        /* ================================================= */
+        /* FUNCIÓN TIRAR DADO                                 */
+        /* ================================================= */
+
+        function tirarDado() {
+
+            const dado =
+                document.getElementById("dado");
+
+
+            /* SONIDO */
+
+            sonidoDado.currentTime =
+                0;
+
+            sonidoDado.play();
+
+
+            /* EFECTO AMARILLO */
+
+            dado.classList.add("presionado");
+
+            setTimeout(
+                function() {
+
+                    dado.classList.remove("presionado");
+
+                },
+                50
+            );
+
+
+            /* NÚMERO ALEATORIO */
+
+            const numero =
+                Math.floor(Math.random() * 6) + 1;
+
+
+            /* ANIMACIÓN */
+
+            dado.classList.remove("tirando");
+
+            void dado.offsetWidth;
+
+            dado.classList.add("tirando");
+
+
+            /* OCULTAR PUNTOS */
+
+            document
+                .querySelectorAll(".punto")
+                .forEach(
+                    punto => {
+
+                        punto.style.display =
+                            "none";
+
+                    }
+                );
+
+
+            /* CARAS */
+
+            const caras = {
+
+                1: [
+                    "p5"
+                ],
+
+                2: [
+                    "p1",
+                    "p9"
+                ],
+
+                3: [
+                    "p1",
+                    "p5",
+                    "p9"
+                ],
+
+                4: [
+                    "p1",
+                    "p3",
+                    "p7",
+                    "p9"
+                ],
+
+                5: [
+                    "p1",
+                    "p3",
+                    "p5",
+                    "p7",
+                    "p9"
+                ],
+
+                6: [
+                    "p1",
+                    "p3",
+                    "p4",
+                    "p6",
+                    "p7",
+                    "p9"
+                ]
+
+            };
+
+
+            /* MOSTRAR PUNTOS */
+
+            caras[numero].forEach(
+                id => {
+
+                    document
+                        .getElementById(id)
+                        .style.display =
+                        "block";
+
+                }
+            );
+
+
+            console.log(
+                "Salió:",
+                numero
+            );
+
+        }
+
+
+        /* ================================================= */
+        /* CARA INICIAL                                        */
+        /* ================================================= */
+
+        document
+            .getElementById("p5")
+            .style.display =
+            "block";
+
+
+    </script>
+
+</body>
+
+</html>
