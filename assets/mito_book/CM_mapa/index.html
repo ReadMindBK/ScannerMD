@@ -70,55 +70,6 @@
        BARRA DE PROGRESO
        ========================================================= */
 
-    input[type="range"] {
-      width: 80%;
-      display: block;
-      margin: 10px auto 15px auto;
-      -webkit-appearance: none;
-      appearance: none;
-      background: linear-gradient(to right, #007bff 0%, #007bff 0%, #e0e0e0 0%, #e0e0e0 100%);
-      outline: none;
-      border-radius: 4px;
-    }
-
-    input[type="range"]::-webkit-slider-runnable-track {
-      width: 100%;
-      height: 6px;
-      background: transparent;
-      border-radius: 4px;
-    }
-
-    input[type="range"]::-moz-range-track {
-      width: 100%;
-      height: 6px;
-      background: transparent;
-      border-radius: 4px;
-    }
-
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      height: 18px;
-      width: 18px;
-      border-radius: 50%;
-      background: #007bff;
-      cursor: pointer;
-      margin-top: -6px;
-    }
-
-    input[type="range"]::-moz-range-thumb {
-      height: 18px;
-      width: 18px;
-      border-radius: 50%;
-      background: #007bff;
-      border: none;
-      cursor: pointer;
-    }
-
-    #cur, #dur {
-      font-size: 18px;
-      font-weight: bold;
-    }
 
     #buttons {
       display: grid;
@@ -162,8 +113,11 @@
    ========================================================= */
 
 .boton-volver {
-  margin-top: 65px;
+  margin-top: 22px;
   margin-bottom: 12px;
+
+  position: relative;
+  top: -30px; /* CONTROL DE ALTURA */
 
   background: #984d6a;
   color: white;
@@ -178,6 +132,7 @@
   border: none;
   box-shadow: none;
   outline: none;
+}
 
   -webkit-tap-highlight-color: transparent;
 }
@@ -204,12 +159,6 @@
     <audio id="a" src="audio.mp3"></audio>
     
     <button id="play">▶ Escuchar</button>
-    
-    <input id="prog" type="range" min="0" value="0">
-    
-    <div>
-      <span id="cur">0:00</span> / <span id="dur">0:00</span>
-    </div>
 
     <div id="buttons"></div>
 
@@ -266,9 +215,6 @@ const ALTURA_BOTON_VOLVER = 65;
     const a = document.getElementById('a');
     const b = document.getElementById('buttons');
     const p = document.getElementById('play');
-    const pr = document.getElementById('prog');
-    const c = document.getElementById('cur');
-    const d = document.getElementById('dur');
     const coverImg = document.getElementById('cover-img'); 
 const botonVolver = document.getElementById('volver');
 
@@ -299,26 +245,6 @@ const botonVolver = document.getElementById('volver');
     }
 
     /* =========================================================
-       ACTUALIZAR COLOR DE LA BARRA
-       ========================================================= */
-
-    function updateProgressBar() {
-      if (!a.duration || !isFinite(a.duration)) {
-        return;
-      }
-      const percentage = (a.currentTime / a.duration) * 100;
-      pr.style.background = `
-        linear-gradient(
-          to right,
-          #007bff 0%,
-          #007bff ${percentage}%,
-          #e0e0e0 ${percentage}%,
-          #e0e0e0 100%
-        )
-      `;
-    }
-
-    /* =========================================================
        BOTÓN REPRODUCIR / PAUSE
        ========================================================= */
 
@@ -341,28 +267,11 @@ const botonVolver = document.getElementById('volver');
     };
 
     /* =========================================================
-       CUANDO SE CONOCE LA DURACIÓN DEL AUDIO
-       ========================================================= */
-
-    a.addEventListener("loadedmetadata", () => {
-      pr.min = 0;
-      pr.max = a.duration;
-      pr.step = 0.01;
-      pr.value = 0;
-      c.textContent = fmt(0);
-      d.textContent = fmt(a.duration);
-      updateProgressBar();
-    });
-
-    /* =========================================================
        ACTUALIZAR BARRA, TIEMPO, CAPÍTULO E IMAGEN
        ========================================================= */
 
     a.addEventListener("timeupdate", () => {
       /* Actualizar posición y tiempo */
-      pr.value = a.currentTime;
-      c.textContent = fmt(a.currentTime);
-      updateProgressBar();
 
       /* COMPROBAR SI ESTAMOS EN LA DESPEDIDA */
       if (a.currentTime >= tiempoDespedida) {
@@ -398,23 +307,12 @@ const botonVolver = document.getElementById('volver');
     });
 
     /* =========================================================
-       PERMITIR MOVER LA BARRA MANUALMENTE
-       ========================================================= */
-
-    pr.addEventListener("input", () => {
-      a.currentTime = Number(pr.value);
-      updateProgressBar();
-    });
-
-    /* =========================================================
        CUANDO TERMINA EL AUDIO
        ========================================================= */
 
-    a.addEventListener("ended", () => {
-      p.textContent = "▶ Escuchar";
-      pr.value = pr.max;
-      updateProgressBar();
-    });
+a.addEventListener("ended", () => {
+  p.textContent = "▶ Escuchar";
+});
 
 
 /* =========================================================
