@@ -3,7 +3,6 @@
 <head>
   <!-- =========================================================
        01. DATOS GENERALES DEL SITIO
-       Título, idioma, adaptación a celulares e ícono.
        ========================================================= -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -16,52 +15,50 @@
 
   <!-- =========================================================
        02. LIBRERÍAS
-       A-Frame crea la escena de cámara y MindAR reconoce dibujos.
-       No cambiar las versiones sin probar el escáner.
        ========================================================= -->
   <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
-
-  <!-- =========================================================
-       03. CONFIGURACIÓN EDITABLE
-       Los personajes, sus archivos .mind y sus URL están en config.js.
-       ========================================================= -->
   <script src="./config.js"></script>
 
   <style>
     /* =========================================================
        04. COLORES PRINCIPALES
-       Cambiá estos valores para modificar la identidad visual.
        ========================================================= */
     :root {
-      --navy: #924863;       /* Azul oscuro: encabezado y botones */
-      --blue: #244b70;       /* Azul secundario */
-      --gold: #e5b95f;       /* Dorado: detalles del visor */
-      --paper: #6b3047;      /* Fondo exterior bordó; el contenido central se mantiene blanco */
-      --ink: #17243a;        /* Color del texto */
-      --muted: #637084;      /* Texto secundario */
-      --card: #736E93;       /* Fondo de tarjetas */
-      --success: #287b52;    /* Mensajes de reconocimiento */
+      --navy: #924863;
+      --blue: #244b70;
+      --gold: #e5b95f;
+      --paper: #6b3047;
+      --ink: #17243a;
+      --muted: #637084;
+      --card: #736E93;
+      --success: #287b52;
     }
 
     /* =========================================================
-       05. ESTILOS GENERALES Y TIPOGRAFÍA
+       05. ESTILOS GENERALES
        ========================================================= */
-    * { box-sizing: border-box; }
-    html, body {
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
       margin: 0;
-      min-height: 100%;
+      min-height: 0;
+      height: auto;
       font-family: Inter, ui-sans-serif, system-ui, -apple-system,
                    "Segoe UI", sans-serif;
       background: var(--paper);
       color: var(--ink);
     }
-    body { min-height: 100svh; }
+
+    body {
+      min-height: 100svh;
+    }
 
     /* =========================================================
        09. VENTANA DE CÁMARA
-       En modo scanning ocupa toda la pantalla del celular.
-       La clase recognized la oculta al encontrar una ilustración.
        ========================================================= */
     .camera-wrap {
       position: relative;
@@ -71,6 +68,7 @@
       border-radius: 17px;
       background: #101b2c;
     }
+
     .camera-wrap.scanning {
       position: fixed !important;
       inset: 0 !important;
@@ -84,7 +82,11 @@
       overflow: hidden !important;
       background: #000 !important;
     }
-    .camera-wrap.recognized { display: none !important; }
+
+    .camera-wrap.recognized {
+      display: none !important;
+    }
+
     .camera-wrap.scanning a-scene {
       position: absolute !important;
       inset: 0 !important;
@@ -93,6 +95,7 @@
       margin: 0 !important;
       padding: 0 !important;
     }
+
     .camera-wrap.scanning a-scene canvas,
     .camera-wrap.scanning video {
       position: absolute !important;
@@ -103,8 +106,7 @@
     }
 
     /* =========================================================
-       10. MARCO VISUAL QUE GUÍA AL USUARIO
-       Modificá tamaño, borde y color del rectángulo.
+       10. MARCO VISUAL
        ========================================================= */
     .camera-guide {
       pointer-events: none;
@@ -115,6 +117,7 @@
       align-items: center;
       justify-content: center;
     }
+
     .frame {
       width: 72%;
       height: 50%;
@@ -123,7 +126,9 @@
       box-shadow: 0 0 0 999px #07111a35;
       position: relative;
     }
-    .frame:before, .frame:after {
+
+    .frame:before,
+    .frame:after {
       content: "";
       position: absolute;
       width: 26px;
@@ -131,36 +136,40 @@
       border-color: var(--gold);
       border-style: solid;
     }
+
     .frame:before {
-      top: -2px; left: -2px;
+      top: -2px;
+      left: -2px;
       border-width: 4px 0 0 4px;
       border-radius: 14px 0 0;
     }
+
     .frame:after {
-      bottom: -2px; right: -2px;
+      bottom: -2px;
+      right: -2px;
       border-width: 0 4px 4px 0;
       border-radius: 0 0 14px;
     }
 
     /* =========================================================
-       11. MENSAJE SUPERPUESTO EN LA CÁMARA
+       11. MENSAJE DE CÁMARA
        ========================================================= */
-.camera-hint {
-transform: translateY(15px);
-  z-index: 4;
-  top: 55px;
-  bottom: auto;
-  left: 15px;
-  right: 15px;
-  text-align: center;
-  color: white;
-  font-size: 16px;
-  font-weight: 400;
-  text-shadow: 0 1px 5px #000;
-}
+    .camera-hint {
+      transform: translateY(15px);
+      z-index: 4;
+      top: 55px;
+      bottom: auto;
+      left: 15px;
+      right: 15px;
+      text-align: center;
+      color: white;
+      font-size: 16px;
+      font-weight: 400;
+      text-shadow: 0 1px 5px #000;
+    }
 
     /* =========================================================
-       12. ESTADO DEL ESCÁNER Y BOTONES
+       12. ESTADO Y BOTONES
        ========================================================= */
     .status {
       margin: 14px 0 0;
@@ -170,6 +179,7 @@ transform: translateY(15px);
       font-size: 15px;
       line-height: 1.45;
     }
+
     .primary {
       width: 100%;
       border: 0;
@@ -183,7 +193,12 @@ transform: translateY(15px);
       cursor: pointer;
       box-shadow: 0 6px 15px #14253f22;
     }
-    .primary:disabled { opacity: .55; cursor: wait; }
+
+    .primary:disabled {
+      opacity: .55;
+      cursor: wait;
+    }
+
     .secondary {
       background: #edf1f5;
       color: var(--navy);
@@ -192,7 +207,7 @@ transform: translateY(15px);
     }
 
     /* =========================================================
-       13. TARJETA DEL PERSONAJE RECONOCIDO
+       13. TARJETA DEL PERSONAJE
        ========================================================= */
     .result {
       display: none;
@@ -202,11 +217,23 @@ transform: translateY(15px);
       border-radius: 19px;
       background: #fffdf8;
     }
-    .result.show { display: block; animation: rise .35s ease-out; }
-    @keyframes rise {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+
+    .result.show {
+      display: block;
+      animation: rise .35s ease-out;
     }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
     .found-tag {
       color: var(--success);
       font-size: 10px;
@@ -214,12 +241,14 @@ transform: translateY(15px);
       letter-spacing: 1.8px;
       text-transform: uppercase;
     }
+
     .result-row {
       display: flex;
       align-items: center;
       gap: 15px;
       margin: 12px 0 15px;
     }
+
     .result-image {
       width: 94px;
       height: 112px;
@@ -229,12 +258,14 @@ transform: translateY(15px);
       border: 1px solid #e4e0d7;
       background: white;
     }
+
     .result h2 {
       margin: 0 0 5px;
       font-family: Georgia, serif;
       color: var(--navy);
       font-size: 25px;
     }
+
     .book {
       color: #92703a;
       font-size: 11px;
@@ -242,6 +273,7 @@ transform: translateY(15px);
       letter-spacing: .7px;
       text-transform: uppercase;
     }
+
     .description {
       margin: 7px 0 0;
       color: var(--muted);
@@ -250,33 +282,37 @@ transform: translateY(15px);
     }
 
     /* =========================================================
-       14. MENSAJES DE ERROR Y PIE DE PÁGINA
+       14. ERRORES Y PIE DE PÁGINA
        ========================================================= */
- .error {
-  display: none;
-  padding: 6px 10px;
-  border-radius: 12px;
-  background: #fff1ed;
-  color: #8b3327;
-  font-size: 16px;
-  line-height: 1.3;
-  text-align: center;
-}
-.error.show { display: block; }
+    .error {
+      display: none;
+      padding: 6px 10px;
+      border-radius: 12px;
+      background: #fff1ed;
+      color: #8b3327;
+      font-size: 16px;
+      line-height: 1.3;
+      text-align: center;
+    }
 
-/* El mensaje queda fuera de la tarjeta y no modifica su altura. */
-.scan-area {
-  position: relative;
-  width: 100%;
-}
-#errorBox {
-  position: absolute;
-  top: calc(100% + -5px);
-  left: 0;
-  width: 100%;
-  margin: 0 !important;
-  z-index: 20;
-}
+    .error.show {
+      display: block;
+    }
+
+    .scan-area {
+      position: relative;
+      width: 100%;
+    }
+
+    #errorBox {
+      position: absolute;
+      top: calc(100% - 5px);
+      left: 0;
+      width: 100%;
+      margin: 0 !important;
+      z-index: 20;
+    }
+
     .foot {
       margin: 19px 0 0;
       text-align: center;
@@ -285,343 +321,425 @@ transform: translateY(15px);
     }
 
     /* =========================================================
-       15. ADAPTACIÓN A CELULARES PEQUEÑOS
+       15. ADAPTACIÓN A CELULARES
        ========================================================= */
     @media (max-width: 390px) {
-      main { padding: 22px 14px 28px; }
-      .scan-card { padding: 12px; }
-      .camera-wrap { min-height: 280px; }
+      main {
+        padding: 22px 14px 28px;
+      }
+
+      .scan-card {
+        padding: 12px;
+      }
+
+      .camera-wrap {
+        min-height: 280px;
+      }
     }
-    /* Oculta el botón VR de A-Frame: esta app no utiliza realidad virtual. */
-    .a-enter-vr { display: none !important; }
 
-    /* ===== Diseño de la pantalla principal según la referencia ===== */
-    body { background:#6b3047; }
-.app-header {
-  width:100%;
-  height:124px;
-  min-height:124px;
-  padding:0;
+    .a-enter-vr {
+      display: none !important;
+    }
 
-  background-color:#914760;
-  background-image:url("./assets/header-scanner.jpg");
-  background-position:center center;
-  background-size:563px 124px;
-  background-repeat:no-repeat;
+    /* =========================================================
+       DISEÑO DE LA PANTALLA PRINCIPAL
+       ========================================================= */
+    body {
+      background: #6b3047;
+    }
 
-  box-shadow:0 5px 18px #28304430;
-}
+    .app-header {
+      width: 100%;
+      height: 124px;
+      min-height: 124px;
+      padding: 0;
+      background-color: #914760;
+      background-image: url("./assets/header-scanner.jpg");
+      background-position: center center;
+      background-size: 563px 124px;
+      background-repeat: no-repeat;
+      box-shadow: 0 5px 18px #28304430;
+    }
 
-.app-header {
-  position: relative;
-  width: 100%;
-  height: min(30.946vw, 363px);
-  min-height: 0;
-  padding: 0;
+    .app-header {
+      position: relative;
+      width: 100%;
+      height: min(30.946vw, 363px);
+      min-height: 0;
+      padding: 0;
+      background-color: #ffffff;
+      background-image: url("./assets/header-scanner.png");
+      background-position: center top;
+      background-size: min(100vw, 1173px) auto;
+      background-repeat: no-repeat;
+      box-shadow: none;
+    }
 
-  background-color: #ffffff;
-  background-image: url("./assets/header-scanner.png");
-  background-position: center top;
-  background-size: min(100vw, 1173px) auto;
-  background-repeat: no-repeat;
+    .header-content {
+      position: absolute;
+      top: 50px;
+      left: 0;
+      width: 100%;
+      text-align: center;
+      z-index: 2;
+    }
 
-  box-shadow: none;
-}
+    .brand-title {
+      font-family: Arial, sans-serif;
+      font-size: 43px;
+      font-weight: 300;
+      letter-spacing: 3px;
+      line-height: 1;
+      color: #fff;
+      text-shadow: 0 2px 5px #14253f99;
+    }
 
+    .brand-subtitle {
+      margin-top: 2px;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      color: #fff;
+      text-shadow: 0 1px 4px #333;
+    }
 
+    .brand {
+      display: none;
+    }
 
+    main {
+      width: min(100%, 563px);
+      padding: 22px 30px 36px;
+    }
 
-
-
-
-
-.header-content {
-  position:absolute;
-  top:50px;
-  left:0;
-  width:100%;
-  text-align:center;
-  z-index:2;
-}
-
-.brand-title {
-  font-family:Arial, sans-serif;
-  font-size:43px;
-  font-weight:300;
-  letter-spacing:3px;
-  line-height:1;
-  color:#fff;
-  text-shadow: 0 2px 5px #14253f99;
-}
-
-.brand-subtitle {
-  margin-top:2px;
-  font-family:Arial, sans-serif;
-  font-size:14px;
-  font-weight:600;
-  letter-spacing:0.3px;
-  color:#fff;
-  text-shadow:0 1px 4px #333;
-}
-    .brand { display:none; }
-    main { width:min(100%,563px); padding:22px 30px 36px; }
     h1 {
-      margin:0 0 10px; font-family:Georgia,serif;
-      font-size:clamp(19px,4.8vw,24px); color:#914760;
-      text-transform:uppercase; font-weight:800;
+      margin: 0 0 10px;
+      font-family: Georgia, serif;
+      font-size: clamp(19px, 4.8vw, 24px);
+      color: #914760;
+      text-transform: uppercase;
+      font-weight: 800;
     }
-    .intro { display:none; }
-    .book-picker { margin:0 auto 27px; text-align:center; }
-    .book-options { display:flex; justify-content:center; gap:22px; }
+
+    .intro {
+      display: none;
+    }
+
+    .book-picker {
+      margin: 0 auto 27px;
+      text-align: center;
+    }
+
+    .book-options {
+      display: flex;
+      justify-content: center;
+      gap: 22px;
+    }
+
     .book-option {
-      width:116px; height:116px; padding:0; border:3px solid #6f6a8d;
-      border-radius:50%; overflow:hidden; background:#fff; cursor:pointer;
-      transition:transform .16s,border-color .16s,box-shadow .16s;
+      width: 116px;
+      height: 116px;
+      padding: 0;
+      border: 3px solid #6f6a8d;
+      border-radius: 50%;
+      overflow: hidden;
+      background: #fff;
+      cursor: pointer;
+      transition: transform .16s, border-color .16s, box-shadow .16s;
     }
-    .book-option img { display:block; width:100%; height:100%; object-fit:cover; }
+
+    .book-option img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
     .book-option.selected {
-      border:5px solid #e5b95f; transform:scale(1.06);
-      box-shadow:0 0 0 4px #91476035,0 4px 12px #14253f35;
+      border: 5px solid #e5b95f;
+      transform: scale(1.06);
+      box-shadow: 0 0 0 4px #91476035, 0 4px 12px #14253f35;
     }
-    .book-option:focus-visible { outline:3px solid #14253f; outline-offset:4px; }
- .scan-card {
-  background:#736e93;
-  border:0;
-  border-radius:20px;
-  padding:10px;
-  margin:0 auto;
-  box-shadow:none;
-}
 
-.camera-wrap {
-  height:min(42svh,340px);
-  min-height:220px;
-  background:#0d1b2a;
-  border-radius:14px;
-}
+    .book-option:focus-visible {
+      outline: 3px solid #14253f;
+      outline-offset: 4px;
+    }
+
+    .scan-card {
+      background: #736e93;
+      border: 0;
+      border-radius: 20px;
+      padding: 10px;
+      margin: 0 auto;
+      box-shadow: none;
+    }
+
+    .camera-wrap {
+      height: min(42svh, 340px);
+      min-height: 220px;
+      background: #0d1b2a;
+      border-radius: 14px;
+    }
+
     .camera-wrap.scanning {
-      position:fixed!important; inset:0!important; z-index:10000!important;
-      width:100vw!important; height:100dvh!important; min-height:0!important;
-      border-radius:0!important; background:#071321!important;
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 10000 !important;
+      width: 100vw !important;
+      height: 100dvh !important;
+      min-height: 0 !important;
+      border-radius: 0 !important;
+      background: #071321 !important;
     }
-    .camera-wrap.scanning a-scene { top:0!important; }
+
+    .camera-wrap.scanning a-scene {
+      top: 0 !important;
+    }
+
     .camera-wrap.scanning a-scene canvas,
-    .camera-wrap.scanning video { object-fit:cover!important; }
-    .scan-card .status { color:#fff; }
-    #startBtn {
-      margin-top:20px; background:#914760; color:#fff;
-      border-radius:14px; font-size:17px; letter-spacing:1px;
-      padding:15px 12px; box-shadow:0 4px 8px #14253f25;
+    .camera-wrap.scanning video {
+      object-fit: cover !important;
     }
-    .scan-card:has(.camera-wrap:not(.scanning)) #startBtn { }
-    .camera-hint { bottom:18px; font-size:18px; }
 
-/* ===== ENCABEZADO DURANTE EL ESCANEO ===== */
+    .scan-card .status {
+      color: #fff;
+    }
 
-.scan-header {
-  display: none;
-  position: absolute;
-  z-index: 4;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 129px;
-  min-height: 129px;
+    #startBtn {
+      margin-top: 20px;
+      background: #914760;
+      color: #fff;
+      border-radius: 14px;
+      font-size: 17px;
+      letter-spacing: 1px;
+      padding: 15px 12px;
+      box-shadow: 0 4px 8px #14253f25;
+    }
 
-  background-color: #914760;
-  background-image: url("./assets/header-scanner.png");
-  background-position: center top;
-  background-size: 563px 129px;
-  background-repeat: no-repeat;
-}
+    .scan-card:has(.camera-wrap:not(.scanning)) #startBtn {
+    }
 
-/* Mostrarlo únicamente mientras se escanea */
-body.is-scanning .camera-wrap .scan-header {
-  display: block;
-}
-    body.is-scanning .scan-header { display:block; }
-    .camera-wrap.scanning .camera-guide { top:129px; }
-.camera-wrap.scanning .camera-hint {
-  position: absolute !important;
-  top: auto !important;
-  bottom: 130px !important;
-  left: 15px;
-  right: 15px;
-  text-align: center;
-  z-index: 10002;
-  font-size: 16px;
-}
-.camera-back {
-  display:none;
-  position:fixed;
-  z-index:10003;
+    .camera-hint {
+      bottom: 18px;
+      font-size: 18px;
+    }
 
-  top:auto;
-  bottom:65px;
-  left:50%;
-  transform:translateX(-50%);
+    /* =========================================================
+       ENCABEZADO DURANTE EL ESCANEO
+       ========================================================= */
+    .scan-header {
+      display: none;
+      position: absolute;
+      z-index: 4;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 129px;
+      min-height: 129px;
+      background-color: #914760;
+      background-image: url("./assets/header-scanner.png");
+      background-position: center top;
+      background-size: 563px 129px;
+      background-repeat: no-repeat;
+    }
 
-  border:0;
-  border-radius:10px;
-  padding:10px 28px;
+    body.is-scanning .camera-wrap .scan-header {
+      display: block;
+    }
 
-  background:#914760;
-  color:white;
-  font-weight:800;
-  font-size:15px;
+    body.is-scanning .scan-header {
+      display: block;
+    }
 
-  box-shadow:0 3px 12px #0005;
-  cursor:pointer;
-  white-space:nowrap;
-}
-    body.is-scanning .camera-back { display:block; }
+    .camera-wrap.scanning .camera-guide {
+      top: 129px;
+    }
+
+    .camera-wrap.scanning .camera-hint {
+      position: absolute !important;
+      top: auto !important;
+      bottom: 130px !important;
+      left: 15px;
+      right: 15px;
+      text-align: center;
+      z-index: 10002;
+      font-size: 16px;
+    }
+
+    .camera-back {
+      display: none;
+      position: fixed;
+      z-index: 10003;
+      top: auto;
+      bottom: 65px;
+      left: 50%;
+      transform: translateX(-50%);
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 28px;
+      background: #914760;
+      color: white;
+      font-weight: 800;
+      font-size: 15px;
+      box-shadow: 0 3px 12px #0005;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    body.is-scanning .camera-back {
+      display: block;
+    }
+
     .page-footer {
     }
-@media(max-width:390px) {
-  main { padding:20px 30px 24px; }
-  .book-options { gap:18px; }
-  .book-option { width:108px;height:108px; }
-  .scan-card { padding:10px; }
-  .camera-wrap {
-    height:min(40svh,400px);
-    min-height:210px;
-  }
-  .app-header,.scan-header { height:124px; }
-}
 
+    @media (max-width: 390px) {
+      main {
+        padding: 20px 30px 24px;
+      }
 
-/* ===== ENCABEZADO DURANTE EL ESCANEO ===== */
+      .book-options {
+        gap: 18px;
+      }
 
-.app-header {
-  position: relative;
-  width: 100%;
-  height: 174px;
-  min-height: 174px;
-  padding: 0;
+      .book-option {
+        width: 108px;
+        height: 108px;
+      }
 
-background-color: #6b3047;
-background-image: url("./assets/header-scanner.png");
+      .scan-card {
+        padding: 10px;
+      }
 
-background-position: center top, left top;
-background-size: 563px 174px, 100% 100%;
-background-repeat: no-repeat;
+      .camera-wrap {
+        height: min(40svh, 400px);
+        min-height: 210px;
+      }
 
-  box-shadow: none;
-}
-
-
-body.is-scanning .scan-header {
-  display: block;
-}
-
-/* ===== CORRECCIÓN DE CENTRADO EN TODAS LAS PANTALLAS ===== */
-
-html, body {
-  width: 100%;
-  max-width: 100%;
-  margin: 0;
-  padding: 0;
-  overflow-x: hidden;
-}
-
-body {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-
-  min-height: 100vh;
-  min-height: 100dvh;
-}
-
-/* Encabezado y pie ocupan todo el ancho */
-.app-header,
-.scan-header,
-.page-footer {
-  width: 100%;
-}
-
-/* El encabezado principal debe tener fondo blanco */
-.app-header {
-  background-color: #6b3047 !important;
-}
-
-/* Columna principal siempre centrada */
-body > main {
-  background-color: #ffffff !important;
-  padding-bottom: 10px !important;
-  display: block;
-  width: min(563px, calc(100% - 32px));
-  max-width: 563px;
-  margin-left: auto !important;
-  margin-right: auto !important;
-  padding-left: 0;
-  padding-right: 0;
-  box-sizing: border-box;
-}
-
-/* Elementos interiores */
-.book-picker,
-.scan-card {
-  width: 100%;
-  box-sizing: border-box;
-}
-
-.book-options {
-  display: flex;
-  justify-content: center;
-  width: 100%;
-}
-
-/* Evita desplazamientos horizontales */
-.scan-card,
-.camera-wrap {
-  max-width: 100%;
-}
-
-/* ===== QUITAR RESALTADO CUADRADO EN CELULARES ===== */
-
-.book-option {
-  -webkit-appearance: none;
-  appearance: none;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.book-option:focus {
-  outline: none;
-}
-
-@media (hover: none) and (pointer: coarse) {
-  .book-option:focus,
-  .book-option:focus-visible,
-  .book-option:active {
-    outline: none;
-    box-shadow: none;
-  }
-}
-  
-    /* =========================================================
-       31. PERSONALIZAR EL BOTÓN VOLVER
-       Modificá estos cuatro valores para cambiar su tamaño:
-       - padding: alto y ancho interno del botón.
-       - font-size: tamaño del texto.
-       - min-width: ancho mínimo del botón.
-       ========================================================= */
-    .camera-back {
-      padding: 15px 42px;   /* ALTO 15px | ANCHO 42px */
-      font-size: 20px;      /* TAMAÑO DEL TEXTO */
-      min-width: 180px;     /* ANCHO MÍNIMO */
-      border-radius: 13px;  /* REDONDEO DE LAS ESQUINAS */
-      bottom: 30px; /* SUBE O BAJA EL BOTÓN */
+      .app-header,
+      .scan-header {
+        height: 124px;
+      }
     }
 
     /* =========================================================
-       32. ANIMACIÓN PERMANENTE DEL TÍTULO SCANNER
-       Se aplica tanto al encabezado principal como al encabezado
-       que aparece durante el escaneo.
-       Modificá:
-       - 3.2s: duración de cada latido (menos = más rápido).
-       - scale(1.045): intensidad del agrandamiento.
-       - sombras: intensidad del resplandor.
+       ENCABEZADO PRINCIPAL
+       ========================================================= */
+    .app-header {
+      position: relative;
+      width: 100%;
+      height: 174px;
+      min-height: 174px;
+      padding: 0;
+      background-color: #6b3047;
+      background-image: url("./assets/header-scanner.png");
+      background-position: center top, left top;
+      background-size: 563px 174px, 100% 100%;
+      background-repeat: no-repeat;
+      box-shadow: none;
+    }
+
+    body.is-scanning .scan-header {
+      display: block;
+    }
+
+    /* =========================================================
+       CENTRADO
+       ========================================================= */
+    html,
+    body {
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 0 !important;
+      height: auto !important;
+    }
+
+    .app-header,
+    .scan-header,
+    .page-footer {
+      width: 100%;
+    }
+
+    .app-header {
+      background-color: #6b3047 !important;
+    }
+
+    body > main {
+      background-color: #ffffff !important;
+      padding-bottom: 10px !important;
+      display: block;
+      width: min(563px, calc(100% - 32px));
+      max-width: 563px;
+      margin-left: auto !important;
+      margin-right: auto !important;
+      padding-left: 0;
+      padding-right: 0;
+      box-sizing: border-box;
+    }
+
+    .book-picker,
+    .scan-card {
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .book-options {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .scan-card,
+    .camera-wrap {
+      max-width: 100%;
+    }
+
+    /* =========================================================
+       QUITAR RESALTADO EN CELULARES
+       ========================================================= */
+    .book-option {
+      -webkit-appearance: none;
+      appearance: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .book-option:focus {
+      outline: none;
+    }
+
+    @media (hover: none) and (pointer: coarse) {
+      .book-option:focus,
+      .book-option:focus-visible,
+      .book-option:active {
+        outline: none;
+        box-shadow: none;
+      }
+    }
+
+    /* =========================================================
+       31. BOTÓN VOLVER
+       ========================================================= */
+    .camera-back {
+      padding: 15px 42px;
+      font-size: 20px;
+      min-width: 180px;
+      border-radius: 13px;
+      bottom: 30px;
+    }
+
+    /* =========================================================
+       32. ANIMACIÓN DEL TÍTULO
        ========================================================= */
     .brand-title {
       transform-origin: center center;
@@ -636,6 +754,7 @@ body > main {
           0 0 7px #fff,
           0 0 1px #fff;
       }
+
       45% {
         transform: scale(1.045);
         text-shadow:
@@ -643,6 +762,7 @@ body > main {
           0 0 10px #fff,
           0 0 17px #ffffffaa;
       }
+
       58% {
         transform: scale(1.015);
         text-shadow:
@@ -653,21 +773,17 @@ body > main {
     }
 
     /* =========================================================
-       33. LOGO CIRCULAR DEL LIBRO DURANTE EL ESCANEO
-       - width / height: tamaño del círculo.
-       - top: distancia desde arriba de la pantalla.
-       - border: grosor y color del borde.
-       El logo toma automáticamente la imagen del libro elegido.
+       33. LOGO DEL LIBRO DURANTE EL ESCANEO
        ========================================================= */
     .scan-book-logo {
       display: none;
       position: absolute;
       z-index: 5;
-      top: 140px;            /* DISTANCIA DESDE ARRIBA */
+      top: 140px;
       left: 50%;
       transform: translateX(-50%);
-      width: 100px;          /* ANCHO DEL CÍRCULO */
-      height: 100px;         /* ALTO DEL CÍRCULO */
+      width: 100px;
+      height: 100px;
       overflow: hidden;
       border: 4px solid #e5b95f;
       border-radius: 50%;
@@ -688,202 +804,185 @@ body > main {
       display: block;
     }
 
-    /* Mantiene el movimiento sutil también en dispositivos
-       que solicitan movimiento reducido, pero con menos efecto. */
     @media (prefers-reduced-motion: reduce) {
       .brand-title {
         animation-duration: 6s;
       }
     }
 
-/* =========================================================
-   34. TÍTULO DEL LIBRO DEBAJO DEL LOGO
-   ========================================================= */
+    /* =========================================================
+       34. TÍTULO DEL LIBRO
+       ========================================================= */
+    .scan-book-title {
+      display: none;
+      position: absolute;
+      z-index: 6;
+      top: 246px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: max-content;
+      max-width: 85%;
+      padding: 9px 18px;
+      border-radius: 10px;
+      background: transparent;
+      color: #ffffff;
+      font-size: 19px;
+      font-weight: bold;
+      text-align: center;
+      line-height: 1.2;
+      pointer-events: none;
+    }
 
-.scan-book-title {
-  display: none;
-  position: absolute;
-  z-index: 6;
-
-  /* POSICIÓN: distancia desde arriba */
-  top: 246px;
-
-  left: 50%;
-  transform: translateX(-50%);
-
-  /* TAMAÑO Y ANCHO */
-  width: max-content;
-  max-width: 85%;
-
-  /* APARIENCIA */
-  padding: 9px 18px;
-  border-radius: 10px;
-  background: transparent;
-
-  color: #ffffff;
-  font-size: 19px;
-  font-weight: bold;
-  text-align: center;
-  line-height: 1.2;
-
-
-  pointer-events: none;
-}
-
-/* Mostrar el título cuando la cámara está activa */
-body.is-scanning .camera-wrap .scan-book-title {
-  display: block;
-}
-
-/* =========================================================
-   35. VENTANA DE INVITACIÓN PARA INSTALAR READMIND
-   ========================================================= */
-
-.install-overlay {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 20000;
-  background: #101b2ccc;
-  align-items: center;
-  justify-content: center;
-  padding: 22px;
-}
-
-.install-overlay.show {
-  display: flex;
-}
-
-.install-box {
-  width: 100%;
-  max-width: 370px;
-  padding: 27px 22px;
-  border-radius: 22px;
-  background: #ffffff;
-  text-align: center;
-  box-shadow: 0 10px 35px #0005;
-}
-
-.install-box h2 {
-  margin: 0 0 12px;
-  color: #914760;
-  font-family: Georgia, serif;
-  font-size: 25px;
-}
-
-.install-box p {
-  margin: 0 0 20px;
-  color: #637084;
-  font-size: 15px;
-  line-height: 1.5;
-}
-
-.install-button {
-  width: 100%;
-  padding: 15px;
-  border: 0;
-  border-radius: 13px;
-  background: #914760;
-  color: white;
-  font-size: 16px;
-  font-weight: 800;
-  cursor: pointer;
-}
-
-.install-close-row {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 22px; /* separa el contador del botón Ahora no */
-  margin-top: 14px;
-}
-
-.install-close {
-  margin: 0;
-  border: 0;
-  background: transparent;
-  color: #637084;
-  font-size: 14px;
-  cursor: pointer;
-}
-
-.install-countdown {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 30px;
-  height: 30px;
-  border: 1px solid #914760;
-  border-radius: 50%;
-  color: #914760;
-  font-size: 14px;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-}
-
-
+    body.is-scanning .camera-wrap .scan-book-title {
+      display: block;
+    }
 
     /* =========================================================
-       36. AJUSTES VISUALES APROBADOS - PANTALLA PRINCIPAL
+       35. VENTANA DE INSTALACIÓN
        ========================================================= */
-.book-picker {
-  margin: -15px auto 20px;
-}
-/* =====================================================
-   TÍTULO SOBRE LA PESTAÑA VIOLETA DEL ENCABEZADO
-   ===================================================== */
+    .install-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 20000;
+      background: #101b2ccc;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+    }
 
-:root {
-  --titulo-libro-top: 84%;
-  --titulo-libro-tamano: clamp(12px, 1.7vw, 20px);
-  --titulo-libro-ancho: 75%;
-}
+    .install-overlay.show {
+      display: flex;
+    }
 
-.book-picker-title {
-  position: absolute;
+    .install-box {
+      width: 100%;
+      max-width: 370px;
+      padding: 27px 22px;
+      border-radius: 22px;
+      background: #ffffff;
+      text-align: center;
+      box-shadow: 0 10px 35px #0005;
+    }
 
-  /* POSICIÓN FIJA */
-  top: 146px;
-  left: 50%;
-  transform: translate(-50%, -50%);
+    .install-box h2 {
+      margin: 0 0 12px;
+      color: #914760;
+      font-family: Georgia, serif;
+      font-size: 25px;
+    }
 
-  /* TAMAÑO FIJO */
-  width: max-content;
-  max-width: none;
-  margin: 0;
-  padding: 0;
+    .install-box p {
+      margin: 0 0 20px;
+      color: #637084;
+      font-size: 15px;
+      line-height: 1.5;
+    }
 
-  /* TIPOGRAFÍA FIJA */
-  font-family: Arial, sans-serif;
-  font-size: 14px;
-  font-weight: 900;
-  line-height: 1.15;
-  letter-spacing: 0;
+    .install-button {
+      width: 100%;
+      padding: 15px;
+      border: 0;
+      border-radius: 13px;
+      background: #914760;
+      color: white;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
 
-  color: #ffffff;
-  text-align: center;
-  text-transform: uppercase;
-  white-space: nowrap;
+    .install-close-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+      margin-top: 14px;
+    }
 
-  background: transparent;
-  clip-path: none;
-  border-radius: 0;
+    .install-close {
+      margin: 0;
+      border: 0;
+      background: transparent;
+      color: #637084;
+      font-size: 14px;
+      cursor: pointer;
+    }
 
-  z-index: 5;
-  pointer-events: none;
-}
-    .book-options { gap: 22px; }
+    .install-countdown {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border: 1px solid #914760;
+      border-radius: 50%;
+      color: #914760;
+      font-size: 14px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
 
-    /* Tarjeta de escaneo más compacta, como en la referencia. */
-    .scan-card { padding: 12px; }
-margin-bottom: 0;
+    /* =========================================================
+       36. AJUSTES VISUALES DE LA PANTALLA PRINCIPAL
+       ========================================================= */
+    .book-picker {
+      margin: -15px auto 20px;
+    }
+
+    :root {
+      --titulo-libro-top: 84%;
+      --titulo-libro-tamano: clamp(12px, 1.7vw, 20px);
+      --titulo-libro-ancho: 75%;
+    }
+
+    .book-picker-title {
+      position: absolute;
+      top: 146px;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: max-content;
+      max-width: none;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      font-size: 14px;
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: 0;
+      color: #ffffff;
+      text-align: center;
+      text-transform: uppercase;
+      white-space: nowrap;
+      background: transparent;
+      clip-path: none;
+      border-radius: 0;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .book-options {
+      gap: 22px;
+    }
+
+    .scan-card {
+      padding: 12px;
+    }
+
     .camera-wrap {
       height: min(31svh, 280px);
       min-height: 190px;
       border-radius: 16px;
     }
-    .camera-guide { padding-top: 38px; }
-    .frame { width: 82%; height: 57%; }
+
+    .camera-guide {
+      padding-top: 38px;
+    }
+
+    .frame {
+      width: 82%;
+      height: 57%;
+    }
+
     .camera-hint {
       top: 18px;
       bottom: auto;
@@ -891,59 +990,57 @@ margin-bottom: 0;
       right: 12px;
       font-size: clamp(14px, 3.5vw, 18px);
     }
-    .scan-card .status { margin-top: 17px; }
+
+    .scan-card .status {
+      margin-top: 17px;
+    }
+
     #startBtn {
       margin-top: 16px;
       padding: 15px 12px;
     }
 
-/* Pie gráfico con botón W independiente y editable. */
-.page-footer {
-  --footer-bajar: 16px;
-  --footer-linea-bordo: 32px;
+    /* =========================================================
+       FOOTER GRÁFICO
+       ========================================================= */
+    .page-footer {
+      --footer-bajar: 16px;
+      --footer-linea-bordo: 32px;
 
-  position: relative !important;
-  width: 100% !important;
+      position: relative !important;
+      width: 100% !important;
+      height: min(32.86vw, 185px) !important;
+      min-height: 0 !important;
+      max-height: 185px !important;
+      flex: 0 0 min(32.86vw, 185px) !important;
+      background-color: #6b3047 !important;
 
-  height: min(32.86vw, 185px) !important;
-  min-height: 0 !important;
-  max-height: 185px !important;
-  flex: 0 0 min(32.86vw, 185px) !important;
+      background-image:
+        url("./assets/footer-bar.png"),
+        linear-gradient(
+          to bottom,
+          #ffffff 0,
+          #ffffff var(--footer-linea-bordo),
+          #914760 var(--footer-linea-bordo),
+          #914760 100%
+        ) !important;
 
-  background-color: #6b3047 !important;
+      background-position:
+        center var(--footer-bajar),
+        center center !important;
 
-  background-image:
-    url("./assets/footer-bar.png"),
-    linear-gradient(
-      to bottom,
-      #ffffff 0,
-      #ffffff var(--footer-linea-bordo),
-      #914760 var(--footer-linea-bordo),
-      #914760 100%
-    ) !important;
+      background-size:
+        min(100vw, 563px) auto,
+        min(100vw, 563px) 100% !important;
 
+      background-repeat: no-repeat !important;
+      overflow: visible !important;
+    }
 
-  background-position:
-    center var(--footer-bajar),
-    center center !important;
+    .page-footer img {
+      display: none !important;
+    }
 
-  background-size:
-    min(100vw, 563px) auto,
-    min(100vw, 563px) 100% !important;
-
-  background-repeat: no-repeat !important;
-
-overflow: visible !important;
-}
-
-/* Ya no se necesita una extensión artificial: el fondo exterior de la página es bordó. */
-.page-footer img {
-  display: none !important;
-}
-
-.page-footer img {
-  display: none !important;
-}
     .footer-art {
       display: block;
       width: 100%;
@@ -951,311 +1048,312 @@ overflow: visible !important;
       min-height: 66px;
       object-fit: cover;
     }
-    /* =====================================================
-   BOTÓN WEB: IMAGEN CON POSICIÓN Y TAMAÑO FIJOS
-   ===================================================== */
 
-/* CONTENEDOR CENTRADO SOBRE LA IMAGEN DEL FOOTER */
-.footer-inner {
-  position: absolute;
-  top: var(--footer-bajar);
-  left: 50%;
-  transform: translateX(-50%);
-
-  width: min(100vw, 563px);
-  aspect-ratio: 1047 / 277;
-
-  pointer-events: none;
-  z-index: 5;
-}
-
-/* BOTÓN WEB ALINEADO CON @READMINDBK */
-.footer-web-button {
-  position: absolute;
-
-  left: 91.6%;
-  top: 39.5%;
-
-  transform: translate(-50%, -50%);
-
-  width: 45px;
-  height: 45px;
-  min-width: 42px;
-  min-height: 42px;
-
-  padding: 0;
-  border: 0;
-  background: transparent;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  cursor: pointer;
-  pointer-events: auto;
-  z-index: 5;
-
-  -webkit-tap-highlight-color: transparent;
-}
-
-.footer-web-button img {
-  display: block !important;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-
-
-
-
-.footer-web-button img {
-  display: block !important;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-    @media (max-width: 390px) {
-      .book-options { gap: 14px; }
-      .book-option { width: 100px; height: 100px; }
-      .scan-card { padding: 10px; }
-      .camera-wrap { height: min(31svh, 250px); min-height: 180px; }
-      .footer-art { min-height: 58px; }
+    /* =========================================================
+       BOTÓN WEB DEL FOOTER
+       ========================================================= */
+    .footer-inner {
+      position: absolute;
+      top: var(--footer-bajar);
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(100vw, 563px);
+      aspect-ratio: 1047 / 277;
+      pointer-events: none;
+      z-index: 5;
     }
 
+    .footer-web-button {
+      position: absolute;
+      left: 91.6%;
+      top: 39.5%;
+      transform: translate(-50%, -50%);
+      width: 45px;
+      height: 45px;
+      min-width: 42px;
+      min-height: 42px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      pointer-events: auto;
+      z-index: 5;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-/* =====================================================
-   CONTENEDOR CENTRAL CON IMAGEN DE FONDO EDITABLE
-   Para cambiar el tamaño, modificá width o max-width.
-   La proporción de la imagen se conserva automáticamente.
-   ===================================================== */
-.scan-card {
-  padding: 0 !important;
-  margin: 0 auto !important;
-  background: transparent !important;
-  border: 0 !important;
-  box-shadow: none !important;
-}
-.scan-visual {
-  position: relative;
-  width: 80%; 
-  margin-left: auto;
-  margin-right: auto;
-  aspect-ratio: 372 / 447;
-  background-image: url("./assets/camara-base.png");
-  background-position: center;
-  background-size: 100% 100%;
-  background-repeat: no-repeat;
-}
-.camera-wrap {
-  position: absolute !important;
-  left: 10.5% !important;
-  top: 20.5% !important;
-  width: 78% !important;
-  height: 38.5% !important;
-  min-height: 0 !important;
-  border-radius: 16px !important;
-  overflow: hidden;
-  background: transparent !important;
-}
-.camera-wrap:not(.scanning) a-scene { display: none !important; }
-.camera-wrap:not(.scanning) .camera-guide { display: none !important; }
-.camera-wrap.scanning .camera-guide { display: flex !important; }
-.camera-hint {
-  position: absolute !important;
-  top: 7.3% !important;
-  bottom: auto !important;
-  left: 7% !important;
-  right: 7% !important;
-  transform: none !important;
-  z-index: 5;
-  color: #fff;
-  text-align: center;
-  font-size: clamp(12px, 3.6vw, 18px);
-  line-height: 1.2;
-  text-shadow: 0 1px 4px #000;
-}
-.scan-visual > .status {
-  position: absolute;
-  top: 75.3%;
-  left: 5%;
-  width: 90%;
-  margin: 0 !important;
-  min-height: 0;
-  color: #fff !important;
-  text-align: center;
-  font-size: clamp(12px, 3.6vw, 17px);
-  line-height: 1.25;
-  z-index: 5;
-}
-.scan-visual > #startBtn {
-  position: absolute;
-  top: 83.1%;
-  left: 5%;
-  width: 90%;
-  height: 11.8%;
-  min-height: 0;
-  margin: 0 !important;
-  padding: 0 8px !important;
-  border: 0;
-  border-radius: 12px;
-  background: transparent !important;
-  color: #fff !important;
-  box-shadow: none !important;
-  font-size: clamp(12px, 3.8vw, 17px) !important;
-  font-weight: 800;
-  letter-spacing: .5px;
-  z-index: 6;
-}
-.scan-visual [hidden] { display: none !important; }
+    .footer-web-button img {
+      display: block !important;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
 
-/* =====================================================
-   TAMAÑO DE LA TARJETA DE RECONOCIMIENTO (EDITABLE)
-   1.30 = 30% más grande. Cambiá este número para ajustar
-   el tamaño: 1.00 = original, 1.20 = 20% más grande.
-   El centrado se mantiene automáticamente.
-   ===================================================== */
-:root {
-  --result-card-scale: 1.10;
-}
+    @media (max-width: 390px) {
+      .book-options {
+        gap: 14px;
+      }
 
-/* Al reconocer una imagen, desaparece camara-base.png y la tarjeta
-   ocupa y centra su contenido dentro del mismo espacio visual. */
-.scan-visual.has-result {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-image: none !important;
-}
+      .book-option {
+        width: 100px;
+        height: 100px;
+      }
 
-.scan-visual.has-result > .camera-hint,
-.scan-visual.has-result > .status,
-.scan-visual.has-result > #startBtn {
-  display: none !important;
-}
+      .scan-card {
+        padding: 10px;
+      }
 
-.scan-visual .result {
-  display: none;
-  width: 90%;
-  max-width: 430px;
-  margin: 0;
-  padding: 16px;
-  transform: scale(var(--result-card-scale));
-  transform-origin: center center;
-  border: 1px solid #e9e2d3;
-  border-radius: 19px;
-  background: #fffdf8;
-  box-shadow: 0 5px 18px #14253f18;
-}
+      .camera-wrap {
+        height: min(31svh, 250px);
+        min-height: 180px;
+      }
 
-.scan-visual .result.show {
-  display: block;
-  animation: rise .35s ease-out;
-}
+      .footer-art {
+        min-height: 58px;
+      }
+    }
 
-.scan-visual .result .found-tag {
-  display: block;
-  margin-bottom: 12px;
-  text-align: center;
-  font-size: 12px;
-}
+    /* =========================================================
+       CONTENEDOR CENTRAL CON IMAGEN DE FONDO
+       ========================================================= */
+    .scan-card {
+      padding: 0 !important;
+      margin: 0 auto !important;
+      background: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+    }
 
-.scan-visual .result #againBtn {
-  display: block;
-  width: 100%;
-  height: auto;
-  min-height: 42px;
-  margin: 0 0 14px;
-  padding: 10px 8px !important;
-  background: #914760 !important;
-  color: #fff !important;
-  font-size: clamp(11px, 3.2vw, 15px) !important;
-  border-radius: 10px;
-  box-shadow: none !important;
-  position: static;
-}
+    .scan-visual {
+      position: relative;
+      width: 80%;
+      margin-left: auto;
+      margin-right: auto;
+      aspect-ratio: 372 / 447;
+      background-image: url("./assets/camara-base.png");
+      background-position: center;
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
+    }
 
-/* BOTÓN DESCUBRIR CONTENIDO: modificar el tamaño desde esta variable */
-:root {
-  --open-btn-font-size: 14px;
-}
+    .camera-wrap {
+      position: absolute !important;
+      left: 10.5% !important;
+      top: 20.5% !important;
+      width: 78% !important;
+      height: 38.5% !important;
+      min-height: 0 !important;
+      border-radius: 16px !important;
+      overflow: hidden;
+      background: transparent !important;
+    }
 
-.scan-visual .result #openBtn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  margin-top: 4px;
-  text-align: center;
-  font-size: var(--open-btn-font-size);
-}
+    .camera-wrap:not(.scanning) a-scene {
+      display: none !important;
+    }
 
-.scan-visual .result .result-row {
-  align-items: center;
-  gap: 12px;
-  margin: 10px 0 14px;
-}
+    .camera-wrap:not(.scanning) .camera-guide {
+      display: none !important;
+    }
 
-.scan-visual .result .result-image {
-  flex: 0 0 78px;
-  width: 78px;
-  height: 96px;
-}
+    .camera-wrap.scanning .camera-guide {
+      display: flex !important;
+    }
 
-.scan-visual .result h2 {
-  font-size: clamp(18px, 4.5vw, 23px);
-}
+    .camera-hint {
+      position: absolute !important;
+      top: 7.3% !important;
+      bottom: auto !important;
+      left: 7% !important;
+      right: 7% !important;
+      transform: none !important;
+      z-index: 5;
+      color: #fff;
+      text-align: center;
+      font-size: clamp(12px, 3.6vw, 18px);
+      line-height: 1.2;
+      text-shadow: 0 1px 4px #000;
+    }
 
-.scan-visual .result .description {
-  font-size: 12px;
-}
+    .scan-visual > .status {
+      position: absolute;
+      top: 75.3%;
+      left: 5%;
+      width: 90%;
+      margin: 0 !important;
+      min-height: 0;
+      color: #fff !important;
+      text-align: center;
+      font-size: clamp(12px, 3.6vw, 17px);
+      line-height: 1.25;
+      z-index: 5;
+    }
 
-/* Durante el escaneo, la cámara vuelve a ocupar toda la pantalla. */
-.camera-wrap.scanning {
-  position: fixed !important;
-  inset: 0 !important;
-  z-index: 10000 !important;
-  width: 100vw !important;
-  height: 100dvh !important;
-  min-height: 0 !important;
-  border-radius: 0 !important;
-  background: #000 !important;
-}
-.camera-wrap.scanning a-scene { display: block !important; }
-.camera-wrap.scanning .camera-guide {
-  position: absolute;
-  inset: 129px 0 0;
-}
-body.is-scanning .camera-hint {
-  position: fixed !important;
-  top: auto !important;
-  bottom: 130px !important;
-  left: 15px !important;
-  right: 15px !important;
-  z-index: 10002;
-  font-size: 16px;
-}
-/* ===== POSICIÓN DEL TEXTO BUSCANDO IMAGEN ===== */
+    .scan-visual > #startBtn {
+      position: absolute;
+      top: 83.1%;
+      left: 5%;
+      width: 90%;
+      height: 11.8%;
+      min-height: 0;
+      margin: 0 !important;
+      padding: 0 8px !important;
+      border: 0;
+      border-radius: 12px;
+      background: transparent !important;
+      color: #fff !important;
+      box-shadow: none !important;
+      font-size: clamp(12px, 3.8vw, 17px) !important;
+      font-weight: 800;
+      letter-spacing: .5px;
+      z-index: 6;
+    }
 
-:root {
-  --distancia-buscando: 15px; /* MODIFICAR DISTANCIA */
-}
+    .scan-visual [hidden] {
+      display: none !important;
+    }
 
-.camera-wrap.scanning .camera-hint {
-  top: auto !important;
-  bottom: auto !important;
-  transform: none !important;
-}
+    /* =========================================================
+       TARJETA DE RECONOCIMIENTO
+       ========================================================= */
+    :root {
+      --result-card-scale: 1.10;
+    }
 
+    .scan-visual.has-result {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-image: none !important;
+    }
 
+    .scan-visual.has-result > .camera-hint,
+    .scan-visual.has-result > .status,
+    .scan-visual.has-result > #startBtn {
+      display: none !important;
+    }
 
-    /* =====================================================
-       POSICIÓN DEL MENSAJE "BUSCANDO IMAGEN"
-       Cambiá --distancia-buscando para acercar o alejar el texto
-       del borde inferior del marco.
-       ===================================================== */
+    .scan-visual .result {
+      display: none;
+      width: 90%;
+      max-width: 430px;
+      margin: 0;
+      padding: 16px;
+      transform: scale(var(--result-card-scale));
+      transform-origin: center center;
+      border: 1px solid #e9e2d3;
+      border-radius: 19px;
+      background: #fffdf8;
+      box-shadow: 0 5px 18px #14253f18;
+    }
+
+    .scan-visual .result.show {
+      display: block;
+      animation: rise .35s ease-out;
+    }
+
+    .scan-visual .result .found-tag {
+      display: block;
+      margin-bottom: 12px;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    .scan-visual .result #againBtn {
+      display: block;
+      width: 100%;
+      height: auto;
+      min-height: 42px;
+      margin: 0 0 14px;
+      padding: 10px 8px !important;
+      background: #914760 !important;
+      color: #fff !important;
+      font-size: clamp(11px, 3.2vw, 15px) !important;
+      border-radius: 10px;
+      box-shadow: none !important;
+      position: static;
+    }
+
+    :root {
+      --open-btn-font-size: 14px;
+    }
+
+    .scan-visual .result #openBtn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      margin-top: 4px;
+      text-align: center;
+      font-size: var(--open-btn-font-size);
+    }
+
+    .scan-visual .result .result-row {
+      align-items: center;
+      gap: 12px;
+      margin: 10px 0 14px;
+    }
+
+    .scan-visual .result .result-image {
+      flex: 0 0 78px;
+      width: 78px;
+      height: 96px;
+    }
+
+    .scan-visual .result h2 {
+      font-size: clamp(18px, 4.5vw, 23px);
+    }
+
+    .scan-visual .result .description {
+      font-size: 12px;
+    }
+
+    /* =========================================================
+       CÁMARA EN PANTALLA COMPLETA
+       ========================================================= */
+    .camera-wrap.scanning {
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 10000 !important;
+      width: 100vw !important;
+      height: 100dvh !important;
+      min-height: 0 !important;
+      border-radius: 0 !important;
+      background: #000 !important;
+    }
+
+    .camera-wrap.scanning a-scene {
+      display: block !important;
+    }
+
+    .camera-wrap.scanning .camera-guide {
+      position: absolute;
+      inset: 129px 0 0;
+    }
+
+    body.is-scanning .camera-hint {
+      position: fixed !important;
+      top: auto !important;
+      bottom: 130px !important;
+      left: 15px !important;
+      right: 15px !important;
+      z-index: 10002;
+      font-size: 16px;
+    }
+
+    /* =========================================================
+       POSICIÓN DEL TEXTO BUSCANDO IMAGEN
+       ========================================================= */
     :root {
       --distancia-buscando: 15px;
+    }
+
+    .camera-wrap.scanning .camera-hint {
+      top: auto !important;
+      bottom: auto !important;
+      transform: none !important;
     }
 
     .camera-wrap.scanning .camera-guide .frame {
@@ -1281,7 +1379,6 @@ body.is-scanning .camera-hint {
       white-space: normal;
     }
 
-    /* Cuenta regresiva junto al mensaje BUSCANDO IMAGEN. */
     .scan-countdown {
       display: inline-block;
       margin-left: 5px;
@@ -1290,514 +1387,590 @@ body.is-scanning .camera-hint {
       font-variant-numeric: tabular-nums;
       text-shadow: 0 1px 4px #000;
     }
-    .scan-countdown[hidden] { display: none !important; }
 
-/* =========================================================
-   PANEL BLANCO ÚNICO Y ADAPTABLE
-   Este es el único fondo blanco del área central.
-   Ancho: se adapta a la pantalla hasta el máximo indicado.
-   Alto: crece con el contenido y cubre como mínimo la pantalla.
-   ========================================================= */
-:root {
-  --panel-ancho: 563px;       /* Ancho máximo del panel */
-  --panel-solape-superior: 50px; /* Cuánto sube detrás del encabezado */
-}
+    .scan-countdown[hidden] {
+      display: none !important;
+    }
 
-/* El encabezado conserva su imagen, pero ya no crea otro recuadro blanco. */
-.app-header {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  height: 174px;
-  min-height: 174px;
-  padding: 0;
-  background-color: transparent !important;
-  background-image: url("./assets/header-scanner.png");
-  background-position: center top;
-  background-size: 563px 174px;
-  background-repeat: no-repeat;
-  box-shadow: none;
-}
+    /* =========================================================
+       PANEL BLANCO CENTRAL
+       ========================================================= */
+    :root {
+      --panel-ancho: 563px;
+      --panel-solape-superior: 50px;
+    }
 
-/* Un solo panel: empieza 50px antes, por detrás de la parte inferior
-   transparente del encabezado, y continúa por todo el contenido. */
-body > main {
-  position: relative;
-  z-index: 1;
+    .app-header {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 174px;
+      min-height: 174px;
+      padding: 0;
+      background-color: transparent !important;
+      background-image: url("./assets/header-scanner.png");
+      background-position: center top;
+      background-size: 563px 174px;
+      background-repeat: no-repeat;
+      box-shadow: none;
+    }
 
-  /* MISMO ANCHO QUE EL ENCABEZADO Y EL FOOTER */
-  width: min(var(--panel-ancho), 100%);
-  max-width: var(--panel-ancho);
+    body > main {
+      position: relative;
+      z-index: 1;
+      width: min(var(--panel-ancho), 100%);
+      max-width: var(--panel-ancho);
+      margin-top: calc(-1 * var(--panel-solape-superior));
+      margin-left: auto !important;
+      margin-right: auto !important;
+      padding-top: calc(22px + var(--panel-solape-superior));
+      padding-bottom: 10px !important;
+      padding-left: 0;
+      padding-right: 0;
+      min-height: 0 !important;
+      display: block;
+      box-sizing: border-box;
+      background: #ffffff !important;
+    }
 
-  margin-top: calc(-1 * var(--panel-solape-superior));
-  margin-left: auto !important;
-  margin-right: auto !important;
+    .app-header .header-content {
+      z-index: 2;
+    }
 
-  padding-top: calc(22px + var(--panel-solape-superior));
-  padding-bottom: 10px !important;
-  padding-left: 0;
-  padding-right: 0;
+    .app-header .book-picker-title {
+      z-index: 5;
+      color: #ffffff !important;
+    }
 
-min-height: 0 !important;
+    /* =========================================================
+       ENCABEZADO 2
+       ========================================================= */
+    body.is-scanning > .app-header {
+      display: none !important;
+    }
 
-  display: block;
-  box-sizing: border-box;
-  background: #ffffff !important;
-}
+    .scan-header {
+      display: none;
+      position: absolute;
+      z-index: 4;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 129px;
+      min-height: 129px;
+      background-color: #914760;
+      background-image: url("./assets/header-scanner.png");
+      background-position: center top;
+      background-size: 563px 174px;
+      background-repeat: no-repeat;
+    }
 
-/* El texto del título mantiene su color blanco. */
-.app-header .header-content {
-  z-index: 2;
-}
+    body.is-scanning .camera-wrap .scan-header {
+      display: block !important;
+    }
 
-.app-header .book-picker-title {
-  z-index: 5;
-  color: #ffffff !important;
-}
+    .scan-header .header-content {
+      position: absolute !important;
+      top: 50px !important;
+      left: 0 !important;
+      width: 100% !important;
+      text-align: center !important;
+      z-index: 10002 !important;
+    }
 
-/* =====================================================
-   ENCABEZADO 2: CONFIGURACIÓN DEFINITIVA
-   ===================================================== */
+    .scan-header .brand-title {
+      display: block !important;
+      position: relative !important;
+      top: 0;
+    }
 
-/* Ocultar el encabezado principal durante el escaneo */
-body.is-scanning > .app-header {
-  display: none !important;
-}
+    .scan-header .brand-subtitle {
+      display: block !important;
+      position: relative !important;
+      top: 0;
+      margin-top: 2px !important;
+    }
 
-/* Configuración visual del encabezado 2 */
-.scan-header {
-  display: none;
-  position: absolute;
-  z-index: 4;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 129px;
-  min-height: 129px;
+    .camera-wrap.scanning .camera-guide {
+      position: absolute !important;
+      top: 174px !important;
+      right: 0 !important;
+      bottom: 0 !important;
+      left: 0 !important;
+    }
 
-  background-color: #914760;
-  background-image: url("./assets/header-scanner.png");
-  background-position: center top;
-  background-size: 563px 174px;
-  background-repeat: no-repeat;
-}
+    body:not(.is-scanning) .scan-header {
+      display: none !important;
+    }
 
-/* Mostrar el encabezado 2 únicamente durante el escaneo */
-body.is-scanning .camera-wrap .scan-header {
-  display: block !important;
-}
+    body.is-scanning .footer-web-button {
+      display: none !important;
+    }
 
-/* =====================================================
-   POSICIÓN DEL TÍTULO Y SUBTÍTULO DEL ENCABEZADO 2
-   ===================================================== */
+    /* =========================================================
+       35. CONTENIDO INTERNO
+       ========================================================= */
+    main.content-open .scan-area {
+      display: none !important;
+    }
 
-/* Posición vertical del conjunto de textos */
-.scan-header .header-content {
-  position: absolute !important;
-  top: 50px !important; /* SUBIR O BAJAR AMBOS TEXTOS */
-  left: 0 !important;
-  width: 100% !important;
-  text-align: center !important;
-  z-index: 10002 !important;
-}
+    #contentScreen {
+      display: none;
+      width: 100%;
+      margin: 0 auto 24px;
+      padding: 16px;
+      border-radius: 20px;
+      background: #fffdf8;
+      box-shadow: 0 5px 18px #14253f18;
+      text-align: center;
+    }
 
-/* TÍTULO: SCANNER MIND */
-.scan-header .brand-title {
-  display: block !important;
-  position: relative !important;
-  top: 0px; /* SUBIR O BAJAR SOLO EL TÍTULO */
-}
+    #contentScreen.show {
+      display: block;
+      animation: rise .35s ease-out;
+    }
 
-/* SUBTÍTULO: EXPLORA - DESCUBRE - APRENDE */
-.scan-header .brand-subtitle {
-  display: block !important;
-  position: relative !important;
-  top: 0px; /* SUBIR O BAJAR SOLO EL SUBTÍTULO */
-  margin-top: 2px !important;
-}
+    #contentScreen .content-title {
+      margin: 0 0 14px;
+      color: #914760;
+      font-family: Georgia, serif;
+      font-size: clamp(22px, 5vw, 28px);
+    }
 
-/* El marco de la cámara comienza debajo del encabezado */
-.camera-wrap.scanning .camera-guide {
-  position: absolute !important;
-  top: 174px !important;
-  right: 0 !important;
-  bottom: 0 !important;
-  left: 0 !important;
-}
+    #contentScreen .content-cover {
+      display: block;
+      width: 100%;
+      max-width: 430px;
+      max-height: 52vh;
+      margin: 0 auto 16px;
+      object-fit: contain;
+      border-radius: 16px;
+    }
 
-/* Ocultar el encabezado 2 cuando no se escanea */
-body:not(.is-scanning) .scan-header {
-  display: none !important;
-}
+    #contentScreen .content-audio-button {
+      display: block;
+      width: min(200px, 100%);
+      min-height: 48px;
+      margin: 0 auto 15px;
+      border: 0;
+      border-radius: 14px;
+      background: #2f80ed;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
 
-/* Ocultar el botón WEB durante el escaneo */
-body.is-scanning .footer-web-button {
-  display: none !important;
-}
+    #contentScreen .content-progress {
+      display: block;
+      width: 100%;
+      margin: 0 auto 8px;
+      accent-color: #2f80ed;
+      cursor: pointer;
+    }
 
-  
+    #contentScreen .content-time {
+      margin: 0;
+      color: #637084;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
 
-/* =========================================================
-   35. PANTALLA DE CONTENIDO INTERNO — PERSONAJES CON AUDIO
-   ========================================================= */
-main.content-open .scan-area { display: none !important; }
-#contentScreen {
-  display: none;
-  width: 100%;
-  margin: 0 auto 24px;
-  padding: 16px;
-  border-radius: 20px;
-  background: #fffdf8;
-  box-shadow: 0 5px 18px #14253f18;
-  text-align: center;
-}
-#contentScreen.show { display: block; animation: rise .35s ease-out; }
-#contentScreen .content-title {
-  margin: 0 0 14px;
-  color: #914760;
-  font-family: Georgia, serif;
-  font-size: clamp(22px, 5vw, 28px);
-}
-#contentScreen .content-cover {
-  display: block;
-  width: 100%;
-  max-width: 430px;
-  max-height: 52vh;
-  margin: 0 auto 16px;
-  object-fit: contain;
-  border-radius: 16px;
-}
-#contentScreen .content-audio-button {
-  display: block;
-  width: min(200px, 100%);
-  min-height: 48px;
-  margin: 0 auto 15px;
-  border: 0;
-  border-radius: 14px;
-  background: #2f80ed;
-  color: #fff;
-  font-size: 16px;
-  font-weight: 800;
-  cursor: pointer;
-}
-#contentScreen .content-progress {
-  display: block;
-  width: 100%;
-  margin: 0 auto 8px;
-  accent-color: #2f80ed;
-  cursor: pointer;
-}
-#contentScreen .content-time {
-  margin: 0;
-  color: #637084;
-  font-size: 13px;
-  font-variant-numeric: tabular-nums;
-}
-#contentScreen .content-code {
-  margin: 28px auto 0;
-}
-#contentScreen .content-code-title {
-  margin: 0 0 12px;
-  color: #2f80ed;
-  font-size: 25px;
-  font-weight: 800;
-}
-#contentScreen .content-code-circle {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 168px;
-  height: 168px;
-  margin: 0 auto;
-  border: 22px solid #2f80ed;
-  border-radius: 50%;
-  background: #fff;
-}
-#contentScreen .content-code-letter {
-  color: #e9666b;
-  font-size: 76px;
-  font-weight: 800;
-  line-height: 1;
-}
-#contentScreen .content-back {
-  display: block;
-  width: 136px;
-  min-height: 46px;
-  margin: 32px auto 0;
-  border: 0;
-  border-radius: 12px;
-  background: #984d6a;
-  color: #fff;
-  font-size: 15px;
-  font-weight: 800;
-  cursor: pointer;
-}
-#contentScreen .content-pending {
-  margin: 20px 0;
-  color: #637084;
-  font-size: 15px;
-  line-height: 1.5;
-}
-@media (max-width: 390px) {
-  #contentScreen { padding: 13px; }
-  #contentScreen .content-cover { max-height: 46vh; }
-}
+    #contentScreen .content-code {
+      margin: 28px auto 0;
+    }
 
+    #contentScreen .content-code-title {
+      margin: 0 0 12px;
+      color: #2f80ed;
+      font-size: 25px;
+      font-weight: 800;
+    }
 
-/* =========================================================
-   37. PÁGINA COMPLETA DEL PERSONAJE
-   Oculta toda la aplicación mientras se muestra el contenido.
-   ========================================================= */
+    #contentScreen .content-code-circle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 168px;
+      height: 168px;
+      margin: 0 auto;
+      border: 22px solid #2f80ed;
+      border-radius: 50%;
+      background: #fff;
+    }
 
-#readmindContentFrame {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 999999;
-  width: 100%;
-  height: 100%;
-  height: 100dvh;
-  border: 0;
-  margin: 0;
-  padding: 0;
-  background: #ffffff;
-}
+    #contentScreen .content-code-letter {
+      color: #e9666b;
+      font-size: 76px;
+      font-weight: 800;
+      line-height: 1;
+    }
 
-/* ==========================================
-   AJUSTE FINAL: ELIMINAR ESPACIO INFERIOR
-   ========================================== */
+    #contentScreen .content-back {
+      display: block;
+      width: 136px;
+      min-height: 46px;
+      margin: 32px auto 0;
+      border: 0;
+      border-radius: 12px;
+      background: #984d6a;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
 
-html, body {
-  margin: 0 !important;
-  padding: 0 !important;
-}
+    #contentScreen .content-pending {
+      margin: 20px 0;
+      color: #637084;
+      font-size: 15px;
+      line-height: 1.5;
+    }
 
-body {
-  min-height: 100dvh;
-  height: auto !important;
-  overflow-x: hidden;
-  overflow-y: auto;
-}
+    @media (max-width: 390px) {
+      #contentScreen {
+        padding: 13px;
+      }
 
-/* El panel central no debe imponer altura adicional */
-body > main {
-  min-height: 0 !important;
-  height: auto !important;
-  margin-bottom: 0 !important;
-}
+      #contentScreen .content-cover {
+        max-height: 46vh;
+      }
+    }
 
-/* El footer termina exactamente donde termina su diseño */
-.page-footer {
-  margin: 0 !important;
-  flex-shrink: 0;
-  overflow: hidden !important;
-}
+    /* =========================================================
+       37. PÁGINA COMPLETA DEL PERSONAJE
+       ========================================================= */
+    #readmindContentFrame {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999999;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      border: 0;
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+    }
 
-/* Evitar espacio adicional debajo del footer */
-body > .page-footer {
-  margin-bottom: 0 !important;
-}
+    /* =========================================================
+       CORRECCIÓN FINAL DEL ESPACIO DEBAJO DEL FOOTER
+       ========================================================= */
 
+    html,
+    body {
+      width: 100%;
+      max-width: 100%;
+      margin: 0 !important;
+      padding: 0 !important;
+      height: auto !important;
+      min-height: 0 !important;
+      overflow-x: hidden !important;
+    }
 
-/* ELIMINAR ALTURA VACÍA DEBAJO DEL FOOTER */
-html,
-body {
-  min-height: 0 !important;
-  height: auto !important;
-}
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      overflow-y: auto;
+    }
 
-body {
-  display: flex;
-  flex-direction: column;
-}
+    body > .app-header {
+      flex: 0 0 174px;
+    }
 
-body > main {
-  min-height: 0 !important;
-  height: auto !important;
-}
+    body > main {
+      flex: 0 0 auto !important;
+      height: auto !important;
+      min-height: 0 !important;
+      margin-bottom: 0 !important;
+    }
 
-.page-footer {
-  margin-bottom: 0 !important;
-}
+    body > .page-footer {
+      display: block;
+      flex: 0 0 min(32.86vw, 185px) !important;
+      width: 100% !important;
+      height: min(32.86vw, 185px) !important;
+      min-height: 0 !important;
+      max-height: 185px !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow: hidden !important;
+    }
+
+    /* Los audios no deben ocupar espacio en el documento */
+    body > audio {
+      display: none !important;
+      width: 0 !important;
+      height: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    /* Elementos flotantes: no participan del flujo de la página */
+    .install-overlay,
+    #readmindContentFrame,
+    .camera-back {
+      position: fixed;
+    }
 
   </style>
 </head>
 
 <body>
+
   <!-- =========================================================
        16. ENCABEZADO VISIBLE
        ========================================================= -->
-<header class="app-header">
-  <div class="header-content">
-    <div class="brand-title">SCANNER MIND</div>
-    <div class="brand-subtitle">
-      EXPLORA - DESCUBRE - APRENDE
-    </div>
-  </div>
-
-  <h1 class="book-picker-title">PRIMERO SELECCIONA EL LIBRO</h1>
-</header>
-
-  <button class="camera-back" id="backBtn" type="button">VOLVER</button>
-
-  <!-- =========================================================
-       17. CONTENIDO PRINCIPAL
-       Los textos visibles se pueden cambiar directamente aquí.
-       ========================================================= -->
-  <main>
-    <section class="book-picker" aria-label="Selección de libro">
-      <div class="book-options" id="bookOptions"></div>
-    </section>
-
-    <div class="scan-area">
-    <section class="scan-card">
-      <div class="scan-visual">
-      <!-- La escena A-Frame se crea desde JavaScript para poder
-           cargar cada archivo .mind de forma independiente. -->
-      <div class="camera-wrap" id="cameraWrap">
-
-  <!-- ENCABEZADO VISIBLE DURANTE EL ESCANEO -->
-  <div class="scan-header">
+  <header class="app-header">
     <div class="header-content">
       <div class="brand-title">SCANNER MIND</div>
       <div class="brand-subtitle">
         EXPLORA - DESCUBRE - APRENDE
       </div>
     </div>
-  </div>
-        <!-- LOGO DEL LIBRO SELECCIONADO: aparece al activar la cámara -->
-        <div class="scan-book-logo" id="scanBookLogo" aria-hidden="true">
-          <img id="scanBookLogoImage" src="" alt="">
-        </div>
-<!-- NOMBRE DEL LIBRO DEBAJO DEL LOGO -->
-<div class="scan-book-title" id="scanBookTitle"></div>
 
-        <div class="camera-guide" id="guide">
-          <div class="frame"></div>
-        </div>
-      </div>
+    <h1 class="book-picker-title">PRIMERO SELECCIONA EL LIBRO</h1>
+  </header>
 
-      <div class="camera-hint" id="cameraHint">Encuadra la imagen</div>
-      <p class="status" id="status">Cuando quieras, activá la cámara.</p>
-      <button class="primary" id="startBtn">▣ COMENZAR A ESCANEAR</button>
+  <button class="camera-back" id="backBtn" type="button">VOLVER</button>
 
-      <!-- La tarjeta de reconocimiento ocupa el espacio de camara-base.png
-           y aparece únicamente cuando MindAR encuentra una imagen. -->
-      <section class="result" id="result" aria-live="polite">
-        <div class="found-tag">✓ IMAGEN RECONOCIDA</div>
-        <button class="primary secondary" id="againBtn" hidden>ESCANEAR OTRA IMAGEN</button>
-        <div class="result-row">
-          <img class="result-image" id="resultImage" alt="">
-          <div>
-            <h2 id="resultName">Personaje</h2>
-            <div class="book" id="resultBook">Libro</div>
-            <p class="description" id="resultDescription"></p>
-          </div>
-        </div>
-        <button class="primary" id="openBtn">DESCUBRIR CONTENIDO</button>
-      </section>
-      </div>
+  <!-- =========================================================
+       17. CONTENIDO PRINCIPAL
+       ========================================================= -->
+  <main>
+
+    <section class="book-picker" aria-label="Selección de libro">
+      <div class="book-options" id="bookOptions"></div>
     </section>
-    <div class="error" id="errorBox" role="alert"></div>
+
+    <div class="scan-area">
+
+      <section class="scan-card">
+
+        <div class="scan-visual">
+
+          <div class="camera-wrap" id="cameraWrap">
+
+            <!-- ENCABEZADO DURANTE EL ESCANEO -->
+            <div class="scan-header">
+              <div class="header-content">
+                <div class="brand-title">SCANNER MIND</div>
+                <div class="brand-subtitle">
+                  EXPLORA - DESCUBRE - APRENDE
+                </div>
+              </div>
+            </div>
+
+            <!-- LOGO DEL LIBRO -->
+            <div class="scan-book-logo" id="scanBookLogo" aria-hidden="true">
+              <img id="scanBookLogoImage" src="" alt="">
+            </div>
+
+            <!-- NOMBRE DEL LIBRO -->
+            <div class="scan-book-title" id="scanBookTitle"></div>
+
+            <div class="camera-guide" id="guide">
+              <div class="frame"></div>
+            </div>
+
+          </div>
+
+          <div class="camera-hint" id="cameraHint">Encuadra la imagen</div>
+
+          <p class="status" id="status">
+            Cuando quieras, activá la cámara.
+          </p>
+
+          <button class="primary" id="startBtn">
+            ▣ COMENZAR A ESCANEAR
+          </button>
+
+          <!-- TARJETA DE RECONOCIMIENTO -->
+          <section class="result" id="result" aria-live="polite">
+
+            <div class="found-tag">✓ IMAGEN RECONOCIDA</div>
+
+            <button class="primary secondary" id="againBtn" hidden>
+              ESCANEAR OTRA IMAGEN
+            </button>
+
+            <div class="result-row">
+              <img class="result-image" id="resultImage" alt="">
+
+              <div>
+                <h2 id="resultName">Personaje</h2>
+                <div class="book" id="resultBook">Libro</div>
+                <p class="description" id="resultDescription"></p>
+              </div>
+            </div>
+
+            <button class="primary" id="openBtn">
+              DESCUBRIR CONTENIDO
+            </button>
+
+          </section>
+
+        </div>
+
+      </section>
+
+      <div class="error" id="errorBox" role="alert"></div>
+
     </div>
 
-    <!-- CONTENIDO DEL PERSONAJE: permanece dentro de SCANNER MIND -->
+    <!-- CONTENIDO DEL PERSONAJE -->
     <section id="contentScreen" aria-live="polite">
+
       <h2 class="content-title" id="contentTitle"></h2>
+
       <img class="content-cover" id="contentCover" src="" alt="" hidden>
+
       <div id="contentAudioArea" hidden>
-        <button class="content-audio-button" id="contentPlayButton" type="button">▶ REPRODUCIR</button>
-        <input class="content-progress" id="contentProgress" type="range" min="0" max="100" value="0" step="0.1" aria-label="Progreso del audio">
+
+        <button class="content-audio-button" id="contentPlayButton" type="button">
+          ▶ REPRODUCIR
+        </button>
+
+        <input
+          class="content-progress"
+          id="contentProgress"
+          type="range"
+          min="0"
+          max="100"
+          value="0"
+          step="0.1"
+          aria-label="Progreso del audio"
+        >
+
         <p class="content-time" id="contentTime">0:00 / 0:00</p>
+
         <audio id="contentAudio" preload="metadata"></audio>
+
         <div class="content-code" id="contentCode" hidden>
           <h3 class="content-code-title">¡TU CÓDIGO!</h3>
-          <div class="content-code-circle"><span class="content-code-letter" id="contentCodeLetter"></span></div>
+          <div class="content-code-circle">
+            <span class="content-code-letter" id="contentCodeLetter"></span>
+          </div>
         </div>
+
       </div>
+
       <p class="content-pending" id="contentPending" hidden></p>
-      <button class="content-back" id="contentBackButton" type="button">VOLVER</button>
-    </section>
-  </main>
-<footer class="page-footer" aria-label="Pie de página READMIND">
 
-  <div class="footer-inner">
-    <button class="footer-web-button" id="footerWebButton"
-            type="button" aria-label="Visitar nuestro sitio web">
-      <img src="./assets/boton-web.png" alt="">
-    </button>
-  </div>
-
-</footer>
-
-<!-- ===== INVITACIÓN PARA INSTALAR READMIND ===== -->
-
-<div class="install-overlay" id="installOverlay">
-  <div class="install-box">
-    <h2>¡Llevá READMIND en tu celular!</h2>
-
-    <p id="installMessage">
-      Instalá READMIND para acceder fácilmente desde tu pantalla de inicio.
-    </p>
-
-    <button class="install-button" id="installButton">
-      INSTALAR READMIND
-    </button>
-
-    <div class="install-close-row">
-      <button class="install-close" id="installClose" type="button">
-        Ahora no
+      <button class="content-back" id="contentBackButton" type="button">
+        VOLVER
       </button>
-      <span class="install-countdown" id="installCountdown" aria-live="off">5</span>
+
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+  <footer class="page-footer" aria-label="Pie de página READMIND">
+
+    <div class="footer-inner">
+
+      <button
+        class="footer-web-button"
+        id="footerWebButton"
+        type="button"
+        aria-label="Visitar nuestro sitio web"
+      >
+        <img src="./assets/boton-web.png" alt="">
+      </button>
+
     </div>
+
+  </footer>
+
+  <!-- =========================================================
+       INVITACIÓN PARA INSTALAR READMIND
+       ========================================================= -->
+  <div class="install-overlay" id="installOverlay">
+
+    <div class="install-box">
+
+      <h2>¡Llevá READMIND en tu celular!</h2>
+
+      <p id="installMessage">
+        Instalá READMIND para acceder fácilmente desde tu pantalla de inicio.
+      </p>
+
+      <button class="install-button" id="installButton">
+        INSTALAR READMIND
+      </button>
+
+      <div class="install-close-row">
+
+        <button class="install-close" id="installClose" type="button">
+          Ahora no
+        </button>
+
+        <span class="install-countdown" id="installCountdown" aria-live="off">
+          5
+        </span>
+
+      </div>
+
+    </div>
+
   </div>
-</div>
 
-<!-- ===== PÁGINA COMPLETA DEL PERSONAJE ===== -->
+  <!-- =========================================================
+       PÁGINA COMPLETA DEL PERSONAJE
+       ========================================================= -->
+  <iframe
+    id="readmindContentFrame"
+    title="Contenido READMIND"
+    allow="autoplay"
+  ></iframe>
 
-<iframe
-  id="readmindContentFrame"
-  title="Contenido READMIND"
-  allow="autoplay"
-></iframe>
+  <!-- =========================================================
+       SONIDOS DEL ESCÁNER READMIND
+       IMPORTANTE: CADA AUDIO ESTÁ CERRADO POR SEPARADO.
+       ========================================================= -->
+  <audio id="soundBook" preload="auto">
+    <source src="./assets/sonido-libro.mp3" type="audio/mpeg">
+  </audio>
 
-<!-- ===== SONIDOS DEL ESCÁNER READMIND ===== -->
+  <audio id="soundBack" preload="auto">
+    <source src="./assets/sonido-volver.mp3" type="audio/mpeg">
+  </audio>
 
-<audio id="soundBook" preload="auto">
-<!-- ===== TRES SONIDOS NUEVOS ===== -->
+  <audio id="soundAgain" preload="auto">
+    <source src="./assets/sonido-otra-imagen.mp3" type="audio/mpeg">
+  </audio>
 
-<audio id="soundBack" preload="auto">
-  <source src="./assets/sonido-volver.mp3" type="audio/mpeg">
-</audio>
+  <audio id="soundDiscover" preload="auto">
+    <source src="./assets/sonido-descubrir.mp3" type="audio/mpeg">
+  </audio>
 
-<audio id="soundAgain" preload="auto">
-  <source src="./assets/sonido-otra-imagen.mp3" type="audio/mpeg">
-</audio>
+  <audio id="soundError" preload="auto">
+    <source src="./assets/sonido-error.mp3" type="audio/mpeg">
+  </audio>
 
-<audio id="soundDiscover" preload="auto">
-  <source src="./assets/sonido-descubrir.mp3" type="audio/mpeg">
-</audio>
-  <source src="./assets/sonido-libro.mp3" type="audio/mpeg">
-</audio>
+  <audio id="soundScan" preload="auto">
+    <source src="./assets/sonido-escanear.mp3" type="audio/mpeg">
+  </audio>
 
-<audio id="soundError" preload="auto">
-  <source src="./assets/sonido-error.mp3" type="audio/mpeg">
-</audio>
+  <audio id="soundSuccess" preload="auto">
+    <source src="./assets/sonido-reconocido.mp3" type="audio/mpeg">
+  </audio>
 
-<audio id="soundScan" preload="auto">
-  <source src="./assets/sonido-escanear.mp3" type="audio/mpeg">
-</audio>
-
-<audio id="soundSuccess" preload="auto">
-  <source src="./assets/sonido-reconocido.mp3" type="audio/mpeg">
-</audio>
-
+  <!-- =========================================================
+       JAVASCRIPT PRINCIPAL
+       ========================================================= -->
   <script>
   (() => {
     "use strict";
 
     /* =========================================================
-       18. REFERENCIAS A LOS ELEMENTOS DE LA PÁGINA
+       18. REFERENCIAS A LOS ELEMENTOS
        ========================================================= */
     const cameraWrap = document.querySelector("#cameraWrap");
     const scanVisual = document.querySelector(".scan-visual");
@@ -1806,9 +1979,11 @@ body > main {
     const againBtn = document.querySelector("#againBtn");
     const guide = document.querySelector("#guide");
     const hint = document.querySelector("#cameraHint");
-    const SCAN_TIMEOUT_SECONDS = 10; // Cambiá 10 para modificar el tiempo.
+
+    const SCAN_TIMEOUT_SECONDS = 10;
     let scanCountdownInterval = null;
     let scanSecondsLeft = SCAN_TIMEOUT_SECONDS;
+
     const scanCountdown = document.createElement("span");
     scanCountdown.id = "scanCountdown";
     scanCountdown.className = "scan-countdown";
@@ -1824,25 +1999,33 @@ body > main {
         clearInterval(scanCountdownInterval);
         scanCountdownInterval = null;
       }
+
       scanCountdown.hidden = true;
     }
 
     function startScanCountdown() {
       stopScanCountdown();
+
       scanSecondsLeft = SCAN_TIMEOUT_SECONDS;
       scanCountdown.textContent = `(${scanSecondsLeft})`;
       scanCountdown.hidden = false;
+
       scanCountdownInterval = setInterval(() => {
+
         if (!scanning || recognized) {
           stopScanCountdown();
           return;
         }
+
         scanSecondsLeft -= 1;
+
         scanCountdown.textContent = `(${Math.max(0, scanSecondsLeft)})`;
+
         if (scanSecondsLeft <= 0) {
           stopScanCountdown();
           backBtn.click();
         }
+
       }, 1000);
     }
 
@@ -1850,8 +2033,6 @@ body > main {
     const hintHomeNext = hint.nextSibling;
     const frame = guide.querySelector(".frame");
 
-    // Durante el escaneo, el mensaje se coloca dentro del marco
-    // para que su posición dependa del borde inferior real del marco.
     function placeHintBelowFrame() {
       frame.appendChild(hint);
     }
@@ -1864,6 +2045,7 @@ body > main {
     const errorBox = document.querySelector("#errorBox");
     const openBtn = document.querySelector("#openBtn");
     const backBtn = document.querySelector("#backBtn");
+
     const contentScreen = document.querySelector("#contentScreen");
     const contentFrame = document.querySelector("#readmindContentFrame");
     const contentTitle = document.querySelector("#contentTitle");
@@ -1877,52 +2059,48 @@ body > main {
     const contentCodeLetter = document.querySelector("#contentCodeLetter");
     const contentPending = document.querySelector("#contentPending");
     const contentBackButton = document.querySelector("#contentBackButton");
+
     const bookOptions = document.querySelector("#bookOptions");
     const scanBookLogo = document.querySelector("#scanBookLogo");
     const scanBookLogoImage = document.querySelector("#scanBookLogoImage");
     const scanBookTitle = document.querySelector("#scanBookTitle");
-    const books = Array.isArray(window.READMIND_BOOKS) ? window.READMIND_BOOKS : [];
+
+    const books = Array.isArray(window.READMIND_BOOKS)
+      ? window.READMIND_BOOKS
+      : [];
+
     let selectedBook = null;
 
-/* ===== SISTEMA DE SONIDOS ===== */
+    /* =========================================================
+       SISTEMA DE SONIDOS
+       ========================================================= */
+    const soundBook = document.querySelector("#soundBook");
+    const soundError = document.querySelector("#soundError");
+    const soundScan = document.querySelector("#soundScan");
+    const soundSuccess = document.querySelector("#soundSuccess");
+    const soundBack = document.querySelector("#soundBack");
+    const soundAgain = document.querySelector("#soundAgain");
+    const soundDiscover = document.querySelector("#soundDiscover");
 
-const soundBook = document.querySelector("#soundBook");
-const soundError = document.querySelector("#soundError");
-const soundScan = document.querySelector("#soundScan");
-const soundSuccess = document.querySelector("#soundSuccess");
-const soundBack = document.querySelector("#soundBack");
-const soundAgain = document.querySelector("#soundAgain");
-const soundDiscover = document.querySelector("#soundDiscover");
+    let skipNextScanSound = false;
 
-/* Evita reproducir dos sonidos al escanear otra imagen */
-let skipNextScanSound = false;
+    function playSound(sound) {
+      if (!sound) return;
 
-function playSound(sound) {
-  if (!sound) return;
+      sound.pause();
+      sound.currentTime = 0;
 
-  sound.pause();
-  sound.currentTime = 0;
-
-  sound.play().catch(error => {
-    console.warn("No se pudo reproducir el sonido:", error);
-  });
-}
+      sound.play().catch(error => {
+        console.warn("No se pudo reproducir el sonido:", error);
+      });
+    }
 
     /* =========================================================
-       19. CONFIGURACIÓN LEÍDA DESDE config.js
-       READMIND_FILES contiene los nombres de los archivos .mind.
-       READMIND_TARGETS contiene los personajes y sus datos.
+       19. CONFIGURACIÓN DE config.js
        ========================================================= */
     const targets = Array.isArray(window.READMIND_TARGETS)
       ? window.READMIND_TARGETS
       : [];
-
-    /* =========================================================
-       20. AJUSTES DEL ESCANEO
-       groupScanSeconds: segundos que busca en cada archivo antes
-       de pasar automáticamente al siguiente.
-       ========================================================= */
-    // Un único archivo .mind por sesión: nunca rota automáticamente.
 
     /* =========================================================
        21. VARIABLES DE CONTROL
@@ -1939,15 +2117,16 @@ function playSound(sound) {
     /* =========================================================
        22. MENSAJES DE ERROR Y LIMPIEZA
        ========================================================= */
-function showError(message) {
+    function showError(message) {
 
-  playSound(soundError);
+      playSound(soundError);
 
-  errorBox.textContent = message;
-  errorBox.classList.add("show");
-  status.textContent = "No pudimos continuar con el escaneo.";
-  startBtn.disabled = false;
-}
+      errorBox.textContent = message;
+      errorBox.classList.add("show");
+      status.textContent = "No pudimos continuar con el escaneo.";
+      startBtn.disabled = false;
+
+    }
 
     function clearGroupTimer() {
       if (groupTimer) {
@@ -1957,33 +2136,43 @@ function showError(message) {
     }
 
     async function stopCurrentScene() {
+
       clearGroupTimer();
+
       const oldScene = currentScene;
       const oldSystem = currentSystem;
+
       currentScene = null;
       currentSystem = null;
 
       if (oldSystem) {
-        try { await oldSystem.stop(); } catch (error) {
+        try {
+          await oldSystem.stop();
+        } catch (error) {
           console.warn("No se pudo detener el grupo anterior:", error);
         }
       }
+
       if (oldScene && oldScene.parentNode) {
         oldScene.parentNode.removeChild(oldScene);
       }
+
     }
 
     /* =========================================================
        23. CREAR UNA ESCENA PARA UN ARCHIVO .MIND
-       Cada archivo tiene su propio conjunto de índices.
-       Por ejemplo, targets.mind puede tener 0 y 1;
-       targets2.mind también puede empezar en 0.
        ========================================================= */
     function createSceneForFile(fileName, groupNumber) {
+
       return new Promise((resolve, reject) => {
+
         const scene = document.createElement("a-scene");
-        scene.setAttribute("mindar-image",
-          `imageTargetSrc: ./${fileName}; autoStart: false; uiLoading: no; uiScanning: no;`);
+
+        scene.setAttribute(
+          "mindar-image",
+          `imageTargetSrc: ./${fileName}; autoStart: false; uiLoading: no; uiScanning: no;`
+        );
+
         scene.setAttribute("color-space", "sRGB");
         scene.setAttribute("renderer", "colorManagement: true, physicallyCorrectLights");
         scene.setAttribute("vr-mode-ui", "enabled: false");
@@ -1991,581 +2180,956 @@ function showError(message) {
         scene.setAttribute("embedded", "");
 
         const camera = document.createElement("a-camera");
+
         camera.setAttribute("position", "0 0 0");
         camera.setAttribute("look-controls", "enabled: false");
+
         scene.appendChild(camera);
 
-        // Crear solamente las entidades que pertenecen a este archivo.
         const groupTargets = targets.filter(item => item.file === fileName);
+
         if (!groupTargets.length) {
-          reject(new Error(`No hay personajes configurados para ${fileName} en config.js.`));
+          reject(
+            new Error(`No hay personajes configurados para ${fileName} en config.js.`)
+          );
           return;
         }
 
         groupTargets.forEach(item => {
+
           const entity = document.createElement("a-entity");
-          entity.setAttribute("mindar-image-target", `targetIndex: ${Number(item.index)}`);
+
+          entity.setAttribute(
+            "mindar-image-target",
+            `targetIndex: ${Number(item.index)}`
+          );
+
           entity.addEventListener("targetFound", () => {
-            if (recognized || !scanning || currentScene !== scene) return;
+
+            if (recognized || !scanning || currentScene !== scene) {
+              return;
+            }
+
             recognizeTarget(item);
+
           });
+
           scene.appendChild(entity);
+
         });
 
         let settled = false;
+
         const loadTimeout = setTimeout(() => {
+
           if (!settled) {
             settled = true;
-            reject(new Error(`La escena de ${fileName} tardó demasiado en cargar.`));
+            reject(
+              new Error(`La escena de ${fileName} tardó demasiado en cargar.`)
+            );
           }
+
         }, 18000);
 
         scene.addEventListener("loaded", () => {
+
           if (settled) return;
+
           const system = scene.systems["mindar-image-system"];
+
           if (!system) {
+
             settled = true;
             clearTimeout(loadTimeout);
-            reject(new Error(`No se pudo iniciar MindAR para ${fileName}.`));
+
+            reject(
+              new Error(`No se pudo iniciar MindAR para ${fileName}.`)
+            );
+
             return;
           }
+
           settled = true;
           clearTimeout(loadTimeout);
+
           resolve({ scene, system });
+
         }, { once: true });
 
         cameraWrap.appendChild(scene);
+
       });
+
     }
 
     /* =========================================================
        24. RECONOCIMIENTO DE UN PERSONAJE
-       Se detiene el motor, se oculta la cámara y se presenta
-       la tarjeta con el botón para abrir la URL configurada.
        ========================================================= */
     async function recognizeTarget(item) {
+
       playSound(soundSuccess);
+
       recognized = true;
       scanning = false;
       selectedTarget = item;
+
       cycleToken++;
+
       clearGroupTimer();
 
-      document.querySelector("#resultName").textContent = item.name || "Personaje";
-      document.querySelector("#resultBook").textContent = item.book || "READMIND";
-      document.querySelector("#resultDescription").textContent = item.description || "";
+      document.querySelector("#resultName").textContent =
+        item.name || "Personaje";
+
+      document.querySelector("#resultBook").textContent =
+        item.book || "READMIND";
+
+      document.querySelector("#resultDescription").textContent =
+        item.description || "";
+
       const image = document.querySelector("#resultImage");
+
       image.src = item.image || "";
       image.alt = item.name || "Personaje";
 
       result.classList.add("show");
       scanVisual.classList.add("has-result");
+
       guide.style.display = "none";
+
       stopScanCountdown();
+
       setHintText("¡Imagen reconocida!");
+
       status.textContent = "¡Lo encontramos!";
+
       cameraWrap.classList.remove("scanning");
+
       document.body.classList.remove("is-scanning");
+
       cameraWrap.classList.add("recognized");
+
       startBtn.hidden = true;
       againBtn.hidden = false;
 
       await stopCurrentScene();
+
     }
 
-    /* =========================================================
-       25. PASAR AUTOMÁTICAMENTE AL SIGUIENTE ARCHIVO
-       Cuando se agota el tiempo de búsqueda de un grupo, se
-       detiene esa escena y se carga el siguiente .mind.
-       Al llegar al último, vuelve al primero.
-       ========================================================= */
     /* =========================================================
        26. INICIAR UN GRUPO / ARCHIVO .MIND
        ========================================================= */
     async function startGroup(groupIndex, token) {
-      if (!scanning || recognized || token !== cycleToken) return;
+
+      if (!scanning || recognized || token !== cycleToken) {
+        return;
+      }
 
       const fileName = selectedBook.file;
+
       status.textContent = "Buscando imagen…";
       setHintText("Buscando imagen");
+
       scanCountdown.hidden = true;
 
       try {
-        const { scene, system } = await createSceneForFile(fileName, groupIndex);
+
+        const { scene, system } =
+          await createSceneForFile(fileName, groupIndex);
+
         if (!scanning || recognized || token !== cycleToken) {
-          try { await system.stop(); } catch (e) {}
-          if (scene.parentNode) scene.parentNode.removeChild(scene);
+
+          try {
+            await system.stop();
+          } catch (e) {
+          }
+
+          if (scene.parentNode) {
+            scene.parentNode.removeChild(scene);
+          }
+
           return;
         }
 
         currentScene = scene;
         currentSystem = system;
 
-        // Esperar a que MindAR confirme que el motor está listo.
         await system.start();
 
-        if (!scanning || recognized || token !== cycleToken) return;
+        if (!scanning || recognized || token !== cycleToken) {
+          return;
+        }
 
         status.textContent = "Buscando imagen…";
         setHintText("Buscando imagen");
+
         if (scanning && !recognized && token === cycleToken) {
           startScanCountdown();
         }
-      } catch (error) {
-        console.error("Error al cargar", fileName, error);
-        if (!scanning || recognized || token !== cycleToken) return;
 
-        status.textContent = `No se pudo cargar ${fileName}. Verificá que el archivo exista.`;
+      } catch (error) {
+
+        console.error("Error al cargar", fileName, error);
+
+        if (!scanning || recognized || token !== cycleToken) {
+          return;
+        }
+
+        status.textContent =
+          `No se pudo cargar ${fileName}. Verificá que el archivo exista.`;
+
         scanning = false;
+
         cameraWrap.classList.remove("scanning");
         document.body.classList.remove("is-scanning");
+
         restoreHintPosition();
+
         startBtn.hidden = false;
+
       }
+
     }
 
     /* =========================================================
        27. BOTÓN COMENZAR A ESCANEAR
-       La cámara se activa únicamente después de tocar este botón,
-       requisito de seguridad de los navegadores móviles.
        ========================================================= */
     startBtn.addEventListener("click", async () => {
-if (!skipNextScanSound) {
-  playSound(soundScan);
-}
 
-skipNextScanSound = false;
+      if (!skipNextScanSound) {
+        playSound(soundScan);
+      }
+
+      skipNextScanSound = false;
+
       errorBox.classList.remove("show");
       result.classList.remove("show");
       scanVisual.classList.remove("has-result");
+
       selectedTarget = null;
       recognized = false;
+
       if (!selectedBook) {
         showError("Primero seleccioná un libro");
         return;
       }
-      const bookTargets = targets.filter(item => item.file === selectedBook.file);
+
+      const bookTargets = targets.filter(
+        item => item.file === selectedBook.file
+      );
+
       if (!bookTargets.length) {
-      showError("¡Libro disponible proximamente!");;
+        showError("¡Libro disponible proximamente!");
         return;
       }
-      // Confirmar que el círculo muestre el libro que se va a escanear.
+
       scanBookLogoImage.src = selectedBook.image || "";
       scanBookLogoImage.alt = selectedBook.name || "Libro";
 
-// Mostrar el nombre del libro debajo del logo.
-scanBookTitle.textContent = selectedBook.name || "";
+      scanBookTitle.textContent = selectedBook.name || "";
 
       stopScanCountdown();
+
       scanning = true;
+
       cycleToken++;
+
       const token = cycleToken;
+
       startBtn.disabled = true;
       startBtn.hidden = true;
+
       againBtn.hidden = true;
+
       guide.style.display = "flex";
+
       placeHintBelowFrame();
+
       cameraWrap.classList.remove("recognized");
       cameraWrap.classList.add("scanning");
+
       document.body.classList.add("is-scanning");
+
       status.textContent = "Preparando cámara…";
+
       setHintText("Buscando imagen");
+
       await startGroup(0, token);
+
       startBtn.disabled = false;
+
     });
 
+    /* =========================================================
+       SELECCIÓN DE LIBROS
+       ========================================================= */
     books.forEach(book => {
+
       const button = document.createElement("button");
+
       button.type = "button";
       button.className = "book-option";
-      button.setAttribute("aria-label", `Seleccionar libro ${book.name}`);
+
+      button.setAttribute(
+        "aria-label",
+        `Seleccionar libro ${book.name}`
+      );
+
       button.setAttribute("aria-pressed", "false");
+
       const image = document.createElement("img");
+
       image.src = book.image;
       image.alt = book.name;
+
       button.appendChild(image);
+
       button.addEventListener("click", () => {
+
         if (scanning) return;
+
         selectedBook = book;
 
-        // Actualizar el logo que se mostrará sobre el marco de la cámara.
         scanBookLogoImage.src = book.image || "";
         scanBookLogoImage.alt = book.name || "Libro";
+
         scanBookTitle.textContent = book.name || "";
 
         playSound(soundBook);
+
         bookOptions.querySelectorAll(".book-option").forEach(el => {
+
           el.classList.remove("selected");
           el.setAttribute("aria-pressed", "false");
+
         });
+
         button.classList.add("selected");
         button.setAttribute("aria-pressed", "true");
+
         errorBox.classList.remove("show");
+
         status.textContent = `Libro: ${book.name}`;
+
       });
+
       bookOptions.appendChild(button);
+
     });
 
+    /* =========================================================
+       BOTÓN VOLVER
+       ========================================================= */
     backBtn.addEventListener("click", async () => {
+
       playSound(soundBack);
+
       stopScanCountdown();
+
       scanning = false;
       recognized = false;
+
       cycleToken++;
+
       await stopCurrentScene();
+
       document.body.classList.remove("is-scanning");
+
       cameraWrap.classList.remove("scanning", "recognized");
+
       guide.style.display = "flex";
+
       restoreHintPosition();
+
       result.classList.remove("show");
       scanVisual.classList.remove("has-result");
+
       startBtn.hidden = false;
       startBtn.disabled = false;
+
       againBtn.hidden = true;
-      status.textContent = selectedBook ? `Libro: ${selectedBook.name}` : "Seleccioná un libro para comenzar.";
+
+      status.textContent = selectedBook
+        ? `Libro: ${selectedBook.name}`
+        : "Seleccioná un libro para comenzar.";
+
       stopScanCountdown();
+
       setHintText("Colocá la imagen dentro del marco");
+
     });
 
     /* =========================================================
        28. BOTÓN ESCANEAR OTRA IMAGEN
-       Reinicia el ciclo desde el primer archivo .mind.
        ========================================================= */
     againBtn.addEventListener("click", async () => {
+
       playSound(soundAgain);
+
       await stopCurrentScene();
+
       document.body.classList.remove("is-scanning");
+
       cameraWrap.classList.remove("scanning", "recognized");
+
       result.classList.remove("show");
+
       againBtn.hidden = true;
+
       startBtn.hidden = false;
       startBtn.disabled = false;
-skipNextScanSound = true;
-startBtn.click();
+
+      skipNextScanSound = true;
+
+      startBtn.click();
+
     });
 
     /* =========================================================
        29. CONTENIDO INTERNO DEL PERSONAJE
-       El contenido se muestra dentro de SCANNER MIND.
-       Cada personaje puede configurar portada, audio, codeTime
-       y codeLetter desde config.js.
        ========================================================= */
     function formatAudioTime(seconds) {
-      if (!Number.isFinite(seconds) || seconds < 0) seconds = 0;
+
+      if (!Number.isFinite(seconds) || seconds < 0) {
+        seconds = 0;
+      }
+
       const minutes = Math.floor(seconds / 60);
       const remaining = Math.floor(seconds % 60);
+
       return `${minutes}:${String(remaining).padStart(2, "0")}`;
+
     }
 
     function getCodeSeconds(value) {
-      if (typeof value === "number") return value;
-      if (typeof value !== "string" || !value.trim()) return NaN;
+
+      if (typeof value === "number") {
+        return value;
+      }
+
+      if (typeof value !== "string" || !value.trim()) {
+        return NaN;
+      }
+
       const parts = value.trim().split(":").map(Number);
-      if (parts.some(part => !Number.isFinite(part) || part < 0)) return NaN;
-      if (parts.length === 2) return parts[0] * 60 + parts[1];
-      if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+
+      if (
+        parts.some(part => !Number.isFinite(part) || part < 0)
+      ) {
+        return NaN;
+      }
+
+      if (parts.length === 2) {
+        return parts[0] * 60 + parts[1];
+      }
+
+      if (parts.length === 3) {
+        return parts[0] * 3600 + parts[1] * 60 + parts[2];
+      }
+
       return NaN;
+
     }
 
     function updateContentCode() {
-      const revealAt = getCodeSeconds(selectedTarget && selectedTarget.codeTime);
+
+      const revealAt = getCodeSeconds(
+        selectedTarget && selectedTarget.codeTime
+      );
+
       const hasLetter = selectedTarget && selectedTarget.codeLetter;
-      const shouldReveal = Number.isFinite(revealAt) && hasLetter && contentAudio.currentTime >= revealAt;
+
+      const shouldReveal =
+        Number.isFinite(revealAt) &&
+        hasLetter &&
+        contentAudio.currentTime >= revealAt;
+
       contentCode.hidden = !shouldReveal;
+
     }
 
     function updateContentProgress() {
+
       const duration = contentAudio.duration;
       const current = contentAudio.currentTime || 0;
+
       if (Number.isFinite(duration) && duration > 0) {
-        contentProgress.value = String((current / duration) * 100);
+
+        contentProgress.value = String(
+          (current / duration) * 100
+        );
+
       } else {
+
         contentProgress.value = "0";
+
       }
-      contentTime.textContent = `${formatAudioTime(current)} / ${formatAudioTime(duration)}`;
+
+      contentTime.textContent =
+        `${formatAudioTime(current)} / ${formatAudioTime(duration)}`;
+
       updateContentCode();
+
     }
 
     function openTargetContent() {
+
       if (!selectedTarget) return;
+
       playSound(soundDiscover);
-      contentTitle.textContent = selectedTarget.name || "READMIND";
+
+      contentTitle.textContent =
+        selectedTarget.name || "READMIND";
+
       contentCover.hidden = true;
       contentAudioArea.hidden = true;
       contentPending.hidden = true;
       contentCode.hidden = true;
+
       contentAudio.pause();
       contentAudio.removeAttribute("src");
       contentAudio.load();
+
       contentPlayButton.textContent = "▶ REPRODUCIR";
       contentProgress.value = "0";
       contentTime.textContent = "0:00 / 0:00";
 
       if (selectedTarget.cover) {
+
         contentCover.src = selectedTarget.cover;
         contentCover.alt = selectedTarget.name || "Portada";
         contentCover.hidden = false;
+
         contentCover.onerror = () => {
+
           contentCover.hidden = true;
-          contentPending.textContent = "No se pudo cargar la portada. Revisá la ruta del archivo en config.js.";
+
+          contentPending.textContent =
+            "No se pudo cargar la portada. Revisá la ruta del archivo en config.js.";
+
           contentPending.hidden = false;
+
         };
+
       }
 
       if (selectedTarget.audio) {
+
         contentAudioArea.hidden = false;
-        contentCodeLetter.textContent = selectedTarget.codeLetter || "";
+
+        contentCodeLetter.textContent =
+          selectedTarget.codeLetter || "";
+
         contentAudio.src = selectedTarget.audio;
         contentAudio.load();
+
         contentAudio.onerror = () => {
-          contentPending.textContent = "No se pudo cargar el audio. Revisá que el archivo exista en assets/mito_book/.";
+
+          contentPending.textContent =
+            "No se pudo cargar el audio. Revisá que el archivo exista en assets/mito_book/.";
+
           contentPending.hidden = false;
+
         };
+
       } else {
-        contentPending.textContent = "Estamos preparando este contenido. Próximamente estará disponible dentro de SCANNER MIND.";
+
+        contentPending.textContent =
+          "Estamos preparando este contenido. Próximamente estará disponible dentro de SCANNER MIND.";
+
         contentPending.hidden = false;
+
       }
 
       document.querySelector("main").classList.add("content-open");
+
       contentScreen.classList.add("show");
-      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+
     }
 
-/* =========================================================
-   ABRIR LA PÁGINA COMPLETA DEL PERSONAJE
-   ========================================================= */
+    /* =========================================================
+       ABRIR LA PÁGINA COMPLETA DEL PERSONAJE
+       ========================================================= */
+    openBtn.addEventListener("click", () => {
 
-openBtn.addEventListener("click", () => {
-  if (!selectedTarget) return;
+      if (!selectedTarget) return;
 
-  playSound(soundDiscover);
+      playSound(soundDiscover);
 
-  if (!selectedTarget.page) {
-    showError("La página de este personaje todavía no está configurada.");
-    return;
-  }
+      if (!selectedTarget.page) {
 
-  // Cargar el HTML completo del personaje.
-  contentFrame.src = selectedTarget.page;
+        showError(
+          "La página de este personaje todavía no está configurada."
+        );
 
-  // Cubrir toda la aplicación.
-  contentFrame.style.display = "block";
-});
+        return;
 
-    contentPlayButton.addEventListener("click", () => {
-      if (!contentAudio.src) return;
-      if (contentAudio.paused) {
-        contentAudio.play().then(() => {
-          contentPlayButton.textContent = "❚❚ PAUSAR";
-        }).catch(error => {
-          console.warn("No se pudo reproducir el audio del personaje:", error);
-          contentPending.textContent = "No se pudo reproducir el audio. Comprobá el archivo y volvé a intentarlo.";
-          contentPending.hidden = false;
-        });
-      } else {
-        contentAudio.pause();
-        contentPlayButton.textContent = "▶ REPRODUCIR";
       }
+
+      contentFrame.src = selectedTarget.page;
+
+      contentFrame.style.display = "block";
+
     });
 
-    contentAudio.addEventListener("loadedmetadata", updateContentProgress);
-    contentAudio.addEventListener("timeupdate", updateContentProgress);
+    /* =========================================================
+       REPRODUCCIÓN DEL AUDIO
+       ========================================================= */
+    contentPlayButton.addEventListener("click", () => {
+
+      if (!contentAudio.src) return;
+
+      if (contentAudio.paused) {
+
+        contentAudio.play().then(() => {
+
+          contentPlayButton.textContent = "❚❚ PAUSAR";
+
+        }).catch(error => {
+
+          console.warn(
+            "No se pudo reproducir el audio del personaje:",
+            error
+          );
+
+          contentPending.textContent =
+            "No se pudo reproducir el audio. Comprobá el archivo y volvé a intentarlo.";
+
+          contentPending.hidden = false;
+
+        });
+
+      } else {
+
+        contentAudio.pause();
+
+        contentPlayButton.textContent = "▶ REPRODUCIR";
+
+      }
+
+    });
+
+    contentAudio.addEventListener(
+      "loadedmetadata",
+      updateContentProgress
+    );
+
+    contentAudio.addEventListener(
+      "timeupdate",
+      updateContentProgress
+    );
+
     contentAudio.addEventListener("play", () => {
+
       contentPlayButton.textContent = "❚❚ PAUSAR";
+
     });
+
     contentAudio.addEventListener("pause", () => {
+
       contentPlayButton.textContent = "▶ REPRODUCIR";
+
     });
+
     contentAudio.addEventListener("ended", () => {
+
       contentPlayButton.textContent = "▶ REPRODUCIR";
+
       updateContentProgress();
+
     });
 
     contentProgress.addEventListener("input", () => {
-      if (!Number.isFinite(contentAudio.duration) || contentAudio.duration <= 0) return;
-      contentAudio.currentTime = (Number(contentProgress.value) / 100) * contentAudio.duration;
+
+      if (
+        !Number.isFinite(contentAudio.duration) ||
+        contentAudio.duration <= 0
+      ) {
+        return;
+      }
+
+      contentAudio.currentTime =
+        (Number(contentProgress.value) / 100) *
+        contentAudio.duration;
+
       updateContentProgress();
+
     });
 
+    /* =========================================================
+       BOTÓN VOLVER DEL CONTENIDO
+       ========================================================= */
     contentBackButton.addEventListener("click", () => {
+
       contentAudio.pause();
       contentAudio.currentTime = 0;
       contentAudio.load();
+
       contentPlayButton.textContent = "▶ REPRODUCIR";
+
       contentProgress.value = "0";
       contentTime.textContent = "0:00 / 0:00";
+
       contentCode.hidden = true;
+
       contentScreen.classList.remove("show");
+
       document.querySelector("main").classList.remove("content-open");
-      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+
     });
 
     /* =========================================================
        30. SERVICE WORKER
-       Mantiene la aplicación actualizada. Los archivos .mind se
-       consultan desde GitHub Pages y se almacenan tras descargarse.
        ========================================================= */
-    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+    if (
+      "serviceWorker" in navigator &&
+      location.protocol.startsWith("http")
+    ) {
+
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(error =>
-          console.warn("No se pudo registrar el service worker:", error)
-        );
+
+        navigator.serviceWorker.register("./sw.js").catch(error => {
+
+          console.warn(
+            "No se pudo registrar el service worker:",
+            error
+          );
+
+        });
+
       });
+
     }
 
- /* =========================================================
-       CERRAR LA PÁGINA DEL PERSONAJE Y VOLVER AL RECONOCIMIENTO
+    /* =========================================================
+       CERRAR LA PÁGINA DEL PERSONAJE
        ========================================================= */
-
     window.addEventListener("message", (event) => {
-      if (event.source !== contentFrame.contentWindow) return;
+
+      if (event.source !== contentFrame.contentWindow) {
+        return;
+      }
 
       if (event.data?.type === "READMIND_CLOSE_CONTENT") {
+
         contentFrame.style.display = "none";
         contentFrame.src = "about:blank";
+
       }
+
     });
 
   })();
-
   </script>
-<script>
-(() => {
-  "use strict";
 
-  const overlay = document.querySelector("#installOverlay");
-  const message = document.querySelector("#installMessage");
-  const installButton = document.querySelector("#installButton");
-  const closeButton = document.querySelector("#installClose");
+  <!-- =========================================================
+       SISTEMA DE INSTALACIÓN
+       ========================================================= -->
+  <script>
+  (() => {
+    "use strict";
 
-  let deferredPrompt = null;
+    const overlay = document.querySelector("#installOverlay");
+    const message = document.querySelector("#installMessage");
+    const installButton = document.querySelector("#installButton");
+    const closeButton = document.querySelector("#installClose");
 
-  /* SEGUNDOS QUE PERMANECE EL AVISO DE INSTALACIÓN.
-     Cambiá 5 por la cantidad de segundos que quieras. */
-  const INSTALL_PROMPT_SECONDS = 5;
-  const countdown = document.querySelector("#installCountdown");
-  let countdownInterval = null;
+    let deferredPrompt = null;
 
-  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) ||
-    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const INSTALL_PROMPT_SECONDS = 5;
 
-  const isAndroid = /android/i.test(navigator.userAgent);
+    const countdown = document.querySelector("#installCountdown");
 
-  const isInstalled =
-    window.matchMedia("(display-mode: standalone)").matches ||
-    window.navigator.standalone === true;
+    let countdownInterval = null;
 
-  function closeInstall() {
-    overlay.classList.remove("show");
-    if (countdownInterval !== null) {
-      clearInterval(countdownInterval);
-      countdownInterval = null;
-    }
-  }
+    const isIOS =
+      /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+      (
+        navigator.platform === "MacIntel" &&
+        navigator.maxTouchPoints > 1
+      );
 
-  function showInstallWithCountdown() {
-    if (isInstalled) return;
+    const isAndroid = /android/i.test(navigator.userAgent);
 
-    let secondsLeft = Math.max(0, Number(INSTALL_PROMPT_SECONDS) || 0);
-    countdown.textContent = secondsLeft;
-    overlay.classList.add("show");
+    const isInstalled =
+      window.matchMedia("(display-mode: standalone)").matches ||
+      window.navigator.standalone === true;
 
-    if (countdownInterval !== null) {
-      clearInterval(countdownInterval);
-      countdownInterval = null;
-    }
+    function closeInstall() {
 
-    if (secondsLeft === 0) {
-      closeInstall();
-      return;
-    }
+      overlay.classList.remove("show");
 
-    countdownInterval = setInterval(() => {
-      secondsLeft -= 1;
-      countdown.textContent = Math.max(0, secondsLeft);
-      if (secondsLeft <= 0) closeInstall();
-    }, 1000);
-  }
+      if (countdownInterval !== null) {
 
-  if (isInstalled) return;
+        clearInterval(countdownInterval);
 
-  // Detectar cuándo el navegador permite la instalación nativa.
-  window.addEventListener("beforeinstallprompt", event => {
-    event.preventDefault();
-    deferredPrompt = event;
+        countdownInterval = null;
 
-    installButton.textContent = "INSTALAR READMIND";
-  });
-
-  // Detectar si la instalación se completó.
-  window.addEventListener("appinstalled", () => {
-    deferredPrompt = null;
-    closeInstall();
-  });
-
-  closeButton.addEventListener("click", closeInstall);
-
-  installButton.addEventListener("click", async () => {
-
-    // Android y navegadores compatibles.
-    if (deferredPrompt) {
-      deferredPrompt.prompt();
-
-      const result = await deferredPrompt.userChoice;
-
-      if (result.outcome === "accepted") {
-        closeInstall();
       }
 
+    }
+
+    function showInstallWithCountdown() {
+
+      if (isInstalled) return;
+
+      let secondsLeft =
+        Math.max(0, Number(INSTALL_PROMPT_SECONDS) || 0);
+
+      countdown.textContent = secondsLeft;
+
+      overlay.classList.add("show");
+
+      if (countdownInterval !== null) {
+
+        clearInterval(countdownInterval);
+
+        countdownInterval = null;
+
+      }
+
+      if (secondsLeft === 0) {
+
+        closeInstall();
+
+        return;
+
+      }
+
+      countdownInterval = setInterval(() => {
+
+        secondsLeft--;
+
+        countdown.textContent = Math.max(0, secondsLeft);
+
+        if (secondsLeft <= 0) {
+          closeInstall();
+        }
+
+      }, 1000);
+
+    }
+
+    if (isInstalled) return;
+
+    window.addEventListener("beforeinstallprompt", event => {
+
+      event.preventDefault();
+
+      deferredPrompt = event;
+
+      installButton.textContent = "INSTALAR READMIND";
+
+    });
+
+    window.addEventListener("appinstalled", () => {
+
       deferredPrompt = null;
-      return;
-    }
 
-    // iPhone y iPad.
-    if (isIOS) {
+      closeInstall();
+
+    });
+
+    closeButton.addEventListener("click", closeInstall);
+
+    installButton.addEventListener("click", async () => {
+
+      if (deferredPrompt) {
+
+        deferredPrompt.prompt();
+
+        const result = await deferredPrompt.userChoice;
+
+        if (result.outcome === "accepted") {
+          closeInstall();
+        }
+
+        deferredPrompt = null;
+
+        return;
+
+      }
+
+      if (isIOS) {
+
+        message.textContent =
+          "Para instalar READMIND, tocá el botón Compartir de Safari y después elegí «Agregar a pantalla de inicio».";
+
+        installButton.hidden = true;
+
+        return;
+
+      }
+
+      if (isAndroid) {
+
+        message.textContent =
+          "Abrí el menú de Chrome (⋮), buscá «Instalar aplicación» o «Agregar a pantalla principal» y confirmá la instalación.";
+
+        installButton.hidden = true;
+
+        return;
+
+      }
+
       message.textContent =
-        "Para instalar READMIND, tocá el botón Compartir de Safari y después elegí «Agregar a pantalla de inicio».";
+        "Abrí READMIND desde el navegador de tu celular para instalar la aplicación.";
 
       installButton.hidden = true;
-      return;
-    }
 
-    // Android cuando el navegador no ofrece el aviso automático.
-    if (isAndroid) {
-      message.textContent =
-        "Abrí el menú de Chrome (⋮), buscá «Instalar aplicación» o «Agregar a pantalla principal» y confirmá la instalación.";
+    });
 
-      installButton.hidden = true;
-      return;
-    }
+    window.addEventListener("load", () => {
 
-    message.textContent =
-      "Abrí READMIND desde el navegador de tu celular para instalar la aplicación.";
+      setTimeout(showInstallWithCountdown, 800);
 
-    installButton.hidden = true;
-  });
+    });
 
-  // Mostrar la invitación al entrar a la página y cerrarla sola
-  // cuando termina la cuenta regresiva configurable.
-  window.addEventListener("load", () => {
-    setTimeout(showInstallWithCountdown, 800);
-  });
+  })();
+  </script>
 
-})();
-</script>
+  <!-- =========================================================
+       BOTÓN WEB DEL FOOTER
+       ========================================================= -->
+  <script>
 
+    const FOOTER_URL = "https://readmindbk.github.io/WEB/";
 
-<script>
-  // DIRECCIÓN DEL BOTÓN W DEL PIE DE PÁGINA: reemplazá el texto por tu URL.
-  const FOOTER_URL = "https://readmindbk.github.io/WEB/";
-  document.querySelector("#footerWebButton").addEventListener("click", () => {
-    if (!FOOTER_URL || FOOTER_URL === "PEGAR_AQUI_TU_URL") {
-      alert("Todavía falta configurar la dirección web en FOOTER_URL, al final de index.html.");
-      return;
-    }
-    window.open(FOOTER_URL, "_blank", "noopener,noreferrer");
-  });
-</script>
+    document
+      .querySelector("#footerWebButton")
+      .addEventListener("click", () => {
+
+        if (
+          !FOOTER_URL ||
+          FOOTER_URL === "PEGAR_AQUI_TU_URL"
+        ) {
+
+          alert(
+            "Todavía falta configurar la dirección web en FOOTER_URL, al final de index.html."
+          );
+
+          return;
+
+        }
+
+        window.open(
+          FOOTER_URL,
+          "_blank",
+          "noopener,noreferrer"
+        );
+
+      });
+
+  </script>
 
 </body>
 </html>
