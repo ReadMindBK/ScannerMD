@@ -1,0 +1,309 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Audio Diccionario</title>
+  
+  <style>
+    /* ESTILOS GENERALES */
+
+    body {
+      font-family: Arial, sans-serif;
+      background:
+      margin: 0;
+    }
+
+    .wrap {
+      max-width: 420px;
+      margin: auto;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .cover {
+      width: 100%;
+      border-radius: 18px;
+    }
+
+    button {
+      padding: 10px 16px;
+      margin: 8px;
+      border: none;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.13);
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    #play {
+      width: 200px;
+      padding: 12px;
+      border: none;
+      border-radius: 14px;
+      background: #007bff;
+      color: white;
+      font-weight: bold;
+      font-size: 20px;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .jump {
+      display: block;
+      width: 100%;
+      margin: 0;
+      background: #007bff;
+      color: #fff;
+      font-size: 20px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .active {
+      background: #ff8c1a !important;
+      color: #fff;
+      box-shadow: 0 0 12px rgba(255, 140, 26, 0.8);
+    }
+
+    /* BOTONES DE CAPÍTULOS */
+
+    #buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    /* =========================================================
+       BOTÓN VOLVER A SCANNER MIND
+       ========================================================= */
+
+    .boton-volver {
+      margin-top: 22px;
+      margin-bottom: 12px;
+
+      position: relative;
+      top: 0px;
+
+      background: #984d6a;
+      color: white;
+
+      width: 136px;
+      border-radius: 11px;
+
+      font-size: 16px;
+      padding: 13px;
+
+      cursor: pointer;
+      border: none;
+      box-shadow: none;
+      outline: none;
+
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* EVITAR EFECTOS AL PRESIONAR */
+
+    .boton-volver:focus,
+    .boton-volver:focus-visible,
+    .boton-volver:active {
+      outline: none;
+      box-shadow: none;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="wrap">
+
+    <img src="portada.png" class="cover" alt="Portada">
+    
+    <audio id="a" src="audio.mp3"></audio>
+    
+    <button id="play">▶ Escuchar</button>
+    
+    <!-- BOTONES DE CAPÍTULOS -->
+    <div id="buttons"></div>
+
+    <!-- BOTÓN VOLVER A SCANNER MIND -->
+    <button class="boton-volver" id="volver" type="button">
+      VOLVER
+    </button>
+
+  </div>
+
+  <script>
+
+    /* =========================================================
+       SECCIONES DEL AUDIO
+       ========================================================= */
+
+    const sections = [
+      {t: 12, n: '1 Esfinge'},
+      {t: 30, n: '2 Anubis'},
+      {t: 47, n: '3 Mantícora'},
+      {t: 62, n: '4 Cerbero'},
+      {t: 80, n: '5 Fénix'},
+      {t: 97, n: '6 Medusa'},
+      {t: 114, n: '7 Hidra'},
+      {t: 131, n: '8 Minotauro'},
+      {t: 149, n: '9 Quimera'},
+      {t: 165, n: '10 Cíclope'},
+      {t: 184, n: '11 Dragón'},
+      {t: 203, n: '12 Hombre Lobo'},
+      {t: 221, n: '13 Vampiro'},
+      {t: 240, n: '14 Gárgola'},
+      {t: 260, n: '15 Fauno'},
+      {t: 276, n: '16 Jörmungandr'},
+      {t: 294, n: '17 Kraken'},
+      {t: 312, n: '18 Dullahan'},
+      {t: 332, n: '19 Banshee'},
+      {t: 351, n: '20 Selkie'},
+      {t: 369, n: '21 Tiamat'},
+      {t: 386, n: '22 Wendigo'},
+      {t: 405, n: '23 Yeti'},
+      {t: 421, n: '24 Kitsune'},
+      {t: 438, n: '25 Kappa'},
+      {t: 457, n: '26 Oni'},
+      {t: 477, n: '27 Chupacabras'},
+      {t: 500, n: '28 Garuda'},
+      {t: 517, n: '29 Basilisco'},
+      {t: 536, n: '30 Alicorno'}
+    ];
+
+
+    /* =========================================================
+       CONFIGURACIÓN DEL BOTÓN VOLVER
+       ========================================================= */
+
+    // Número positivo: baja el botón.
+    // Número negativo: sube el botón.
+
+    const ALTURA_BOTON_VOLVER = 1;
+
+
+    /* =========================================================
+       ELEMENTOS HTML
+       ========================================================= */
+
+    const a = document.getElementById('a');
+    const b = document.getElementById('buttons');
+    const p = document.getElementById('play');
+    const botonVolver = document.getElementById('volver');
+
+
+    /* =========================================================
+       CREAR BOTONES DE SALTO
+       ========================================================= */
+
+    sections.forEach((s) => {
+
+      const bt = document.createElement('button');
+
+      bt.className = 'jump';
+
+      bt.textContent = s.n;
+
+      bt.onclick = () => {
+        a.currentTime = s.t;
+      };
+
+      b.appendChild(bt);
+
+    });
+
+
+    /* =========================================================
+       BOTÓN REPRODUCIR / PAUSA
+       ========================================================= */
+
+    p.onclick = () => {
+
+      if (a.paused) {
+
+        a.play();
+
+        p.textContent = "⏸ Pausa";
+
+        p.animate(
+          [
+            { transform: "scale(1.2)" },
+            { transform: "scale(1.08)" },
+            { transform: "scale(1.2)" }
+          ],
+          { duration: 250 }
+        );
+
+      } else {
+
+        a.pause();
+
+        p.textContent = "▶ Escuchar";
+
+      }
+
+    };
+
+
+    /* =========================================================
+       ACTUALIZAR CAPÍTULO ACTIVO
+       ========================================================= */
+
+    a.addEventListener("timeupdate", () => {
+
+      const activeIndex =
+        sections.filter(s => a.currentTime >= s.t).length - 1;
+
+
+      document.querySelectorAll(".jump").forEach((btn, i) => {
+
+        btn.classList.toggle(
+          "active",
+          i === activeIndex
+        );
+
+      });
+
+    });
+
+
+    /* =========================================================
+       CUANDO TERMINA EL AUDIO
+       ========================================================= */
+
+    a.addEventListener("ended", () => {
+
+      p.textContent = "▶ Escuchar";
+
+    });
+
+
+    /* =========================================================
+       BOTÓN VOLVER A SCANNER MIND
+       ========================================================= */
+
+    // Aplicar posición vertical configurable
+
+    botonVolver.style.top =
+      ALTURA_BOTON_VOLVER + "px";
+
+
+    // Regresar al mapa de SCANNER MIND
+
+    botonVolver.onclick = () => {
+
+      window.parent.postMessage(
+        { type: "READMIND_CLOSE_CONTENT" },
+        "*"
+      );
+
+    };
+
+  </script>
+
+</body>
+</html>
