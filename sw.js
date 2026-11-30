@@ -4,7 +4,7 @@
    Caché automática: no necesita una lista manual de archivos.
    ================================================================ */
 
-const CACHE_NAME = "readmind-scanner-auto-v11";
+const CACHE_NAME = "readmind-scanner-auto-v12";
 
 // INSTALACIÓN
 self.addEventListener("install", event => {
