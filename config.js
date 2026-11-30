@@ -345,7 +345,7 @@ especialesES.forEach((nombre, i) => {
     description: descripcionesES[i],
     image: `./assets/mito/${31 + i}.jpg`,
     url: urlContenido
-  };
+  });
 
   if (i === 30) {
     objetivo.cover = "./assets/mito_book/CM_mapa/portada.png";
