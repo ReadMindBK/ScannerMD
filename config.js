@@ -345,7 +345,15 @@ especialesES.forEach((nombre, i) => {
     description: descripcionesES[i],
     image: `./assets/mito/${31 + i}.jpg`,
     url: urlContenido
-  });
+  };
+
+  if (i === 30) {
+    objetivo.cover = "./assets/mito_book/CM_mapa/portada.png";
+    objetivo.audio = "./assets/mito_book/CM_mapa/audio.mp3";
+    objetivo.page = "./assets/mito_book/CM_mapa/index.html";
+  }
+
+
 });
 
 /* 30 PERSONAJES EN INGLÉS: ÍNDICES 37 AL 66 */
