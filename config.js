@@ -360,7 +360,8 @@ especialesES.forEach((nombre, i) => {
 
   if (i === 0) {
     objetivo.cover = "./assets/mito_book/CM_secreto/portada.png";
-    objetivo.audio = "./assets/mito_book/CM_secreto/audio.mp3";
+    objetivo.audio = "./assets/mito_book/CM_secreto/borrar.mp3";
+    objetivo.audio = "./assets/mito_book/CM_secreto/error.mp3";
     objetivo.page = "./assets/mito_book/CM_secreto/index.html";
   }
 
