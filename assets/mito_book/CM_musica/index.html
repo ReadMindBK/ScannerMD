@@ -1,0 +1,486 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colores Mitológicos - Música</title>
+
+    <style>
+        :root {
+            /* =================================
+               CONFIGURACIÓN DE LOS CÍRCULOS
+               ================================= */
+
+            /* CÍRCULO ROSA */
+            --diametro-externo-rosa: 200px;
+            --diametro-interno-rosa: 170px;
+
+            /* CÍRCULO VIOLETA */
+            --diametro-externo-violeta: 170px;
+            --diametro-interno-violeta: 120px;
+
+            /*
+               El grosor de cada aro se calcula
+               automáticamente según sus diámetros.
+            */
+        }
+
+        body {
+            margin: 0;
+            background: #ffffff;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        /* =========================
+           TARJETA PRINCIPAL
+           ========================= */
+
+        .card {
+            position: relative;
+            width: calc(100% - 32px);
+            max-width: 420px;
+            margin: 20px auto 145px;
+            overflow: visible;
+        }
+
+        .cover {
+            display: block;
+            width: 100%;
+            border-radius: 20px;
+        }
+
+        /* =========================
+           ARO Y BOTÓN PLAY
+           ========================= */
+
+        .ring {
+            position: absolute;
+            top: 72%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 220px;
+            height: 220px;
+            z-index: 10;
+        }
+
+        .ring svg {
+            width: 220px;
+            height: 220px;
+            transform: rotate(-90deg);
+            transform-origin: center;
+            overflow: visible;
+        }
+
+        /* Aro violeta */
+        .purple-ring {
+            fill: #9146dc;
+        }
+
+        /* Línea rosa de progreso */
+        .pink-progress {
+            fill: none;
+            stroke: #f17ab5;
+            stroke-linecap: round;
+            stroke-dashoffset: 0;
+        }
+
+        /* Centro blanco que funciona como botón */
+        .play-control {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 110px;
+            height: 110px;
+            border: none;
+            border-radius: 50%;
+            background: #ffffff;
+            padding: 0;
+            margin: 0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: none;
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+            z-index: 2;
+        }
+
+        .play-control:focus,
+        .play-control:focus-visible,
+        .play-control:active {
+            outline: none;
+            box-shadow: none;
+        }
+
+        /* Flecha negra */
+        .play-icon {
+            display: block;
+            width: 0;
+            height: 0;
+            margin-left: 10px;
+            border-top: 30px solid transparent;
+            border-bottom: 30px solid transparent;
+            border-left: 36px solid #000000;
+        }
+
+        /* Dos barras negras de pausa */
+        .pause-icon {
+            display: none;
+            width: 34px;
+            height: 52px;
+            gap: 10px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .pause-icon::before,
+        .pause-icon::after {
+            content: "";
+            display: block;
+            width: 10px;
+            height: 52px;
+            background: #000000;
+            border-radius: 1px;
+        }
+
+        /* =========================
+           NOTAS MUSICALES
+           Una sola imagen transparente
+           ========================= */
+
+        .notas-musicales {
+            position: absolute;
+            top: 80%;
+            left: 50%;
+            transform: translateX(-50%);
+            display: block;
+            width: 86%;
+            max-width: 351px;
+            height: auto;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        /* =========================
+           BOTÓN VOLVER A SCANNER MIND
+           ========================= */
+
+        .contenedor-volver {
+            text-align: center;
+            width: 100%;
+            margin-top: 22px;
+            margin-bottom: 12px;
+        }
+
+        .boton-volver {
+            margin-top: 22px;
+            margin-bottom: 12px;
+            position: relative;
+            top: 0px;
+            background: #984d6a;
+            color: white;
+            width: 136px;
+            border-radius: 11px;
+            font-size: 16px;
+            padding: 13px;
+            cursor: pointer;
+            border: none;
+            box-shadow: none;
+            outline: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .boton-volver:focus,
+        .boton-volver:focus-visible,
+        .boton-volver:active {
+            outline: none;
+            box-shadow: none;
+        }
+
+        @media (max-width: 380px) {
+
+            .ring,
+            .ring svg {
+                width: 190px;
+                height: 190px;
+            }
+
+            .play-icon {
+                border-top-width: 26px;
+                border-bottom-width: 26px;
+                border-left-width: 31px;
+            }
+
+            .pause-icon {
+                height: 44px;
+            }
+
+            .pause-icon::before,
+            .pause-icon::after {
+                height: 44px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+
+        <!-- Imagen principal -->
+        <img class="cover" src="portada.png" alt="Colores Mitológicos">
+
+        <!-- Aro circular con control de música -->
+        <div class="ring" id="ring">
+
+            <svg viewBox="0 0 220 220" aria-hidden="true">
+
+                <!-- Círculo violeta interior -->
+                <circle
+                    id="purpleCircle"
+                    class="purple-ring"
+                    cx="110"
+                    cy="110"
+                    r="71.5">
+                </circle>
+
+                <!-- Línea rosa de progreso -->
+                <circle
+                    id="progress"
+                    class="pink-progress"
+                    cx="110"
+                    cy="110"
+                    r="84.25">
+                </circle>
+
+            </svg>
+
+            <!-- Botón de play / pausa -->
+            <button class="play-control" id="playButton" type="button" aria-label="Reproducir música">
+                <span class="play-icon" id="playIcon"></span>
+                <span class="pause-icon" id="pauseIcon"></span>
+            </button>
+
+        </div>
+
+        <!-- Las tres notas musicales en una sola imagen -->
+        <img
+            class="notas-musicales"
+            src="notas-musicales.gif"
+            alt=""
+            aria-hidden="true"
+        >
+
+    </div>
+
+    <!-- Audio -->
+    <audio id="music" src="audio.mp3" preload="metadata"></audio>
+
+    <!-- BOTÓN VOLVER A SCANNER MIND -->
+    <div class="contenedor-volver">
+        <button class="boton-volver" id="volver" type="button">
+            VOLVER
+        </button>
+    </div>
+
+    <script>
+        // =====================
+        // ELEMENTOS
+        // =====================
+
+        const music = document.getElementById("music");
+        const progress = document.getElementById("progress");
+        const purpleCircle = document.getElementById("purpleCircle");
+        const playButton = document.getElementById("playButton");
+        const playIcon = document.getElementById("playIcon");
+        const pauseIcon = document.getElementById("pauseIcon");
+        const ring = document.getElementById("ring");
+
+        // =================================
+        // CONFIGURACIÓN AUTOMÁTICA DE CÍRCULOS
+        // =================================
+
+        function configurarCirculos() {
+
+            const configuracion = getComputedStyle(
+                document.documentElement
+            );
+
+            const diametroExternoRosa = parseFloat(
+                configuracion.getPropertyValue("--diametro-externo-rosa")
+            );
+
+            const diametroInternoRosa = parseFloat(
+                configuracion.getPropertyValue("--diametro-interno-rosa")
+            );
+
+            const diametroExternoVioleta = parseFloat(
+                configuracion.getPropertyValue("--diametro-externo-violeta")
+            );
+
+            const diametroInternoVioleta = parseFloat(
+                configuracion.getPropertyValue("--diametro-interno-violeta")
+            );
+
+            // Grosor calculado de cada aro
+            const grosorRosa =
+                (diametroExternoRosa - diametroInternoRosa) / 2;
+
+            // Radio central de la línea rosa
+            const radioRosa =
+                (diametroExternoRosa + diametroInternoRosa) / 4;
+
+            // Configurar círculo violeta
+            purpleCircle.setAttribute(
+                "r",
+                diametroExternoVioleta / 2
+            );
+
+            // Configurar línea rosa
+            progress.setAttribute("r", radioRosa);
+            progress.setAttribute("stroke-width", grosorRosa);
+
+            // Circunferencia de la línea rosa
+            const C = 2 * Math.PI * radioRosa;
+
+            progress.style.strokeDasharray = C;
+
+            // Adaptar el botón blanco al tamaño del círculo
+            // También se ajusta cuando cambia el tamaño de pantalla.
+            const escala = ring.clientWidth / 220;
+
+            playButton.style.width =
+                (diametroInternoVioleta * escala) + "px";
+
+            playButton.style.height =
+                (diametroInternoVioleta * escala) + "px";
+
+            return C;
+        }
+
+        let C = configurarCirculos();
+
+        window.addEventListener("resize", () => {
+            C = configurarCirculos();
+            actualizarProgreso();
+        });
+
+        progress.style.strokeDashoffset = 0;
+
+        // =====================
+        // CONFIGURACIÓN DEL BOTÓN VOLVER
+        // =====================
+
+        // Número positivo: baja el botón.
+        // Número negativo: sube el botón.
+
+        const ALTURA_BOTON_VOLVER = 15;
+        const botonVolver = document.getElementById("volver");
+
+        botonVolver.style.top = ALTURA_BOTON_VOLVER + "px";
+
+        botonVolver.onclick = () => {
+            window.parent.postMessage(
+                { type: "READMIND_CLOSE_CONTENT" },
+                "*"
+            );
+        };
+
+        // =====================
+        // MOSTRAR PLAY O PAUSA
+        // =====================
+
+        function mostrarPlay() {
+            playIcon.style.display = "block";
+            pauseIcon.style.display = "none";
+            playButton.setAttribute("aria-label", "Reproducir música");
+        }
+
+        function mostrarPausa() {
+            playIcon.style.display = "none";
+            pauseIcon.style.display = "flex";
+            playButton.setAttribute("aria-label", "Pausar música");
+        }
+
+        // =====================
+        // ACTUALIZAR LÍNEA ROSA
+        // =====================
+
+        function actualizarProgreso() {
+
+            if (!music.duration || !isFinite(music.duration)) {
+                return;
+            }
+
+            const porcentaje = music.currentTime / music.duration;
+
+            // La línea se acorta desde arriba
+            // en sentido contrario a las agujas del reloj.
+            progress.style.strokeDashoffset = C * porcentaje;
+        }
+
+        // =====================
+        // PLAY / PAUSA DESDE EL CÍRCULO
+        // =====================
+
+        playButton.addEventListener("click", () => {
+
+            if (music.paused) {
+
+                // Si terminó, comenzar nuevamente desde el principio.
+                if (music.ended) {
+                    music.currentTime = 0;
+                    progress.style.strokeDashoffset = 0;
+                }
+
+                music.play().catch(() => {
+                    mostrarPlay();
+                });
+
+            } else {
+
+                music.pause();
+
+            }
+
+        });
+
+        // Cambiar el símbolo cuando comienza la reproducción.
+        music.addEventListener("play", () => {
+            mostrarPausa();
+        });
+
+        // Cambiar el símbolo cuando se pausa.
+        music.addEventListener("pause", () => {
+            if (!music.ended) {
+                mostrarPlay();
+            }
+        });
+
+        // Actualizar el progreso mientras se reproduce la música.
+        music.addEventListener("timeupdate", () => {
+            actualizarProgreso();
+        });
+
+        // Al terminar: círculo rosa completo y flecha de play.
+        music.addEventListener("ended", () => {
+            progress.style.strokeDashoffset = 0;
+            mostrarPlay();
+        });
+
+        // Al cargar el audio, dejar el círculo completamente rosa.
+        music.addEventListener("loadedmetadata", () => {
+            progress.style.strokeDashoffset = 0;
+        });
+
+        // Estado inicial.
+        mostrarPlay();
+
+    </script>
+
+</body>
+</html>
