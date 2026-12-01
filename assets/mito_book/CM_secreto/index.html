@@ -1,0 +1,525 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>READMIND - Código Final</title>
+
+    <style>
+
+:root {
+    /* POSICIÓN VERTICAL */
+    --posicion-vertical-caja: 61%;
+    --posicion-vertical-boton-borrar: 103%;
+    --posicion-vertical-boton-verificar: 103%;
+
+    /* POSICIÓN HORIZONTAL INDIVIDUAL DE LOS BOTONES */
+    --posicion-horizontal-boton-borrar: 8.8%;
+    --posicion-horizontal-boton-verificar: 54.5%;
+
+    /* ANCHO INDIVIDUAL DE LOS BOTONES */
+    --ancho-boton-borrar: 36%;
+    --ancho-boton-verificar: 36%;
+
+    /* TAMAÑO DE LA CAJA DE TEXTO */
+    --ancho-caja-texto: 66%;
+    --altura-caja-texto: 5.8%;
+
+    /* POSICIÓN DE LA CAJA DE TEXTO */
+    --posicion-horizontal-caja: 49%;
+
+    /* POSICIÓN DEL MENSAJE DE ERROR */
+    --posicion-vertical-mensaje-error: 97%;
+    --posicion-horizontal-mensaje-error: 50%;
+
+    /* TAMAÑO DE LOS BOTONES */
+    --altura-botones: 5.1%;
+    --tamano-texto-botones: 15px;
+
+    /* MENSAJE DE ERROR */
+    --ancho-mensaje-error: 70%;
+    --altura-mensaje-error: 4.5%;
+
+    --color-fondo-mensaje-error: #FF9682;
+    --color-texto-mensaje-error: #ffffff;
+
+    --tamano-texto-mensaje-error: 15px;
+    --redondeo-mensaje-error: 14px;
+
+    /* BOTÓN VOLVER */
+    --altura-boton-volver: -10px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* =================================
+   IMAGEN PRINCIPAL
+   ================================= */
+
+.card {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+.cover {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* =================================
+   CAMPO PARA ESCRIBIR LA CLAVE
+   ================================= */
+
+.campo-clave {
+    position: absolute;
+
+    left: var(--posicion-horizontal-caja);
+    top: var(--posicion-vertical-caja);
+    transform: translateX(-50%);
+
+    width: var(--ancho-caja-texto);
+    height: var(--altura-caja-texto);
+
+    border: none;
+    outline: none;
+    background: #ffffff;
+
+    color: #ed351d;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: clamp(17px, 5.5vw, 29px);
+    font-weight: bold;
+    text-align: center;
+    text-transform: uppercase;
+
+    padding: 0 5px;
+    margin: 0;
+    border-radius: 0;
+
+    -webkit-appearance: none;
+    appearance: none;
+    caret-color: #ed351d;
+}
+
+.campo-clave::placeholder {
+    color: transparent;
+}
+
+/* =================================
+   MENSAJE DE ERROR
+   ================================= */
+
+.mensaje-error {
+    position: absolute;
+
+    left: var(--posicion-horizontal-mensaje-error);
+    transform: translateX(-50%);
+    top: var(--posicion-vertical-mensaje-error);
+
+    width: var(--ancho-mensaje-error);
+    height: var(--altura-mensaje-error);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--color-fondo-mensaje-error);
+    color: var(--color-texto-mensaje-error);
+
+    border: none;
+    border-radius: var(--redondeo-mensaje-error);
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: var(--tamano-texto-mensaje-error);
+    font-weight: bold;
+    text-align: center;
+
+    visibility: hidden;
+}
+
+.mensaje-error.visible {
+    visibility: visible;
+}
+
+/* =================================
+   BOTÓN BORRAR
+   ================================= */
+
+.boton-borrar {
+    position: absolute;
+
+    left: var(--posicion-horizontal-boton-borrar);
+    top: var(--posicion-vertical-boton-borrar);
+
+    width: var(--ancho-boton-borrar);
+    height: var(--altura-botones);
+
+    font-size: var(--tamano-texto-botones) !important;
+
+    border: none;
+    border-radius: 14px;
+    padding: 0;
+
+    background: #2f80ed;
+    color: #ffffff;
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bold;
+
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* =================================
+   BOTÓN VERIFICAR
+   ================================= */
+
+.boton-verificar {
+    position: absolute;
+
+    left: var(--posicion-horizontal-boton-verificar);
+    top: var(--posicion-vertical-boton-verificar);
+
+    width: var(--ancho-boton-verificar);
+    height: var(--altura-botones);
+
+    font-size: var(--tamano-texto-botones) !important;
+
+    border: none;
+    border-radius: 14px;
+    padding: 0;
+
+    background: #2f80ed;
+    color: #ffffff;
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bold;
+
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.boton-borrar:focus,
+.boton-borrar:focus-visible,
+.boton-verificar:focus,
+.boton-verificar:focus-visible {
+    outline: none;
+}
+
+/* =================================
+   BOTÓN VOLVER A SCANNER MIND
+   ================================= */
+
+.contenedor-volver {
+    text-align: center;
+    width: 100%;
+    margin-top: 22px;
+    margin-bottom: 12px;
+}
+
+.boton-volver {
+    margin-top: 90px;
+    margin-bottom: 12px;
+
+    position: relative;
+    top: var(--altura-boton-volver);
+
+    background: #984d6a;
+    color: white;
+
+    width: 136px;
+    border-radius: 11px;
+
+    font-size: 16px;
+    padding: 13px;
+
+    cursor: pointer;
+    border: none;
+    box-shadow: none;
+    outline: none;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+.boton-volver:focus,
+.boton-volver:focus-visible,
+.boton-volver:active {
+    outline: none;
+    box-shadow: none;
+}
+
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+
+        <!-- IMAGEN PRINCIPAL -->
+        <img
+            class="cover"
+            src="fondo-clave.jpg"
+            alt="Colores Mitológicos - Código final"
+        >
+
+        <!-- CAMPO PARA INGRESAR LA CLAVE -->
+        <input
+            type="text"
+            id="clave"
+            class="campo-clave"
+            maxlength="15"
+            autocomplete="off"
+            autocapitalize="characters"
+            spellcheck="false"
+            placeholder=""
+            aria-label="Ingresar código de 15 letras"
+        >
+
+        <!-- MENSAJE DE ERROR -->
+        <div
+            id="mensajeError"
+            class="mensaje-error"
+            role="alert"
+            aria-live="polite"
+        >
+            CÓDIGO INCORRECTO
+        </div>
+
+        <!-- BOTÓN BORRAR -->
+        <button
+            type="button"
+            id="botonBorrar"
+            class="boton-borrar"
+        >
+            BORRAR
+        </button>
+
+        <!-- BOTÓN VERIFICAR -->
+        <button
+            type="button"
+            id="botonVerificar"
+            class="boton-verificar"
+        >
+            VERIFICAR
+        </button>
+
+    </div>
+
+    <!-- BOTÓN VOLVER A SCANNER MIND -->
+    <div class="contenedor-volver">
+        <button
+            class="boton-volver"
+            id="volver"
+            type="button"
+        >
+            VOLVER
+        </button>
+    </div>
+
+    <!-- SONIDOS -->
+    <audio id="sonidoError" src="error.mp3" preload="auto"></audio>
+
+    <audio id="sonidoBorrar" src="borrar.mp3" preload="auto"></audio>
+
+
+    <script>
+
+        // =================================
+        // CONFIGURACIÓN DE LA CLAVE Y DESTINO
+        // =================================
+
+        // CLAVE CORRECTA: 15 LETRAS.
+        const CLAVE_CORRECTA = "GRANDILOCUENCIA";
+
+        // REEMPLAZAR POR EL LINK AL QUE QUERÉS INGRESAR.
+        const ENLACE_DESTINO = "PEGAR_AQUI_EL_LINK";
+
+
+        // =================================
+        // ELEMENTOS
+        // =================================
+
+        const campoClave = document.getElementById("clave");
+
+        const botonBorrar = document.getElementById("botonBorrar");
+
+        const botonVerificar = document.getElementById("botonVerificar");
+
+        const mensajeError = document.getElementById("mensajeError");
+
+        const sonidoError = document.getElementById("sonidoError");
+
+        const sonidoBorrar = document.getElementById("sonidoBorrar");
+
+        const botonVolver = document.getElementById("volver");
+
+
+        // =================================
+        // NORMALIZAR CLAVES
+        // =================================
+
+        function normalizarClave(texto) {
+
+            return texto
+                .normalize("NFC")
+                .trim()
+                .toLocaleUpperCase("es-AR");
+
+        }
+
+
+        // =================================
+        // REPRODUCIR SONIDOS
+        // =================================
+
+        function reproducirSonido(audio) {
+
+            audio.pause();
+            audio.currentTime = 0;
+
+            audio.play().catch(() => {
+                // Si el archivo no existe o no puede
+                // reproducirse, no interrumpe el sistema.
+            });
+
+        }
+
+
+        // =================================
+        // PERMITIR SOLAMENTE LETRAS
+        // =================================
+
+        campoClave.addEventListener("input", () => {
+
+            // Eliminar números, espacios y símbolos.
+            // Convertir automáticamente a mayúsculas.
+            // Limitar a 15 caracteres.
+
+            campoClave.value = campoClave.value
+                .replace(/[^a-zA-ZáéíóúÁÉÍÓÚüÜñÑ]/g, "")
+                .toLocaleUpperCase("es-AR")
+                .slice(0, 15);
+
+            // Ocultar el mensaje de error al escribir.
+            mensajeError.classList.remove("visible");
+
+        });
+
+
+        // =================================
+        // BOTÓN BORRAR
+        // =================================
+
+        botonBorrar.addEventListener("click", () => {
+
+            // Reproducir sonido de borrar.
+            reproducirSonido(sonidoBorrar);
+
+            // Vaciar el campo.
+            campoClave.value = "";
+
+            // Ocultar mensaje de error.
+            mensajeError.classList.remove("visible");
+
+            // Volver a enfocar la caja.
+            campoClave.focus();
+
+        });
+
+
+        // =================================
+        // MOSTRAR ERROR
+        // =================================
+
+        function mostrarError() {
+
+            mensajeError.textContent = "CÓDIGO INCORRECTO";
+
+            mensajeError.classList.add("visible");
+
+            // Reproducir sonido de error.
+            reproducirSonido(sonidoError);
+
+        }
+
+
+        // =================================
+        // VERIFICAR CLAVE
+        // =================================
+
+        botonVerificar.addEventListener("click", () => {
+
+            // Obtener y normalizar la clave ingresada.
+            const claveIngresada = normalizarClave(campoClave.value);
+
+            // Normalizar también la clave correcta.
+            const claveCorrecta = normalizarClave(CLAVE_CORRECTA);
+
+            // Comprobar que tenga exactamente 15 letras.
+            if (Array.from(claveIngresada).length !== 15) {
+
+                mostrarError();
+
+                return;
+
+            }
+
+            // COMPROBAR SI LA CLAVE ES CORRECTA.
+            if (claveIngresada === claveCorrecta) {
+
+                mensajeError.classList.remove("visible");
+
+                // Comprobar que se haya configurado el destino.
+                if (
+                    ENLACE_DESTINO === "PEGAR_AQUI_EL_LINK" ||
+                    !ENLACE_DESTINO
+                ) {
+
+                    alert("Primero tenés que configurar el enlace de destino.");
+
+                    return;
+
+                }
+
+                // Acceder al siguiente enlace.
+                window.location.href = ENLACE_DESTINO;
+
+            } else {
+
+                mostrarError();
+
+            }
+
+        });
+
+
+        // =================================
+        // CONFIGURACIÓN DEL BOTÓN VOLVER
+        // =================================
+
+        botonVolver.onclick = () => {
+
+            window.parent.postMessage(
+                { type: "READMIND_CLOSE_CONTENT" },
+                "*"
+            );
+
+        };
+
+
+    </script>
+
+</body>
+</html>
