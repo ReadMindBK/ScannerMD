@@ -1,0 +1,346 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Audio Diccionario</title>
+  
+  <style>
+    /* Estilos extraídos de CSS */
+    body {
+      font-family: Arial, sans-serif;
+      background:
+      margin: 0;
+    }
+
+    .wrap {
+      max-width: 420px;
+      margin: auto;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .cover {
+      width: 100%;
+      border-radius: 18px;
+    }
+
+    button {
+      padding: 10px 16px;
+      margin: 8px;
+      border: none;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.13);
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    #play {
+      width: 200px;
+      padding: 12px;
+      border: none;
+      border-radius: 14px;
+      background: #007bff;
+      color: white;
+      font-weight: bold;
+      font-size: 20px;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    .jump {
+      display: block;
+      width: 100%;
+      margin: 0;
+      background: #007bff;
+      color: #fff;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .active {
+      background: #ff8c1a !important;
+      color: #fff;
+      box-shadow: 0 0 12px rgba(255, 140, 26, 0.8);
+    }
+
+    #buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    /* =========================================================
+       BOTÓN VOLVER
+       ========================================================= */
+
+    .contenedor-volver {
+      text-align: center;
+      width: 100%;
+      margin-top: 22px;
+      margin-bottom: 12px;
+    }
+
+    .boton-volver {
+      margin-top: 22px;
+      margin-bottom: 12px;
+      position: relative;
+      top: 0px;
+      background: #984d6a;
+      color: white;
+      width: 136px;
+      border-radius: 11px;
+      font-size: 16px;
+      padding: 13px;
+      cursor: pointer;
+      border: none;
+      box-shadow: none;
+      outline: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .boton-volver:focus,
+    .boton-volver:focus-visible,
+    .boton-volver:active {
+      outline: none;
+      box-shadow: none;
+    }
+
+    /* =========================================================
+       BOTÓN FINAL CON IMAGEN
+       ========================================================= */
+
+    .contenedor-enlace-web {
+      text-align: center;
+      margin-top: 25px; 
+      margin-bottom: 15px;
+      width: 100%;
+    }
+
+    .enlace-imagen {
+      display: inline-block;
+      text-decoration: none;
+    }
+
+    .imagen-boton {
+      max-width: 260px;
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      transition: transform 0.2s ease;
+    }
+
+    .imagen-boton:hover {
+      transform: scale(1.05);
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="wrap">
+
+    <img src="portada.png" class="cover" alt="Portada">
+    
+    <audio id="a" src="audio.mp3"></audio>
+    
+    <button id="play">▶ Escuchar</button>
+
+    <!-- Contenedor para la lista de capítulos/secciones -->
+    <div id="buttons"></div>
+
+    <!-- BOTÓN VOLVER -->
+    <div class="contenedor-volver">
+      <button class="boton-volver" id="volver" type="button">VOLVER</button>
+    </div>
+
+  </div>
+
+
+  <script>
+
+    /* =========================================================
+       SECCIONES DEL AUDIO
+       ========================================================= */
+
+    const sections = [
+      {t: 13.5, n: '1 Acertijo'},
+      {t: 18, n: '2 Caballero'},
+      {t: 22.5, n: '3 Calamar'},
+      {t: 26, n: '4 Campamento'},
+      {t: 30.5, n: '5 Cenizas'},
+      {t: 34.5, n: '6 Cetáceo'},
+      {t: 38.5, n: '7 Chacal'},
+      {t: 44, n: '8 Colmillo'},
+      {t: 48.5, n: '9 Comerciante'},
+      {t: 52.5, n: '10 Corral'},
+      {t: 56.5, n: '11 Creación'},
+      {t: 61, n: '12 Cumbre'},
+      {t: 64.5, n: '13 Deidad'},
+      {t: 68.5, n: '14 Desierto'},
+      {t: 72.5, n: '15 Edad Media'},
+      {t: 77.5, n: '16 Empollar'},
+      {t: 81.5, n: '17 Egoísmo'},
+      {t: 86, n: '18 Escritor'},
+      {t: 90, n: '19 Escocia'},
+      {t: 94, n: '20 Espíritu'},
+      {t: 99, n: '21 Estatua'},
+      {t: 103.5, n: '22 Fantasma'},
+      {t: 108.5, n: '23 Flauta'},
+      {t: 112, n: '24 Folclore'},
+      {t: 117.5, n: '25 Granjero'},
+      {t: 121, n: '26 Guardián'},
+      {t: 126, n: '27 Hechizo'},
+      {t: 129.5, n: '28 Héroe'},
+      {t: 134.5, n: '29 Himalaya'},
+      {t: 138.5, n: '30 Inteligencia'},
+      {t: 142.5, n: '31 Irlanda'},
+      {t: 147, n: '32 Laberinto'},
+      {t: 152, n: '33 Leyenda'},
+      {t: 157, n: '34 Medicinal'},
+      {t: 161, n: '35 Mensajero'},
+      {t: 165.5, n: '36 Misión'},
+      {t: 169, n: '37 Mito'},
+      {t: 174, n: '38 Nagas'},
+      {t: 178.5, n: '39 Narval'},
+      {t: 183, n: '40 Naturaleza'},
+      {t: 187, n: '41 Nativo'},
+      {t: 191, n: '42 Océano'},
+      {t: 194.5, n: '43 Oscuridad'},
+      {t: 198, n: '44 Pantano'},
+      {t: 201.5, n: '45 Pasadizo'},
+      {t: 206, n: '46 Renacer'},
+      {t: 210, n: '47 Sabio'},
+      {t: 214, n: '48 Subterráneo'},
+      {t: 218, n: '49 Territorio'},
+      {t: 222.5, n: '50 Tesoro'},
+      {t: 227, n: '51 Transilvania'},
+      {t: 232, n: '52 Travesura'},
+      {t: 237.5, n: '53 Valentía'},
+      {t: 242, n: '54 Veneno'},
+      {t: 246.5, n: '55 Vikingo'}
+    ];
+
+
+    /* =========================================================
+       ELEMENTOS HTML
+       ========================================================= */
+
+    const a = document.getElementById('a');
+    const b = document.getElementById('buttons');
+    const p = document.getElementById('play');
+
+
+    /* =========================================================
+       CREAR BOTONES DE SALTO
+       ========================================================= */
+
+    sections.forEach((s) => {
+
+      const bt = document.createElement('button');
+
+      bt.className = 'jump';
+
+      bt.textContent = s.n;
+
+      bt.onclick = () => {
+        a.currentTime = s.t;
+      };
+
+      b.appendChild(bt);
+
+    });
+
+
+    /* =========================================================
+       BOTÓN REPRODUCIR / PAUSA
+       ========================================================= */
+
+    p.onclick = () => {
+
+      if (a.paused) {
+
+        a.play();
+
+        p.textContent = "⏸ Pausa";
+
+        p.animate(
+          [
+            { transform: "scale(1.2)" },
+            { transform: "scale(1.08)" },
+            { transform: "scale(1.2)" }
+          ],
+          { duration: 250 }
+        );
+
+      } else {
+
+        a.pause();
+
+        p.textContent = "▶ Escuchar";
+
+      }
+
+    };
+
+
+    /* =========================================================
+       ACTUALIZAR CAPÍTULO ACTIVO
+       ========================================================= */
+
+    a.addEventListener("timeupdate", () => {
+
+      /* Determinar capítulo activo */
+
+      const activeIndex =
+        sections.filter(s => a.currentTime >= s.t).length - 1;
+
+
+      document.querySelectorAll(".jump").forEach((btn, i) => {
+
+        btn.classList.toggle(
+          "active",
+          i === activeIndex
+        );
+
+      });
+
+    });
+
+
+    /* =========================================================
+       CUANDO TERMINA EL AUDIO
+       ========================================================= */
+
+    a.addEventListener("ended", () => {
+
+      p.textContent = "▶ Escuchar";
+
+    });
+
+
+    /* =========================================================
+       BOTÓN VOLVER A SCANNER MIND
+       ========================================================= */
+
+    const ALTURA_BOTON_VOLVER = -30;
+    const botonVolver = document.getElementById("volver");
+
+    botonVolver.style.top = ALTURA_BOTON_VOLVER + "px";
+
+    botonVolver.onclick = () => {
+      window.parent.postMessage(
+        { type: "READMIND_CLOSE_CONTENT" },
+        "*"
+      );
+    };
+
+  </script>
+
+</body>
+</html>
