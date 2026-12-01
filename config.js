@@ -383,9 +383,9 @@ especialesES.forEach((nombre, i) => {
   // ÍNDICE 33 — TICTAC
 
   if (i === 3) {
-    objetivo.cover = "./assets/mito_book/CM_titac/portada.png";
-    objetivo.audio = "./assets/mito_book/CM_titac/audio.mp3";
-    objetivo.page = "./assets/mito_book/CM_titac/index.html";
+    objetivo.cover = "./assets/mito_book/CM_tictac/portada.png";
+    objetivo.audio = "./assets/mito_book/CM_tictac/audio.mp3";
+    objetivo.page = "./assets/mito_book/CM_tictac/index.html";
   }
 
   // ÍNDICE 34 — EL VIAJE MITOLÓGICO
