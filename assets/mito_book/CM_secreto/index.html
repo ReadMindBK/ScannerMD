@@ -1443,28 +1443,35 @@ function cerrarCamara() {
 
 }
 
-// ======================================
-// TOMAR FOTO
-// ======================================
 
 document.getElementById("tomarFoto").addEventListener("click", () => {
 
-    if (!videoCamara.videoWidth) {
-
+    if (!videoCamara.videoWidth || !videoCamara.videoHeight) {
         alert("Esperá un momento a que se active la cámara.");
-
         return;
-
     }
+
+    // Reducir la fotografía para evitar consumir
+    // demasiada memoria en celulares.
+
+    const anchoOriginal = videoCamara.videoWidth;
+    const altoOriginal = videoCamara.videoHeight;
+
+    const limite = 1280;
+
+    const escala = Math.min(
+        1,
+        limite / Math.max(anchoOriginal, altoOriginal)
+    );
 
     const canvas = document.createElement("canvas");
 
-    canvas.width = videoCamara.videoWidth;
-    canvas.height = videoCamara.videoHeight;
+    canvas.width = Math.round(anchoOriginal * escala);
+    canvas.height = Math.round(altoOriginal * escala);
 
     const ctx = canvas.getContext("2d");
 
-    // Selfie espejada.
+    // Mantener la selfie espejada.
 
     ctx.translate(canvas.width, 0);
     ctx.scale(-1, 1);
@@ -1477,21 +1484,27 @@ document.getElementById("tomarFoto").addEventListener("click", () => {
         canvas.height
     );
 
+    // Guardar una imagen más liviana.
+
     fotografiaExplorador = canvas.toDataURL(
         "image/jpeg",
-        0.90
+        0.78
     );
+
+    // Cerrar la cámara.
 
     cerrarCamara();
 
-    document.getElementById("fotoPreview").src =
-        fotografiaExplorador;
+    // Mostrar la fotografía en Diploma 3B.
 
-    // Reproduce la pregunta de revisión de foto.
+    const fotoPreview = document.getElementById("fotoPreview");
+
+    fotoPreview.src = fotografiaExplorador;
 
     mostrarPantalla("pantalla3b", "revisarFoto");
 
 });
+
 
 // ======================================
 // CANCELAR CÁMARA
