@@ -1901,20 +1901,28 @@ async function generarPDF() {
             { align: "center" }
         );
 
-        // FOTOGRAFÍA
+// FOTOGRAFÍA - MANTENER PROPORCIÓN ORIGINAL
 
-        if (fotografiaExplorador) {
+if (fotografiaExplorador) {
 
-            pdf.addImage(
-                fotografiaExplorador,
-                "JPEG",
-                ancho / 2 - 22,
-                110,
-                44,
-                44
-            );
+    const imgFoto = new Image();
+    imgFoto.src = fotografiaExplorador;
 
-        } else {
+    const proporcion = imgFoto.width / imgFoto.height;
+
+    const altoFoto = 44;
+    const anchoFoto = altoFoto * proporcion;
+
+    pdf.addImage(
+        fotografiaExplorador,
+        "JPEG",
+        ancho / 2 - anchoFoto / 2,
+        110,
+        anchoFoto,
+        altoFoto
+    );
+
+} else {
 
             pdf.setFontSize(13);
             pdf.setTextColor(130, 80, 120);
