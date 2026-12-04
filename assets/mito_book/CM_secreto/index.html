@@ -1,54 +1,157 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>READMIND - Código Final</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>READMIND - Diploma Explorador</title>
 
-    <style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
+<style>
 :root {
-    /* POSICIÓN VERTICAL */
+
+    /* =================================
+       PANTALLA INICIAL
+    ================================= */
+
     --posicion-vertical-caja: 61%;
     --posicion-vertical-boton-borrar: 103%;
     --posicion-vertical-boton-verificar: 103%;
 
-    /* POSICIÓN HORIZONTAL INDIVIDUAL DE LOS BOTONES */
     --posicion-horizontal-boton-borrar: 8.8%;
     --posicion-horizontal-boton-verificar: 54.5%;
 
-    /* ANCHO INDIVIDUAL DE LOS BOTONES */
     --ancho-boton-borrar: 36%;
     --ancho-boton-verificar: 36%;
 
-    /* TAMAÑO DE LA CAJA DE TEXTO */
     --ancho-caja-texto: 66%;
     --altura-caja-texto: 5.8%;
-
-    /* POSICIÓN DE LA CAJA DE TEXTO */
     --posicion-horizontal-caja: 49%;
 
-    /* POSICIÓN DEL MENSAJE DE ERROR */
     --posicion-vertical-mensaje-error: 97%;
     --posicion-horizontal-mensaje-error: 50%;
 
-    /* TAMAÑO DE LOS BOTONES */
     --altura-botones: 5.1%;
     --tamano-texto-botones: 15px;
 
-    /* MENSAJE DE ERROR */
     --ancho-mensaje-error: 70%;
     --altura-mensaje-error: 4.5%;
-
     --color-fondo-mensaje-error: #FF9682;
     --color-texto-mensaje-error: #ffffff;
-
     --tamano-texto-mensaje-error: 15px;
     --redondeo-mensaje-error: 14px;
 
-    /* BOTÓN VOLVER */
-    --altura-boton-volver: -10px;
+    /* =================================
+       BOTÓN AYUDA
+       MODIFICAR ESTOS VALORES
+    ================================= */
+
+    --ayuda-posicion-horizontal: 50%;
+    --ayuda-posicion-vertical: 110%;
+
+    --ayuda-ancho: 60%;
+    --ayuda-alto: 5.1%;
+
+    --ayuda-color-fondo: #f28c28;
+    --ayuda-color-activo: #ffbd38;
+    --ayuda-color-texto: #ffffff;
+
+    --ayuda-tamano-texto: 14px;
+    --ayuda-grosor-texto: bold;
+
+    --ayuda-redondeo: 14px;
+    --ayuda-borde-grosor: 0px;
+    --ayuda-color-borde: #ffffff;
+
+    /* =================================
+       DIPLOMA 2 - CAJA DEL NOMBRE
+    ================================= */
+
+    --nombre-posicion-horizontal: 49.5%;
+    --nombre-posicion-vertical: 57%;
+
+    --nombre-ancho: 41%;
+    --nombre-alto: 5%;
+
+    --nombre-tamano-texto: 21px;
+    --nombre-color-texto: #984dca;
+    --nombre-color-fondo: #ffffff;
+    --nombre-grosor-borde: 0px;
+    --nombre-redondeo: 10px;
+
+    /* =================================
+       DIPLOMA 2 - BOTONES SI Y NO
+    ================================= */
+
+    --nombre-no-x: 28%;
+    --nombre-no-y: 61%;
+    --nombre-no-ancho: 19%;
+    --nombre-no-alto: 7%;
+
+    --nombre-si-x: 51%;
+    --nombre-si-y: 61%;
+    --nombre-si-ancho: 19%;
+    --nombre-si-alto: 7%;
+
+    /* =================================
+       DIPLOMA 3 - BOTONES SOBRE CUADROS
+    ================================= */
+
+    --foto-si-x: 8%;
+    --foto-si-y: 50%;
+    --foto-si-ancho: 34%;
+    --foto-si-alto: 23%;
+
+    --foto-no-x: 55%;
+    --foto-no-y: 50%;
+    --foto-no-ancho: 34%;
+    --foto-no-alto: 23%;
+
+    /* =================================
+       DIPLOMA 3B - SELFIE
+    ================================= */
+
+    --selfie-x: 26.6%;
+    --selfie-y: 34.6%;
+    --selfie-ancho: 42%;
+    --selfie-alto: 23%;
+
+    /* =================================
+       DIPLOMA 3B - BOTONES
+    ================================= */
+
+    --reintentar-x: 10%;
+    --reintentar-y: 81%;
+    --reintentar-ancho: 40%;
+    --reintentar-alto: 8%;
+
+    --continuar-foto-x: 52%;
+    --continuar-foto-y: 81%;
+    --continuar-foto-ancho: 40%;
+    --continuar-foto-alto: 8%;
+
+    /* =================================
+       DIPLOMA 4 - UBICACIÓN
+    ================================= */
+
+    --ubicacion-si-x: 18%;
+    --ubicacion-si-y: 24%;
+    --ubicacion-si-ancho: 23%;
+    --ubicacion-si-alto: 15%;
+
+    --ubicacion-no-x: 54%;
+    --ubicacion-no-y: 32%;
+    --ubicacion-no-ancho: 23%;
+    --ubicacion-no-alto: 15%;
+
+    /* =================================
+       DIPLOMA 5 - BOTÓN DEL DIPLOMA
+    ================================= */
+
+    --diploma-x: 10%;
+    --diploma-y: 55%;
+    --diploma-ancho: 80%;
+    --diploma-alto: 20%;
 }
 
 * {
@@ -63,33 +166,41 @@ body {
 }
 
 /* =================================
-   IMAGEN PRINCIPAL
-   ================================= */
+   PANTALLAS
+================================= */
 
-.card {
+.card,
+.pantalla {
     position: relative;
     width: 100%;
     max-width: 480px;
     margin: 0 auto;
 }
 
-.cover {
+.pantalla {
+    display: none;
+}
+
+.pantalla.activa {
+    display: block;
+}
+
+.cover,
+.imagen-pantalla {
     display: block;
     width: 100%;
     height: auto;
 }
 
 /* =================================
-   CAMPO PARA ESCRIBIR LA CLAVE
-   ================================= */
+   CAMPO DE CLAVE
+================================= */
 
 .campo-clave {
     position: absolute;
-
     left: var(--posicion-horizontal-caja);
     top: var(--posicion-vertical-caja);
     transform: translateX(-50%);
-
     width: var(--ancho-caja-texto);
     height: var(--altura-caja-texto);
 
@@ -98,19 +209,11 @@ body {
     background: #ffffff;
 
     color: #ed351d;
-    font-family: Arial, Helvetica, sans-serif;
     font-size: clamp(17px, 5.5vw, 29px);
     font-weight: bold;
     text-align: center;
     text-transform: uppercase;
-
     padding: 0 5px;
-    margin: 0;
-    border-radius: 0;
-
-    -webkit-appearance: none;
-    appearance: none;
-    caret-color: #ed351d;
 }
 
 .campo-clave::placeholder {
@@ -118,12 +221,11 @@ body {
 }
 
 /* =================================
-   MENSAJE DE ERROR
-   ================================= */
+   ERROR
+================================= */
 
 .mensaje-error {
     position: absolute;
-
     left: var(--posicion-horizontal-mensaje-error);
     transform: translateX(-50%);
     top: var(--posicion-vertical-mensaje-error);
@@ -138,14 +240,9 @@ body {
     background: var(--color-fondo-mensaje-error);
     color: var(--color-texto-mensaje-error);
 
-    border: none;
     border-radius: var(--redondeo-mensaje-error);
-
-    font-family: Arial, Helvetica, sans-serif;
     font-size: var(--tamano-texto-mensaje-error);
     font-weight: bold;
-    text-align: center;
-
     visibility: hidden;
 }
 
@@ -154,47 +251,15 @@ body {
 }
 
 /* =================================
-   BOTÓN BORRAR
-   ================================= */
+   BOTONES INICIALES
+================================= */
 
-.boton-borrar {
-    position: absolute;
-
-    left: var(--posicion-horizontal-boton-borrar);
-    top: var(--posicion-vertical-boton-borrar);
-
-    width: var(--ancho-boton-borrar);
-    height: var(--altura-botones);
-
-    font-size: var(--tamano-texto-botones) !important;
-
-    border: none;
-    border-radius: 14px;
-    padding: 0;
-
-    background: #2f80ed;
-    color: #ffffff;
-
-    font-family: Arial, Helvetica, sans-serif;
-    font-weight: bold;
-
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-}
-
-/* =================================
-   BOTÓN VERIFICAR
-   ================================= */
-
+.boton-borrar,
 .boton-verificar {
     position: absolute;
+    top: var(--posicion-vertical-boton-borrar);
 
-    left: var(--posicion-horizontal-boton-verificar);
-    top: var(--posicion-vertical-boton-verificar);
-
-    width: var(--ancho-boton-verificar);
     height: var(--altura-botones);
-
     font-size: var(--tamano-texto-botones) !important;
 
     border: none;
@@ -203,24 +268,60 @@ body {
 
     background: #2f80ed;
     color: #ffffff;
-
-    font-family: Arial, Helvetica, sans-serif;
     font-weight: bold;
 
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
 }
 
-.boton-borrar:focus,
-.boton-borrar:focus-visible,
-.boton-verificar:focus,
-.boton-verificar:focus-visible {
-    outline: none;
+.boton-borrar {
+    left: var(--posicion-horizontal-boton-borrar);
+    width: var(--ancho-boton-borrar);
+}
+
+.boton-verificar {
+    left: var(--posicion-horizontal-boton-verificar);
+    width: var(--ancho-boton-verificar);
+    top: var(--posicion-vertical-boton-verificar);
 }
 
 /* =================================
-   BOTÓN VOLVER A SCANNER MIND
-   ================================= */
+   BOTÓN AYUDA
+================================= */
+
+.boton-ayuda {
+    position: absolute;
+
+    left: var(--ayuda-posicion-horizontal);
+    top: var(--ayuda-posicion-vertical);
+
+    transform: translateX(-50%);
+
+    width: var(--ayuda-ancho);
+    height: var(--ayuda-alto);
+
+    background: var(--ayuda-color-fondo);
+    color: var(--ayuda-color-texto);
+
+    font-size: var(--ayuda-tamano-texto);
+    font-weight: var(--ayuda-grosor-texto);
+
+    border: var(--ayuda-borde-grosor) solid var(--ayuda-color-borde);
+    border-radius: var(--ayuda-redondeo);
+
+    padding: 0;
+    cursor: pointer;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+.boton-ayuda.activo {
+    background: var(--ayuda-color-activo);
+}
+
+/* =================================
+   BOTÓN VOLVER
+================================= */
 
 .contenedor-volver {
     text-align: center;
@@ -234,8 +335,6 @@ body {
     margin-bottom: 12px;
 
     position: relative;
-    top: var(--altura-boton-volver);
-
     background: #984d6a;
     color: white;
 
@@ -247,34 +346,287 @@ body {
 
     cursor: pointer;
     border: none;
-    box-shadow: none;
-    outline: none;
-
     -webkit-tap-highlight-color: transparent;
 }
 
-.boton-volver:focus,
-.boton-volver:focus-visible,
-.boton-volver:active {
-    outline: none;
-    box-shadow: none;
+/* =================================
+   BOTONES INVISIBLES
+================================= */
+
+.zona-boton {
+    position: absolute;
+    z-index: 10;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
 }
 
-    </style>
+/* =================================
+   DIPLOMA 1
+================================= */
+
+#continuar1 {
+    left: 28%;
+    top: 91%;
+    width: 44%;
+    height: 6%;
+}
+
+/* =================================
+   DIPLOMA 2 - NOMBRE
+================================= */
+
+#nombreIngresado {
+    position: absolute;
+
+    left: var(--nombre-posicion-horizontal);
+    top: var(--nombre-posicion-vertical);
+
+    transform: translate(-50%, -50%);
+
+    width: var(--nombre-ancho);
+    height: var(--nombre-alto);
+
+    border: var(--nombre-grosor-borde) solid var(--nombre-color-texto);
+    border-radius: var(--nombre-redondeo);
+
+    background: var(--nombre-color-fondo);
+    color: var(--nombre-color-texto);
+
+    font-size: var(--nombre-tamano-texto);
+    font-weight: bold;
+    text-align: center;
+    text-transform: uppercase;
+
+    padding: 0 5px;
+    outline: none;
+}
+
+#nombreIngresado::placeholder {
+    color: var(--nombre-color-texto);
+    opacity: 1;
+}
+
+#nombreNo {
+    left: var(--nombre-no-x);
+    top: var(--nombre-no-y);
+    width: var(--nombre-no-ancho);
+    height: var(--nombre-no-alto);
+}
+
+#nombreSi {
+    left: var(--nombre-si-x);
+    top: var(--nombre-si-y);
+    width: var(--nombre-si-ancho);
+    height: var(--nombre-si-alto);
+}
+
+/* =================================
+   DIPLOMA 3 - FOTO
+================================= */
+
+#fotoSi {
+    left: var(--foto-si-x);
+    top: var(--foto-si-y);
+    width: var(--foto-si-ancho);
+    height: var(--foto-si-alto);
+}
+
+#fotoNo {
+    left: var(--foto-no-x);
+    top: var(--foto-no-y);
+    width: var(--foto-no-ancho);
+    height: var(--foto-no-alto);
+}
+
+/* =================================
+   DIPLOMA 3B - FOTO REAL
+================================= */
+
+.foto-preview {
+    position: absolute;
+
+    left: var(--selfie-x);
+    top: var(--selfie-y);
+
+    width: var(--selfie-ancho);
+    height: var(--selfie-alto);
+
+    object-fit: cover;
+    object-position: center;
+
+    border-radius: 10px;
+    pointer-events: none;
+}
+
+/* =================================
+   DIPLOMA 3B - BOTONES
+================================= */
+
+#reintentarFoto {
+    left: var(--reintentar-x);
+    top: var(--reintentar-y);
+    width: var(--reintentar-ancho);
+    height: var(--reintentar-alto);
+}
+
+#continuarFoto {
+    left: var(--continuar-foto-x);
+    top: var(--continuar-foto-y);
+    width: var(--continuar-foto-ancho);
+    height: var(--continuar-foto-alto);
+}
+
+/* =================================
+   DIPLOMA 4 - UBICACIÓN
+================================= */
+
+#ubicacionSi {
+    left: var(--ubicacion-si-x);
+    top: var(--ubicacion-si-y);
+    width: var(--ubicacion-si-ancho);
+    height: var(--ubicacion-si-alto);
+}
+
+#ubicacionNo {
+    left: var(--ubicacion-no-x);
+    top: var(--ubicacion-no-y);
+    width: var(--ubicacion-no-ancho);
+    height: var(--ubicacion-no-alto);
+}
+
+/* =================================
+   DIPLOMA 5 - ZONA DEL DIPLOMA
+================================= */
+
+#abrirDiploma {
+    position: absolute;
+
+    left: var(--diploma-x);
+    top: var(--diploma-y);
+
+    width: var(--diploma-ancho);
+    height: var(--diploma-alto);
+
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+}
+
+/* =================================
+   VENTANA DE CÁMARA
+================================= */
+
+#ventanaCamara {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+
+    background: rgba(0,0,0,.94);
+
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+    padding: 15px;
+}
+
+#videoCamara {
+    width: 100%;
+    max-width: 420px;
+    max-height: 65vh;
+
+    object-fit: cover;
+    border-radius: 18px;
+
+    transform: scaleX(-1);
+}
+
+.controles-camara {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.boton-camara {
+    background: #2f80ed;
+    color: white;
+
+    border: none;
+    border-radius: 12px;
+
+    padding: 15px 22px;
+
+    font-weight: bold;
+    font-size: 15px;
+}
+
+#mensajeCamara {
+    color: white;
+    text-align: center;
+    margin: 12px;
+}
+
+/* =================================
+   MENSAJE DE UBICACIÓN
+================================= */
+
+#estadoUbicacion {
+    display: none;
+    position: absolute;
+
+    left: 10%;
+    top: 76%;
+
+    width: 80%;
+
+    padding: 10px;
+
+    background: rgba(255,255,255,.95);
+    color: #984d6a;
+
+    border-radius: 10px;
+
+    text-align: center;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* =================================
+   BOTONES GENERALES
+================================= */
+
+button:focus,
+button:focus-visible {
+    outline: none;
+}
+
+@media print {
+    body {
+        display: none;
+    }
+}
+</style>
 </head>
 
 <body>
 
+<!-- ==================================
+     PANTALLA INICIAL
+================================== -->
+
+<div id="pantallaInicial" class="pantalla activa">
+
     <div class="card">
 
-        <!-- IMAGEN PRINCIPAL -->
-        <img
-            class="cover"
-            src="portada.jpg"
-            alt="Colores Mitológicos - Código final"
-        >
+        <img class="cover"
+             src="portada.jpg"
+             alt="Código final READMIND">
 
-        <!-- CAMPO PARA INGRESAR LA CLAVE -->
         <input
             type="text"
             id="clave"
@@ -284,242 +636,1423 @@ body {
             autocapitalize="characters"
             spellcheck="false"
             placeholder=""
-            aria-label="Ingresar código de 15 letras"
-        >
+            aria-label="Ingresar código de 15 letras">
 
-        <!-- MENSAJE DE ERROR -->
-        <div
-            id="mensajeError"
-            class="mensaje-error"
-            role="alert"
-            aria-live="polite"
-        >
+        <div id="mensajeError" class="mensaje-error">
             CÓDIGO INCORRECTO
         </div>
 
-        <!-- BOTÓN BORRAR -->
-        <button
-            type="button"
-            id="botonBorrar"
-            class="boton-borrar"
-        >
+        <button id="botonBorrar"
+                type="button"
+                class="boton-borrar">
             BORRAR
         </button>
 
-        <!-- BOTÓN VERIFICAR -->
-        <button
-            type="button"
-            id="botonVerificar"
-            class="boton-verificar"
-        >
+        <button id="botonVerificar"
+                type="button"
+                class="boton-verificar">
             VERIFICAR
+        </button>
+
+        <!-- BOTÓN AYUDA -->
+
+        <button id="botonAyuda"
+                type="button"
+                class="boton-ayuda">
+            AYUDA
         </button>
 
     </div>
 
-    <!-- BOTÓN VOLVER A SCANNER MIND -->
     <div class="contenedor-volver">
-        <button
-            class="boton-volver"
-            id="volver"
-            type="button"
-        >
+        <button class="boton-volver"
+                id="volver"
+                type="button">
             VOLVER
         </button>
     </div>
 
-    <!-- SONIDOS -->
-    <audio id="sonidoError" src="error.mp3" preload="auto"></audio>
+</div>
 
-    <audio id="sonidoBorrar" src="borrar.mp3" preload="auto"></audio>
+<!-- ==================================
+     DIPLOMA 1
+================================== -->
 
+<div id="pantalla1" class="pantalla">
 
-    <script>
+    <img src="diploma1.jpg" class="imagen-pantalla">
 
-        // =================================
-        // CONFIGURACIÓN DE LA CLAVE Y DESTINO
-        // =================================
+    <button id="continuar1"
+            class="zona-boton"
+            aria-label="Continuar">
+    </button>
 
-        // CLAVE CORRECTA: 15 LETRAS.
-        const CLAVE_CORRECTA = "GRANDILOCUENCIA";
+</div>
 
-        // REEMPLAZAR POR EL LINK AL QUE QUERÉS INGRESAR.
-        const ENLACE_DESTINO = "PEGAR_AQUI_EL_LINK";
+<!-- ==================================
+     DIPLOMA 2 - NOMBRE
+================================== -->
 
+<div id="pantalla2" class="pantalla">
 
-        // =================================
-        // ELEMENTOS
-        // =================================
+    <img src="diploma2.jpg" class="imagen-pantalla">
 
-        const campoClave = document.getElementById("clave");
+<input
+    type="text"
+    id="nombreIngresado"
+    maxlength="10"
+    placeholder="¿TU NOMBRE?"
+    autocomplete="off"
+    autocapitalize="characters"
+    spellcheck="false"
+    oninput="this.value = this.value.replace(/[^a-zA-ZáéíóúÁÉÍÓÚüÜñÑ]/g, '').slice(0, 10).toLocaleUpperCase('es-AR')">
 
-        const botonBorrar = document.getElementById("botonBorrar");
+    <button id="nombreNo"
+            class="zona-boton"
+            aria-label="No">
+    </button>
 
-        const botonVerificar = document.getElementById("botonVerificar");
+    <button id="nombreSi"
+            class="zona-boton"
+            aria-label="Sí">
+    </button>
 
-        const mensajeError = document.getElementById("mensajeError");
+</div>
 
-        const sonidoError = document.getElementById("sonidoError");
+<!-- ==================================
+     DIPLOMA 3 - FOTO
+================================== -->
 
-        const sonidoBorrar = document.getElementById("sonidoBorrar");
+<div id="pantalla3" class="pantalla">
 
-        const botonVolver = document.getElementById("volver");
+    <img src="diploma3.jpg" class="imagen-pantalla">
 
+    <button id="fotoSi"
+            class="zona-boton"
+            aria-label="Quiero sacarme una foto">
+    </button>
 
-        // =================================
-        // NORMALIZAR CLAVES
-        // =================================
+    <button id="fotoNo"
+            class="zona-boton"
+            aria-label="No quiero foto">
+    </button>
 
-        function normalizarClave(texto) {
+</div>
 
-            return texto
-                .normalize("NFC")
-                .trim()
-                .toLocaleUpperCase("es-AR");
+<!-- ==================================
+     DIPLOMA 3B - REVISAR FOTO
+================================== -->
 
+<div id="pantalla3b" class="pantalla">
+
+    <img src="diploma3b.jpg" class="imagen-pantalla">
+
+    <img id="fotoPreview"
+         class="foto-preview"
+         alt="Tu fotografía">
+
+    <button id="reintentarFoto"
+            class="zona-boton"
+            aria-label="Reintentar foto">
+    </button>
+
+    <button id="continuarFoto"
+            class="zona-boton"
+            aria-label="Aceptar foto">
+    </button>
+
+</div>
+
+<!-- ==================================
+     DIPLOMA 4 - UBICACIÓN
+================================== -->
+
+<div id="pantalla4" class="pantalla">
+
+    <img src="diploma4.jpg" class="imagen-pantalla">
+
+    <button id="ubicacionSi"
+            class="zona-boton"
+            aria-label="Agregar ubicación">
+    </button>
+
+    <button id="ubicacionNo"
+            class="zona-boton"
+            aria-label="No agregar ubicación">
+    </button>
+
+    <div id="estadoUbicacion">
+        ESPERANDO AUTORIZACIÓN DE UBICACIÓN...
+    </div>
+
+</div>
+
+<!-- ==================================
+     DIPLOMA 5
+================================== -->
+
+<div id="pantalla5" class="pantalla">
+
+    <img src="diploma5.jpg" class="imagen-pantalla">
+
+    <button id="abrirDiploma"
+            aria-label="Obtener diploma">
+    </button>
+
+</div>
+
+<!-- ==================================
+     CÁMARA
+================================== -->
+
+<div id="ventanaCamara">
+
+    <div id="mensajeCamara">
+        ¡SONREÍ, EXPLORADOR!
+    </div>
+
+    <video id="videoCamara"
+           autoplay
+           playsinline>
+    </video>
+
+    <div class="controles-camara">
+
+        <button id="tomarFoto" class="boton-camara">
+            SACAR FOTO
+        </button>
+
+        <button id="cancelarCamara" class="boton-camara">
+            CANCELAR
+        </button>
+
+    </div>
+
+</div>
+
+<!-- ==================================
+     AUDIOS
+================================== -->
+
+<audio id="sonidoError"
+       src="error.mp3"
+       preload="auto"></audio>
+
+<audio id="sonidoBorrar"
+       src="borrar.mp3"
+       preload="auto"></audio>
+
+<audio id="audioActual"
+       preload="auto"></audio>
+
+<script>
+
+// ======================================
+// CONFIGURACIÓN
+// ======================================
+
+const CLAVE_CORRECTA = "GRANDILOCUENCIA";
+
+/*
+    ÚNICOS AUDIOS DEL RECORRIDO.
+
+    Los textos hablados de cada archivo deben
+    coincidir con los mensajes indicados.
+*/
+
+const AUDIOS = {
+
+    felicitaciones: "felicitaciones.mp3",
+
+    continuar: "preparar_diploma.mp3",
+
+    ayuda: "ayuda.mp3",
+
+    preguntarFoto: "preguntar_foto.mp3",
+
+    abrirCamara: "abrir_camara.mp3",
+
+    revisarFoto: "revisar_foto.mp3",
+
+    preguntarUbicacion: "preguntar_ubicacion.mp3",
+
+    aceptarUbicacion: "aceptar_ubicacion.mp3",
+
+    generar: "generar_diploma.mp3"
+
+};
+
+// ======================================
+// DATOS DEL EXPLORADOR
+// ======================================
+
+let nombreExplorador = "";
+let fotografiaExplorador = null;
+let ubicacionExplorador = "";
+let fechaDiploma = "";
+
+let camaraStream = null;
+let diplomaPDF = null;
+let diplomaURL = null;
+
+let buscandoUbicacion = false;
+
+// ======================================
+// ELEMENTOS
+// ======================================
+
+const campoClave = document.getElementById("clave");
+
+const mensajeError = document.getElementById("mensajeError");
+
+const sonidoError = document.getElementById("sonidoError");
+const sonidoBorrar = document.getElementById("sonidoBorrar");
+
+const audioActual = document.getElementById("audioActual");
+
+const videoCamara = document.getElementById("videoCamara");
+const ventanaCamara = document.getElementById("ventanaCamara");
+
+// ======================================
+// NORMALIZAR CLAVE
+// ======================================
+
+function normalizarClave(texto) {
+
+    return texto
+        .normalize("NFC")
+        .trim()
+        .toLocaleUpperCase("es-AR");
+
+}
+
+// ======================================
+// SONIDOS
+// ======================================
+
+function reproducirSonido(audio) {
+
+    audio.pause();
+    audio.currentTime = 0;
+
+    audio.play().catch(() => {});
+
+}
+
+/*
+    Reproduce un audio del recorrido.
+
+    Si se proporciona una función alTerminar,
+    se ejecuta cuando el audio termina.
+
+    Si el audio no puede reproducirse, también
+    se ejecuta esa función para evitar bloquear
+    el avance de las pantallas.
+*/
+
+function reproducirAudio(nombre, alTerminar = null) {
+
+    audioActual.pause();
+    audioActual.currentTime = 0;
+
+    audioActual.onended = null;
+    audioActual.onerror = null;
+
+    const archivo = AUDIOS[nombre];
+
+    if (!archivo) {
+
+        console.error("Audio no configurado:", nombre);
+
+        if (alTerminar) {
+            alTerminar();
         }
 
+        return;
 
-        // =================================
-        // REPRODUCIR SONIDOS
-        // =================================
+    }
 
-        function reproducirSonido(audio) {
+    let yaFinalizo = false;
 
-            audio.pause();
-            audio.currentTime = 0;
+    function terminar() {
 
-            audio.play().catch(() => {
-                // Si el archivo no existe o no puede
-                // reproducirse, no interrumpe el sistema.
-            });
+        if (yaFinalizo) return;
 
+        yaFinalizo = true;
+
+        audioActual.onended = null;
+        audioActual.onerror = null;
+
+        if (alTerminar) {
+            alTerminar();
         }
 
+    }
 
-        // =================================
-        // PERMITIR SOLAMENTE LETRAS
-        // =================================
+    audioActual.src = archivo;
 
-        campoClave.addEventListener("input", () => {
+    if (alTerminar) {
 
-            // Eliminar números, espacios y símbolos.
-            // Convertir automáticamente a mayúsculas.
-            // Limitar a 15 caracteres.
+        audioActual.onended = terminar;
+        audioActual.onerror = terminar;
 
-            campoClave.value = campoClave.value
-                .replace(/[^a-zA-ZáéíóúÁÉÍÓÚüÜñÑ]/g, "")
-                .toLocaleUpperCase("es-AR")
-                .slice(0, 15);
+    }
 
-            // Ocultar el mensaje de error al escribir.
-            mensajeError.classList.remove("visible");
+    audioActual.load();
+
+    const reproduccion = audioActual.play();
+
+    if (reproduccion !== undefined) {
+
+        reproduccion.catch(error => {
+
+            console.log("No se pudo reproducir:", archivo, error);
+
+            terminar();
 
         });
 
+    }
 
-        // =================================
-        // BOTÓN BORRAR
-        // =================================
+}
 
-        botonBorrar.addEventListener("click", () => {
+// ======================================
+// CAMBIAR PANTALLAS
+// ======================================
 
-            // Reproducir sonido de borrar.
-            reproducirSonido(sonidoBorrar);
+function mostrarPantalla(id, audio = null) {
 
-            // Vaciar el campo.
-            campoClave.value = "";
+    document.querySelectorAll(".pantalla").forEach(p => {
 
-            // Ocultar mensaje de error.
-            mensajeError.classList.remove("visible");
+        p.classList.remove("activa");
 
-            // Volver a enfocar la caja.
-            campoClave.focus();
+    });
 
+    document.getElementById(id).classList.add("activa");
+
+    audioActual.pause();
+    audioActual.currentTime = 0;
+    audioActual.onended = null;
+    audioActual.onerror = null;
+
+    window.scrollTo(0, 0);
+
+    if (audio) {
+
+        reproducirAudio(audio);
+
+    }
+
+}
+
+// ======================================
+// REINICIAR DATOS DEL DIPLOMA
+// ======================================
+
+function reiniciarDatosDiploma() {
+
+    nombreExplorador = "";
+    fotografiaExplorador = null;
+    ubicacionExplorador = "";
+
+    fechaDiploma = "";
+
+    diplomaPDF = null;
+
+    buscandoUbicacion = false;
+
+    document.getElementById("nombreIngresado").value = "";
+
+    document.getElementById("nombreIngresado").placeholder = "¿TU NOMBRE?";
+
+    document.getElementById("fotoPreview").src = "";
+
+    document.getElementById("estadoUbicacion").style.display = "none";
+
+}
+
+// ======================================
+// INGRESO DE CLAVE
+// ======================================
+
+campoClave.addEventListener("input", () => {
+
+    campoClave.value = campoClave.value
+        .replace(/[^a-zA-ZáéíóúÁÉÍÓÚüÜñÑ]/g, "")
+        .toLocaleUpperCase("es-AR")
+        .slice(0, 15);
+
+    mensajeError.classList.remove("visible");
+
+});
+
+// ======================================
+// BOTÓN BORRAR
+// ======================================
+
+document.getElementById("botonBorrar").addEventListener("click", () => {
+
+    reproducirSonido(sonidoBorrar);
+
+    campoClave.value = "";
+
+    mensajeError.classList.remove("visible");
+
+    campoClave.focus();
+
+});
+
+// ======================================
+// BOTÓN AYUDA
+// REPRODUCIR / PAUSAR
+// ======================================
+
+const botonAyuda = document.getElementById("botonAyuda");
+
+botonAyuda.addEventListener("click", () => {
+
+    // Si está reproduciéndose, pausar.
+    if (!audioActual.paused && audioActual.src.includes("ayuda.mp3")) {
+
+        audioActual.pause();
+
+        botonAyuda.classList.remove("activo");
+
+        return;
+    }
+
+    // Si está pausado y corresponde al audio de ayuda,
+    // continuar desde donde quedó.
+    if (audioActual.paused && audioActual.src.includes("ayuda.mp3") && audioActual.currentTime > 0) {
+
+        botonAyuda.classList.add("activo");
+
+        audioActual.play().catch(error => {
+            console.log("No se pudo continuar el audio:", error);
+            botonAyuda.classList.remove("activo");
         });
 
+        return;
+    }
 
-        // =================================
-        // MOSTRAR ERROR
-        // =================================
+    // Si es un audio nuevo, comenzar desde el principio.
+    botonAyuda.classList.add("activo");
 
-        function mostrarError() {
+    reproducirAudio("ayuda", () => {
+        botonAyuda.classList.remove("activo");
+    });
 
-            mensajeError.textContent = "CÓDIGO INCORRECTO";
+});
 
-            mensajeError.classList.add("visible");
+// ======================================
+// ERROR
+// ======================================
 
-            // Reproducir sonido de error.
-            reproducirSonido(sonidoError);
+function mostrarError() {
+
+    mensajeError.textContent = "CÓDIGO INCORRECTO";
+
+    mensajeError.classList.add("visible");
+
+    reproducirSonido(sonidoError);
+
+}
+
+// ======================================
+// VERIFICAR CLAVE
+// ======================================
+
+document.getElementById("botonVerificar").addEventListener("click", () => {
+
+    const ingresada = normalizarClave(campoClave.value);
+
+    const correcta = normalizarClave(CLAVE_CORRECTA);
+
+    if (Array.from(ingresada).length !== 15) {
+
+        mostrarError();
+        return;
+
+    }
+
+    if (ingresada !== correcta) {
+
+        mostrarError();
+        return;
+
+    }
+
+    mensajeError.classList.remove("visible");
+
+    reiniciarDatosDiploma();
+
+    fechaDiploma = new Date().toLocaleDateString("es-AR");
+
+    // Código correcto:
+    // muestra Diploma 1 y reproduce la felicitación.
+
+    mostrarPantalla("pantalla1", "felicitaciones");
+
+});
+
+// ======================================
+// DIPLOMA 1
+// CONTINUAR A DIPLOMA 2
+// ======================================
+
+document.getElementById("continuar1").addEventListener("click", () => {
+
+    // Cambia inmediatamente a Diploma 2.
+    mostrarPantalla("pantalla2");
+
+    // Reproduce el audio sin detener el cambio de pantalla.
+    reproducirAudio("continuar");
+
+});
+
+// ======================================
+// DIPLOMA 2
+// NOMBRE
+// ======================================
+
+const nombreIngresado = document.getElementById("nombreIngresado");
+
+// ======================================
+// FILTRO DE PALABRAS PROHIBIDAS
+// ======================================
+
+const palabrasProhibidas = [
+    // Castellano
+    "teta", "tetuda", "tetudo", "tetona",
+    "pija", "pijudo",
+    "puta", "puto", "putas", "putos",
+    "mierda", "mierdas",
+    "cagada", "cagado",
+    "pendejo", "pendeja", "pendejos",
+    "pelotudo", "pelotuda", "pelotudos",
+    "boludo", "boluda", "boludos",
+    "forro", "forra", "forros",
+    "concha", "conchuda",
+    "verga", "vergazo",
+    "culo", "culero",
+    "chingada", "chingado","chinga",
+    "cabron", "cabrona",
+    "malparido", "malparida",
+    "hdp","lpqtp", "basura",
+
+    // Inglés
+    "fuck", "fucking", "fucker",
+    "shit", "bullshit",
+    "bitch", "bitches",
+    "asshole", "ass",
+    "bastard", "bastards",
+    "motherfucker",
+    "dick", "dickhead",
+    "cock", "cocks",
+    "pussy", "pussies",
+    "cunt", "cunts",
+    "whore", "slut",
+    "nigger", "nigga", "trash","garbesh","wtf","Mfkr"
+];
+
+// Normaliza palabras para detectar tildes y mayúsculas.
+function normalizarTexto(texto) {
+    return texto
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase();
+}
+
+// Comprueba si contiene alguna palabra prohibida.
+function contienePalabraProhibida(texto) {
+
+    const normalizado = normalizarTexto(texto);
+
+    return palabrasProhibidas.some(palabra => {
+
+        const palabraNormalizada = normalizarTexto(palabra);
+
+        const expresion = new RegExp(
+            "(^|[^a-z])" + palabraNormalizada + "([^a-z]|$)",
+            "i"
+        );
+
+        return expresion.test(normalizado);
+
+    });
+
+}
+
+// Filtra mientras escribe.
+nombreIngresado.addEventListener("input", function() {
+
+    if (contienePalabraProhibida(this.value)) {
+
+        this.value = "";
+
+        alert("Esa palabra no está permitida. ¡Elegí otro nombre!");
+
+    }
+
+});
+
+document.getElementById("nombreSi").addEventListener("click", () => {
+
+    nombreExplorador = nombreIngresado.value.trim();
+
+    if (!nombreExplorador) {
+
+        nombreIngresado.value = "";
+        nombreIngresado.placeholder = "¿TU NOMBRE?";
+        nombreIngresado.focus();
+
+        return;
+
+    }
+
+    if (contienePalabraProhibida(nombreExplorador)) {
+
+        nombreIngresado.value = "";
+        nombreIngresado.focus();
+
+        alert("Ese nombre no está permitido. ¡Probá con otro!");
+
+        return;
+
+    }
+
+    avanzarAFoto();
+
+});
+
+document.getElementById("nombreNo").addEventListener("click", () => {
+
+    nombreExplorador = "";
+
+    nombreIngresado.value = "";
+
+    avanzarAFoto();
+
+});
+
+// ======================================
+// PASAR A DIPLOMA 3
+// ======================================
+
+function avanzarAFoto() {
+
+    mostrarPantalla("pantalla3", "preguntarFoto");
+
+}
+
+// ======================================
+// DIPLOMA 3
+// FOTO
+// ======================================
+
+document.getElementById("fotoSi").addEventListener("click", async () => {
+
+    // Reproduce el mensaje de cámara.
+    reproducirAudio("abrirCamara");
+
+    await abrirCamara();
+
+});
+
+document.getElementById("fotoNo").addEventListener("click", () => {
+
+    fotografiaExplorador = null;
+
+    // Al entrar a Diploma 4 pregunta por la ubicación.
+    mostrarPantalla("pantalla4", "preguntarUbicacion");
+
+});
+
+// ======================================
+// ABRIR CÁMARA FRONTAL
+// ======================================
+
+async function abrirCamara() {
+
+    try {
+
+        if (
+            !navigator.mediaDevices ||
+            !navigator.mediaDevices.getUserMedia
+        ) {
+
+            alert(
+                "La cámara requiere HTTPS y permisos del navegador."
+            );
+
+            return;
 
         }
 
+        cerrarCamara();
 
-        // =================================
-        // VERIFICAR CLAVE
-        // =================================
+        camaraStream = await navigator.mediaDevices.getUserMedia({
 
-        botonVerificar.addEventListener("click", () => {
+            video: {
+                facingMode: "user"
+            },
 
-            // Obtener y normalizar la clave ingresada.
-            const claveIngresada = normalizarClave(campoClave.value);
+            audio: false
 
-            // Normalizar también la clave correcta.
-            const claveCorrecta = normalizarClave(CLAVE_CORRECTA);
+        });
 
-            // Comprobar que tenga exactamente 15 letras.
-            if (Array.from(claveIngresada).length !== 15) {
+        videoCamara.srcObject = camaraStream;
 
-                mostrarError();
+        ventanaCamara.style.display = "flex";
 
-                return;
+        await videoCamara.play();
+
+    } catch (error) {
+
+        console.error(error);
+
+        alert(
+            "No se pudo acceder a la cámara. Revisá los permisos del celular."
+        );
+
+    }
+
+}
+
+// ======================================
+// CERRAR CÁMARA
+// ======================================
+
+function cerrarCamara() {
+
+    if (camaraStream) {
+
+        camaraStream.getTracks().forEach(track => {
+
+            track.stop();
+
+        });
+
+        camaraStream = null;
+
+    }
+
+    videoCamara.srcObject = null;
+
+    ventanaCamara.style.display = "none";
+
+}
+
+// ======================================
+// TOMAR FOTO
+// ======================================
+
+document.getElementById("tomarFoto").addEventListener("click", () => {
+
+    if (!videoCamara.videoWidth) {
+
+        alert("Esperá un momento a que se active la cámara.");
+
+        return;
+
+    }
+
+    const canvas = document.createElement("canvas");
+
+    canvas.width = videoCamara.videoWidth;
+    canvas.height = videoCamara.videoHeight;
+
+    const ctx = canvas.getContext("2d");
+
+    // Selfie espejada.
+
+    ctx.translate(canvas.width, 0);
+    ctx.scale(-1, 1);
+
+    ctx.drawImage(
+        videoCamara,
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+    fotografiaExplorador = canvas.toDataURL(
+        "image/jpeg",
+        0.90
+    );
+
+    cerrarCamara();
+
+    document.getElementById("fotoPreview").src =
+        fotografiaExplorador;
+
+    // Reproduce la pregunta de revisión de foto.
+
+    mostrarPantalla("pantalla3b", "revisarFoto");
+
+});
+
+// ======================================
+// CANCELAR CÁMARA
+// VUELVE A DIPLOMA 3
+// ======================================
+
+document.getElementById("cancelarCamara").addEventListener("click", () => {
+
+    cerrarCamara();
+
+    // Vuelve a preguntar si quiere sacarse una foto.
+
+    mostrarPantalla("pantalla3", "preguntarFoto");
+
+});
+
+// ======================================
+// DIPLOMA 3B
+// REINTENTAR FOTO
+// ======================================
+
+document.getElementById("reintentarFoto").addEventListener("click", async () => {
+
+    fotografiaExplorador = null;
+
+    // Al reintentar se vuelve a utilizar el mensaje de abrir cámara.
+
+    reproducirAudio("abrirCamara");
+
+    await abrirCamara();
+
+});
+
+// ======================================
+// DIPLOMA 3B
+// ACEPTAR FOTO
+// ======================================
+
+document.getElementById("continuarFoto").addEventListener("click", () => {
+
+    if (!fotografiaExplorador) {
+
+        alert("Primero tenés que sacarte una foto.");
+
+        return;
+
+    }
+
+    // Diploma 4 pregunta por la ubicación.
+
+    mostrarPantalla("pantalla4", "preguntarUbicacion");
+
+});
+
+// ======================================
+// DIPLOMA 4
+// UBICACIÓN - NO
+// ======================================
+
+document.getElementById("ubicacionNo").addEventListener("click", () => {
+
+    if (buscandoUbicacion) {
+        return;
+    }
+
+    ubicacionExplorador = "";
+
+    // No se reproduce un audio adicional.
+    // Se genera el PDF directamente.
+
+    finalizarPersonalizacion();
+
+});
+
+// ======================================
+// DIPLOMA 4
+// UBICACIÓN - SÍ
+// ======================================
+
+document.getElementById("ubicacionSi").addEventListener("click", () => {
+
+    if (buscandoUbicacion) {
+        return;
+    }
+
+    // Mensaje antes de solicitar el permiso.
+
+    reproducirAudio("aceptarUbicacion");
+
+    obtenerUbicacion();
+
+});
+
+// ======================================
+// OBTENER UBICACIÓN
+// ======================================
+
+function obtenerUbicacion() {
+
+    if (!navigator.geolocation) {
+
+        alert(
+            "Este navegador no permite obtener la ubicación. Podés elegir NO para continuar."
+        );
+
+        return;
+
+    }
+
+    buscandoUbicacion = true;
+
+    const estado = document.getElementById("estadoUbicacion");
+
+    estado.textContent = "BUSCANDO UBICACIÓN...";
+
+    estado.style.display = "block";
+
+    navigator.geolocation.getCurrentPosition(
+
+        async (position) => {
+
+            const lat = position.coords.latitude;
+            const lon = position.coords.longitude;
+
+            let ciudad = "";
+            let pais = "";
+
+            try {
+
+                const respuesta = await fetch(
+                    "https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=" +
+                    lat +
+                    "&lon=" +
+                    lon
+                );
+
+                if (!respuesta.ok) {
+                    throw new Error("No se pudo consultar la ubicación.");
+                }
+
+                const datos = await respuesta.json();
+
+                const direccion = datos.address || {};
+
+                ciudad =
+                    direccion.city ||
+                    direccion.town ||
+                    direccion.village ||
+                    direccion.municipality ||
+                    direccion.suburb ||
+                    "";
+
+                pais = direccion.country || "";
+
+            } catch (error) {
+
+                console.error(error);
 
             }
 
-            // COMPROBAR SI LA CLAVE ES CORRECTA.
-            if (claveIngresada === claveCorrecta) {
+            ubicacionExplorador = [ciudad, pais]
+                .filter(Boolean)
+                .join(", ");
 
-                mensajeError.classList.remove("visible");
+            // Si se autorizó la ubicación pero no se pudo
+            // obtener ciudad y país, conserva coordenadas.
 
-                // Comprobar que se haya configurado el destino.
-                if (
-                    ENLACE_DESTINO === "PEGAR_AQUI_EL_LINK" ||
-                    !ENLACE_DESTINO
-                ) {
+            if (!ubicacionExplorador) {
 
-                    alert("Primero tenés que configurar el enlace de destino.");
+                ubicacionExplorador =
+                    lat.toFixed(3) + ", " + lon.toFixed(3);
 
-                    return;
+            }
 
-                }
+            buscandoUbicacion = false;
 
-                // Acceder al siguiente enlace.
-                window.location.href = ENLACE_DESTINO;
+            estado.style.display = "none";
+
+            // Ubicación obtenida correctamente:
+            // genera el diploma.
+
+            finalizarPersonalizacion();
+
+        },
+
+        (error) => {
+
+            console.log("Ubicación no obtenida:", error);
+
+            buscandoUbicacion = false;
+
+            estado.style.display = "none";
+
+            // Si cancela o rechaza el permiso,
+            // permanece en Diploma 4.
+
+            if (error.code === 1) {
+
+                alert(
+                    "No autorizaste la ubicación. No hay problema. Podés volver a intentarlo o elegir NO para continuar."
+                );
+
+            } else if (error.code === 2) {
+
+                alert(
+                    "No se pudo determinar tu ubicación. Podés volver a intentarlo o elegir NO."
+                );
+
+            } else if (error.code === 3) {
+
+                alert(
+                    "La búsqueda de ubicación tardó demasiado. Podés volver a intentarlo o elegir NO."
+                );
 
             } else {
 
-                mostrarError();
+                alert(
+                    "No se pudo obtener la ubicación. Podés volver a intentarlo o elegir NO."
+                );
 
             }
 
+            // No cambia de pantalla.
+
+        },
+
+        {
+            enableHighAccuracy: false,
+            timeout: 15000,
+            maximumAge: 300000
+        }
+
+    );
+
+}
+
+// ======================================
+// FINALIZAR PERSONALIZACIÓN
+// ======================================
+
+async function finalizarPersonalizacion() {
+
+    if (buscandoUbicacion) {
+        return;
+    }
+
+    // Primero genera el PDF sin reproducir un audio adicional.
+
+    const resultado = await generarPDF();
+
+    if (!resultado) {
+
+        alert(
+            "No se pudo generar el diploma. Revisá tu conexión e intentá nuevamente."
+        );
+
+        return;
+
+    }
+
+    // Cuando el PDF ya está generado, muestra Diploma 5
+    // y reproduce el mensaje final.
+
+    mostrarPantalla("pantalla5", "generar");
+
+}
+
+// ======================================
+// GENERAR PDF
+// ======================================
+
+async function generarPDF() {
+
+    try {
+
+        if (!window.jspdf || !window.jspdf.jsPDF) {
+
+            throw new Error("No se pudo cargar jsPDF.");
+
+        }
+
+        const { jsPDF } = window.jspdf;
+
+        const pdf = new jsPDF({
+
+            orientation: "landscape",
+            unit: "mm",
+            format: "a4"
+
         });
 
+        const ancho = 297;
+        const alto = 210;
 
-        // =================================
-        // CONFIGURACIÓN DEL BOTÓN VOLVER
-        // =================================
+        // FONDO
 
-        botonVolver.onclick = () => {
+        pdf.setFillColor(255, 255, 255);
 
-            window.parent.postMessage(
-                { type: "READMIND_CLOSE_CONTENT" },
-                "*"
+        pdf.rect(0, 0, ancho, alto, "F");
+
+        // MARCO
+
+        pdf.setDrawColor(210, 160, 40);
+        pdf.setLineWidth(2);
+
+        pdf.roundedRect(
+            7, 7,
+            ancho - 14,
+            alto - 14,
+            5, 5
+        );
+
+        pdf.setDrawColor(150, 70, 110);
+        pdf.setLineWidth(0.7);
+
+        pdf.roundedRect(
+            11, 11,
+            ancho - 22,
+            alto - 22,
+            4, 4
+        );
+
+        // TÍTULO
+
+        pdf.setTextColor(120, 50, 100);
+        pdf.setFont("helvetica", "bold");
+        pdf.setFontSize(28);
+
+        pdf.text(
+            "DIPLOMA DE EXPLORADOR",
+            ancho / 2,
+            35,
+            { align: "center" }
+        );
+
+        pdf.setFontSize(17);
+        pdf.setTextColor(40, 100, 180);
+
+        pdf.text(
+            "COLORES MITOLÓGICOS - READMIND",
+            ancho / 2,
+            47,
+            { align: "center" }
+        );
+
+        // MENSAJE
+
+        pdf.setFontSize(16);
+        pdf.setTextColor(50, 50, 50);
+
+        pdf.text(
+            "Se reconoce a",
+            ancho / 2,
+            68,
+            { align: "center" }
+        );
+
+        // NOMBRE
+
+        if (nombreExplorador) {
+
+            pdf.setFontSize(26);
+            pdf.setTextColor(210, 90, 150);
+
+            pdf.text(
+                nombreExplorador,
+                ancho / 2,
+                84,
+                { align: "center" }
             );
 
-        };
+        } else {
 
+            pdf.setFontSize(18);
 
-    </script>
+            pdf.text(
+                "UN GRAN EXPLORADOR",
+                ancho / 2,
+                84,
+                { align: "center" }
+            );
+
+        }
+
+        // RECONOCIMIENTO
+
+        pdf.setFontSize(15);
+        pdf.setTextColor(50, 50, 50);
+
+        pdf.text(
+            "Por completar con éxito la aventura y descubrir el código secreto.",
+            ancho / 2,
+            101,
+            { align: "center" }
+        );
+
+        // FOTOGRAFÍA
+
+        if (fotografiaExplorador) {
+
+            pdf.addImage(
+                fotografiaExplorador,
+                "JPEG",
+                ancho / 2 - 22,
+                110,
+                44,
+                44
+            );
+
+        } else {
+
+            pdf.setFontSize(13);
+            pdf.setTextColor(130, 80, 120);
+
+            pdf.text(
+                "¡Un explorador READMIND!",
+                ancho / 2,
+                130,
+                { align: "center" }
+            );
+
+        }
+
+        // FECHA
+
+        pdf.setFontSize(12);
+        pdf.setTextColor(60, 60, 60);
+
+        pdf.text(
+            "Fecha: " + fechaDiploma,
+            ancho / 2,
+            171,
+            { align: "center" }
+        );
+
+        // UBICACIÓN
+
+        if (ubicacionExplorador) {
+
+            pdf.text(
+                "Lugar: " + ubicacionExplorador,
+                ancho / 2,
+                181,
+                { align: "center" }
+            );
+
+        }
+
+        // FELICITACIÓN
+
+        pdf.setFontSize(13);
+        pdf.setTextColor(150, 70, 110);
+
+        pdf.text(
+            "¡FELICITACIONES, EXPLORADOR!",
+            ancho / 2,
+            193,
+            { align: "center" }
+        );
+
+        diplomaPDF = pdf;
+
+        // CREAR ARCHIVO
+
+        const blob = pdf.output("blob");
+
+        if (diplomaURL) {
+
+            URL.revokeObjectURL(diplomaURL);
+
+        }
+
+        diplomaURL = URL.createObjectURL(blob);
+
+        return true;
+
+    } catch (error) {
+
+        console.error(
+            "Error al generar el diploma:",
+            error
+        );
+
+        return false;
+
+    }
+
+}
+
+// ======================================
+// DIPLOMA 5
+// ABRIR, DESCARGAR Y REINICIAR
+// ======================================
+
+document.getElementById("abrirDiploma").addEventListener("click", () => {
+
+    if (!diplomaURL) {
+
+        alert("El diploma todavía no está disponible.");
+
+        return;
+
+    }
+
+    // Abrir el PDF en una nueva pestaña.
+
+    window.open(diplomaURL, "_blank");
+
+    // Descargar el archivo.
+
+    const enlace = document.createElement("a");
+
+    enlace.href = diplomaURL;
+
+    enlace.download = "Diploma_Explorador_READMIND.pdf";
+
+    document.body.appendChild(enlace);
+
+    enlace.click();
+
+    enlace.remove();
+
+    // Volver a la pantalla inicial.
+
+    setTimeout(() => {
+
+        audioActual.pause();
+
+        cerrarCamara();
+
+        campoClave.value = "";
+
+        mensajeError.classList.remove("visible");
+
+        reiniciarDatosDiploma();
+
+        mostrarPantalla("pantallaInicial");
+
+    }, 500);
+
+});
+
+// ======================================
+// VOLVER A SCANNER MIND
+// SOLAMENTE DESDE PANTALLA INICIAL
+// ======================================
+
+document.getElementById("volver").addEventListener("click", () => {
+
+    audioActual.pause();
+
+    cerrarCamara();
+
+    window.parent.postMessage(
+        { type: "READMIND_CLOSE_CONTENT" },
+        "*"
+    );
+
+});
+
+</script>
 
 </body>
 </html>
