@@ -187,9 +187,10 @@ body {
 
 .cover,
 .imagen-pantalla {
-    display: block;
     width: 100%;
     height: auto;
+    position: relative;
+    z-index: 2;
 }
 
 /* =================================
@@ -447,18 +448,12 @@ body {
 
 .foto-preview {
     position: absolute;
-
-    left: var(--selfie-x);
-    top: var(--selfie-y);
-
-    width: var(--selfie-ancho);
-    height: var(--selfie-alto);
-
+    left: var(--foto-left);
+    top: var(--foto-top);
+    width: var(--foto-width);
+    height: var(--foto-height);
     object-fit: cover;
-    object-position: center;
-
-    border-radius: 10px;
-    pointer-events: none;
+    z-index: 1;
 }
 
 /* =================================
@@ -745,24 +740,16 @@ button:focus-visible {
 
 <div id="pantalla3b" class="pantalla">
 
-    <img src="diploma3b.jpg" class="imagen-pantalla">
+    <!-- FOTO: queda detrás del marco -->
+    <img id="fotoPreview" class="foto-preview" alt="Tu fotografía">
 
-    <img id="fotoPreview"
-         class="foto-preview"
-         alt="Tu fotografía">
+    <!-- MARCO: queda por delante de la foto -->
+    <img src="diploma3b.png" class="imagen-pantalla">
 
-    <button id="reintentarFoto"
-            class="zona-boton"
-            aria-label="Reintentar foto">
-    </button>
-
-    <button id="continuarFoto"
-            class="zona-boton"
-            aria-label="Aceptar foto">
-    </button>
+    <button id="reintentarFoto" class="zona-boton" aria-label="Reintentar foto"></button>
+    <button id="continuarFoto" class="zona-boton" aria-label="Aceptar foto"></button>
 
 </div>
-
 <!-- ==================================
      DIPLOMA 4 - UBICACIÓN
 ================================== -->
