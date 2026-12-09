@@ -154,7 +154,7 @@
 
     /* ==========================================
        DIPLOMA FINAL - TAMAÑO DE LA HOJA
-       A4 HORIZONTAL
+       A4 VERTICAL
     ========================================== */
 
     --hoja-ancho: 297mm;
@@ -174,20 +174,29 @@
 
 
     /* ==========================================
+       CONTROLES DEL DIPLOMA IMPRESO
+       Las posiciones y tamaños son porcentajes del diploma,
+       no de la hoja A4. X crece hacia la derecha; Y hacia abajo.
+       Para centrar: X = (100% - ANCHO) / 2.
+    ========================================== */
+
+    /* ==========================================
        NOMBRE SOBRE EL DIPLOMA FINAL
     ========================================== */
 
-    --final-nombre-x: 32.33%;
-    --final-nombre-y: 60.19%;
+    /* Para mover el nombre: X/Y. Para agrandarlo: ANCHO/ALTO
+       y TAMANO. El centro horizontal queda en el 50%. */
+    --final-nombre-x: 37.5%;
+    --final-nombre-y: 60.5%;
 
-    --final-nombre-ancho: 19%;
-    --final-nombre-alto: 5.51%;
+    --final-nombre-ancho: 25%;
+    --final-nombre-alto: 6%;
 
-    --final-nombre-tamano: 24pt;
+    --final-nombre-tamano: 20pt;
     --final-nombre-tipografia: Arial, Helvetica, sans-serif;
     --final-nombre-grosor: bold;
     --final-nombre-color: rgb(235,65,145);
-    --final-nombre-fondo: rgb(248,235,211);
+    --final-nombre-fondo: transparent;
     --final-nombre-alineacion: center;
 
 
@@ -195,40 +204,46 @@
        FECHA Y CIUDAD SOBRE EL DIPLOMA FINAL
     ========================================== */
 
-    --final-fecha-x: 40%;
-    --final-fecha-y: 67.25%;
+    /* Fecha y ubicación debajo de la frase explicativa.
+       X/Y = posición; ANCHO/ALTO = área del texto; TAMANO = letra. */
+    --final-fecha-x: 20%;
+    --final-fecha-y: 81%;
 
-    --final-fecha-ancho: 53.33%;
-    --final-fecha-alto: 5.04%;
+    --final-fecha-ancho: 60%;
+    --final-fecha-alto: 5.5%;
 
     --final-fecha-tamano: 17pt;
     --final-fecha-tipografia: Arial, Helvetica, sans-serif;
     --final-fecha-grosor: bold;
     --final-fecha-color: rgb(35,35,35);
-    --final-fecha-fondo: rgb(248,235,211);
+    --final-fecha-fondo: transparent;
     --final-fecha-alineacion: center;
 
 
     /* ==========================================
        SELFIE VERTICAL
+       X/Y = ubicación; ANCHO/ALTO = tamaño.
+       Se centra horizontalmente con X = (100% - ANCHO) / 2.
     ========================================== */
 
-    --final-foto-vertical-x: 40.95%;
-    --final-foto-vertical-y: 29.30%;
+    --final-foto-vertical-x: 41%;
+    --final-foto-vertical-y: 35%;
 
-    --final-foto-vertical-ancho: 18.10%;
-    --final-foto-vertical-alto: 22.57%;
+    --final-foto-vertical-ancho: 18%;
+    --final-foto-vertical-alto: 16%;
 
 
     /* ==========================================
        SELFIE HORIZONTAL
+       X/Y = ubicación; ANCHO/ALTO = tamaño.
+       Se centra horizontalmente con X = (100% - ANCHO) / 2.
     ========================================== */
 
-    --final-foto-horizontal-x: 37.62%;
-    --final-foto-horizontal-y: 32.18%;
+    --final-foto-horizontal-x: 38%;
+    --final-foto-horizontal-y: 36.5%;
 
-    --final-foto-horizontal-ancho: 24.76%;
-    --final-foto-horizontal-alto: 17.29%;
+    --final-foto-horizontal-ancho: 24%;
+    --final-foto-horizontal-alto: 13%;
 
 
     /* ==========================================
@@ -244,14 +259,15 @@
 
     /* ==========================================
        PERGAMINO: imagen_diploma.png
-
        Aparece cuando NO se agrega selfie.
+       X/Y = ubicación; ANCHO = tamaño (se redujo a la mitad).
+       Para centrarlo: X = (100% - ANCHO) / 2.
     ========================================== */
 
-    --final-pergamino-x: 30.24%;
-    --final-pergamino-y: 32.66%;
+    --final-pergamino-x: 40%;
+    --final-pergamino-y: 36%;
 
-    --final-pergamino-ancho: 39.52%;
+    --final-pergamino-ancho: 20%;
     --final-pergamino-alto: auto;
 
 }
@@ -931,7 +947,7 @@ body {
 
 
 /* =================================
-   IMPRESIÓN A4 HORIZONTAL
+   IMPRESIÓN A4 VERTICAL
    UNA SOLA PÁGINA
 ================================= */
 
