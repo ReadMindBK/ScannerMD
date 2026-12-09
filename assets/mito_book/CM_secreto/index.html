@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -164,28 +163,16 @@
     /* ==========================================
        IMAGEN DE FONDO
        diploma_final.jpg
-
-       Permite mover y modificar el fondo.
     ========================================== */
 
-/* Tamaño del diploma sobre la hoja */
---fondo-ancho: 110%;
---fondo-alto: auto;
+    --fondo-ancho: 110%;
+    --fondo-alto: auto;
 
-
-    /* ==========================================
-       CONTROLES DEL DIPLOMA IMPRESO
-       Las posiciones y tamaños son porcentajes del diploma,
-       no de la hoja A4. X crece hacia la derecha; Y hacia abajo.
-       Para centrar: X = (100% - ANCHO) / 2.
-    ========================================== */
 
     /* ==========================================
        NOMBRE SOBRE EL DIPLOMA FINAL
     ========================================== */
 
-    /* Para mover el nombre: X/Y. Para agrandarlo: ANCHO/ALTO
-       y TAMANO. El centro horizontal queda en el 50%. */
     --final-nombre-x: 40%;
     --final-nombre-y: 71.8%;
 
@@ -204,8 +191,6 @@
        FECHA Y CIUDAD SOBRE EL DIPLOMA FINAL
     ========================================== */
 
-    /* Fecha y ubicación debajo de la frase explicativa.
-       X/Y = posición; ANCHO/ALTO = área del texto; TAMANO = letra. */
     --final-fecha-x: 22%;
     --final-fecha-y: 79%;
 
@@ -222,8 +207,6 @@
 
     /* ==========================================
        SELFIE VERTICAL
-       X/Y = ubicación; ANCHO/ALTO = tamaño.
-       Se centra horizontalmente con X = (100% - ANCHO) / 2.
     ========================================== */
 
     --final-foto-vertical-x: 40%;
@@ -235,8 +218,6 @@
 
     /* ==========================================
        SELFIE HORIZONTAL
-       X/Y = ubicación; ANCHO/ALTO = tamaño.
-       Se centra horizontalmente con X = (100% - ANCHO) / 2.
     ========================================== */
 
     --final-foto-horizontal-x: 38%;
@@ -250,7 +231,13 @@
        ESTILO DE LA SELFIE
     ========================================== */
 
-    --final-foto-borde: 1.1 mm;
+    /* Redondeo de esquinas en la pantalla de revisión */
+    --selfie-radio-marco: 18px;
+
+    /* Redondeo de esquinas en el diploma impreso */
+    --final-foto-radio: 4mm;
+
+    --final-foto-borde: 1.2 mm;
     --final-foto-color-borde: rgb(55,55,55);
     --final-foto-relleno: 1.3mm;
     --final-foto-ajuste: cover;
@@ -259,9 +246,6 @@
 
     /* ==========================================
        PERGAMINO: imagen_diploma.png
-       Aparece cuando NO se agrega selfie.
-       X/Y = ubicación; ANCHO = tamaño (se redujo a la mitad).
-       Para centrarlo: X = (100% - ANCHO) / 2.
     ========================================== */
 
     --final-pergamino-x: 36.5%;
@@ -595,7 +579,9 @@ body {
     object-fit: cover;
     object-position: center;
 
-    border-radius: 10px;
+    /* Esquinas redondeadas configurables */
+    border-radius: var(--selfie-radio-marco);
+
     pointer-events: none;
 
     z-index: 1;
@@ -745,7 +731,7 @@ body {
     position: absolute;
 
     left: 10%;
-    top: 76%;
+    top: 84%;
 
     width: 80%;
 
@@ -781,11 +767,6 @@ body {
     break-inside: avoid;
 }
 
-/*
-   Área horizontal del diploma.
-   JavaScript calcula su tamaño real según la proporción
-   de diploma_final.jpg y la centra dentro de la hoja A4 vertical.
-*/
 #diplomaContenido {
     position: absolute;
     left: 50%;
@@ -795,6 +776,7 @@ body {
     transform: translate(-50%, -50%);
     overflow: hidden;
 }
+
 
 /* =================================
    FONDO DEL DIPLOMA
@@ -814,6 +796,7 @@ body {
 
     z-index: 1;
 }
+
 
 /* =================================
    NOMBRE FINAL
@@ -867,6 +850,9 @@ body {
     border: var(--final-foto-borde) solid var(--final-foto-color-borde);
 
     padding: var(--final-foto-relleno);
+
+    /* Esquinas redondeadas configurables para impresión */
+    border-radius: var(--final-foto-radio);
 
     box-sizing: border-box;
 }
@@ -2241,8 +2227,8 @@ async function generarDiplomaImagen() {
         const contenido = document.getElementById("diplomaContenido");
         const proporcion = fondo.naturalWidth / fondo.naturalHeight;
 
-let anchoMm = 190;
-let altoMm = anchoMm / proporcion;
+        let anchoMm = 190;
+        let altoMm = anchoMm / proporcion;
 
         if (altoMm > 297) {
             altoMm = 297;
