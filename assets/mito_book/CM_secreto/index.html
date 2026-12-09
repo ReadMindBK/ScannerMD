@@ -237,9 +237,9 @@
     /* Redondeo de esquinas en el diploma impreso */
     --final-foto-radio: 4mm;
 
-    --final-foto-borde: 1.2 mm;
-    --final-foto-color-borde: rgb(55,55,55);
-    --final-foto-relleno: 1.3mm;
+    --final-foto-borde: 0.3mm;
+    --final-foto-color-borde: #000000;
+    --final-foto-relleno: 1.7mm;
     --final-foto-ajuste: cover;
     --final-foto-posicion: center;
 
@@ -731,7 +731,7 @@ body {
     position: absolute;
 
     left: 10%;
-    top: 86%;
+    top: 85.5%;
 
     width: 80%;
 
@@ -837,9 +837,7 @@ body {
 
 #diplomaFoto {
     display: none;
-
     position: absolute;
-
     z-index: 3;
 
     object-fit: var(--final-foto-ajuste);
@@ -848,15 +846,12 @@ body {
     background: white;
 
     border: var(--final-foto-borde) solid var(--final-foto-color-borde);
-
     padding: var(--final-foto-relleno);
 
-    /* Esquinas redondeadas configurables para impresión */
     border-radius: var(--final-foto-radio);
 
     box-sizing: border-box;
 }
-
 
 /* FOTO VERTICAL */
 
