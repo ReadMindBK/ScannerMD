@@ -650,6 +650,17 @@ body {
     background: transparent;
     cursor: pointer;
     padding: 0;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+#abrirDiploma:focus,
+#abrirDiploma:focus-visible,
+#abrirDiploma:active {
+    outline: none !important;
+    box-shadow: none !important;
 }
 
 
@@ -742,25 +753,32 @@ body {
 
 #hojaDiploma {
     display: none;
-
     position: relative;
-
-    width: var(--hoja-ancho);
-    height: var(--hoja-alto);
-
+    width: 210mm;
+    height: 297mm;
     overflow: hidden;
-
     background: white;
-
     margin: 0 auto;
     padding: 0;
-
     font-family: Arial, Helvetica, sans-serif;
-
     page-break-inside: avoid;
     break-inside: avoid;
 }
 
+/*
+   Área horizontal del diploma.
+   JavaScript calcula su tamaño real según la proporción
+   de diploma_final.jpg y la centra dentro de la hoja A4 vertical.
+*/
+#diplomaContenido {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 210mm;
+    height: 148.5mm;
+    transform: translate(-50%, -50%);
+    overflow: hidden;
+}
 
 /* =================================
    FONDO DEL DIPLOMA
@@ -918,80 +936,54 @@ body {
 ================================= */
 
 @page {
-    size: 297mm 210mm;
+    size: A4 portrait;
     margin: 0;
 }
 
 @media print {
 
-    html {
-        width: 297mm !important;
-        height: 210mm !important;
-
-        margin: 0 !important;
-        padding: 0 !important;
-
-        overflow: hidden !important;
-    }
-
+    html,
     body {
-        display: block !important;
-
-        width: 297mm !important;
-        height: 210mm !important;
-
-        min-width: 297mm !important;
-        min-height: 210mm !important;
-        max-height: 210mm !important;
-
+        width: 210mm !important;
+        height: 297mm !important;
+        min-width: 210mm !important;
+        min-height: 297mm !important;
+        max-width: 210mm !important;
+        max-height: 297mm !important;
         margin: 0 !important;
         padding: 0 !important;
-
         overflow: hidden !important;
-
         background: white !important;
     }
-
-    /* Ocultar completamente las demás pantallas.
-       Así no ocupan espacio ni generan otra página. */
 
     body > *:not(#hojaDiploma) {
         display: none !important;
     }
 
-   #hojaDiploma {
-    display: block !important;
-
-    position: absolute !important;
-
-    left: 0 !important;
-    top: 0 !important;
-
-    width: 297mm !important;
-    height: 210mm !important;
-
-    margin: 0 !important;
-    padding: 0 !important;
-
-    overflow: hidden !important;
-
-    page-break-before: avoid !important;
-    page-break-after: avoid !important;
-    page-break-inside: avoid !important;
-
-    break-before: avoid !important;
-    break-after: avoid !important;
-    break-inside: avoid !important;
-
-    print-color-adjust: exact !important;
-    -webkit-print-color-adjust: exact !important;
-}
+    #hojaDiploma {
+        display: block !important;
+        position: absolute !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 210mm !important;
+        height: 297mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: hidden !important;
+        page-break-before: avoid !important;
+        page-break-after: avoid !important;
+        page-break-inside: avoid !important;
+        break-before: avoid !important;
+        break-after: avoid !important;
+        break-inside: avoid !important;
+        print-color-adjust: exact !important;
+        -webkit-print-color-adjust: exact !important;
+    }
 
     #hojaDiploma * {
         print-color-adjust: exact !important;
         -webkit-print-color-adjust: exact !important;
     }
-
 }
 
 
@@ -1207,20 +1199,24 @@ button:focus-visible {
 
 <div id="hojaDiploma">
 
-    <img id="diplomaFondo"
-         src="diploma_final.jpg"
-         alt="Diploma">
+    <div id="diplomaContenido">
 
-    <div id="diplomaNombre"></div>
+        <img id="diplomaFondo"
+             src="diploma_final.jpg"
+             alt="Diploma">
 
-    <img id="diplomaFoto"
-         alt="Fotografía del explorador">
+        <div id="diplomaNombre"></div>
 
-    <img id="diplomaPergamino"
-         src="imagen_diploma.png"
-         alt="Pergamino">
+        <img id="diplomaFoto"
+             alt="Fotografía del explorador">
 
-    <div id="diplomaFecha"></div>
+        <img id="diplomaPergamino"
+             src="imagen_diploma.png"
+             alt="Pergamino">
+
+        <div id="diplomaFecha"></div>
+
+    </div>
 
 </div>
 
@@ -1316,6 +1312,7 @@ let promesaGeneracionDiploma = null;
 let errorGeneracionDiploma = "";
 
 let buscandoUbicacion = false;
+let esperandoFinImpresion = false;
 
 
 // ======================================
@@ -2222,6 +2219,23 @@ async function generarDiplomaImagen() {
         // Esperar el fondo.
         await esperarImagen(fondo);
 
+        // Ajustar el área del diploma a su proporción original.
+        // Se amplía todo lo posible sin deformarlo y queda centrado
+        // dentro de una hoja A4 vertical.
+        const contenido = document.getElementById("diplomaContenido");
+        const proporcion = fondo.naturalWidth / fondo.naturalHeight;
+
+let anchoMm = 190;
+let altoMm = anchoMm / proporcion;
+
+        if (altoMm > 297) {
+            altoMm = 297;
+            anchoMm = altoMm * proporcion;
+        }
+
+        contenido.style.width = anchoMm + "mm";
+        contenido.style.height = altoMm + "mm";
+
 
         // =================================
         // NOMBRE
@@ -2309,6 +2323,7 @@ document.getElementById("abrirDiploma").addEventListener("click", async () => {
 
     const boton = document.getElementById("abrirDiploma");
 
+    if (boton.disabled) return;
     boton.disabled = true;
 
     try {
@@ -2316,45 +2331,38 @@ document.getElementById("abrirDiploma").addEventListener("click", async () => {
         let resultado = true;
 
         if (promesaGeneracionDiploma) {
-
             resultado = await promesaGeneracionDiploma;
-
         } else {
-
             resultado = await generarDiplomaImagen();
-
         }
 
         if (!resultado) {
-
             throw new Error(
                 errorGeneracionDiploma || "No se pudo preparar el diploma."
             );
-
         }
 
         const fondo = document.getElementById("diplomaFondo");
 
         if (!fondo.complete || !fondo.naturalWidth) {
-
             throw new Error("No se pudo cargar diploma_final.jpg");
-
         }
 
-        // Esperar a que el navegador actualice la composición.
-
+        // Esperar a que el navegador termine de actualizar el diploma.
         await new Promise(resolve => requestAnimationFrame(() => {
             requestAnimationFrame(resolve);
         }));
 
+        esperandoFinImpresion = true;
         window.print();
 
     } catch (error) {
 
+        esperandoFinImpresion = false;
         console.error("Error al preparar la impresión:", error);
 
         alert(
-            "No se pudo preparar el diploma.\n\n" +
+            "No se pudo preparar el diploma.\\n\\n" +
             (error.message || error)
         );
 
@@ -2364,6 +2372,46 @@ document.getElementById("abrirDiploma").addEventListener("click", async () => {
 
     }
 
+});
+
+
+// ======================================
+// REINICIAR DESPUÉS DE IMPRIMIR O CERRAR
+// EL CUADRO DE IMPRESIÓN
+// ======================================
+
+function volverAlInicioDespuesDeImprimir() {
+
+    if (!esperandoFinImpresion) return;
+
+    esperandoFinImpresion = false;
+
+    audioActual.pause();
+    audioActual.currentTime = 0;
+    audioActual.onended = null;
+    audioActual.onerror = null;
+
+    cerrarCamara();
+    reiniciarDatosDiploma();
+
+    campoClave.value = "";
+    mensajeError.classList.remove("visible");
+
+    document.getElementById("botonAyuda").classList.remove("activo");
+
+    mostrarPantalla("pantallaInicial");
+
+    window.scrollTo(0, 0);
+}
+
+// Evento estándar al cerrar la vista previa o el diálogo de impresión.
+window.addEventListener("afterprint", volverAlInicioDespuesDeImprimir);
+
+// Respaldo para navegadores que regresan el foco al cerrar la impresión.
+window.addEventListener("focus", () => {
+    if (esperandoFinImpresion) {
+        setTimeout(volverAlInicioDespuesDeImprimir, 350);
+    }
 });
 
 
