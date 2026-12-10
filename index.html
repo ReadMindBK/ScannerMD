@@ -1016,7 +1016,7 @@
       background-color: #6b3047 !important;
 
       background-image:
-        url("./assets/footer-bar.png"),
+        url("./assets/footer-bar.gif"),
         linear-gradient(
           to bottom,
           #ffffff 0,
@@ -1041,6 +1041,44 @@
       display: none !important;
     }
 
+    /* ================================================
+       BOTÓN INVISIBLE DE IDIOMA (EDITABLE)
+       ================================================ */
+.page-footer {
+  --idioma-ancho: 80px;
+  --idioma-alto:45px;
+
+  --idioma-derecha: 3%;
+  --idioma-izquierda: 390px;
+
+  --idioma-abajo: 40%;
+}
+
+#languageHotspot {
+  position: absolute;
+  z-index: 30;
+
+  right: var(--idioma-derecha);
+  left: var(--idioma-izquierda);
+
+  bottom: var(--idioma-abajo);
+
+  width: var(--idioma-ancho);
+  height: var(--idioma-alto);
+
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  opacity: 0;
+  cursor: pointer;
+}
+
+    body.is-scanning #languageHotspot {
+      display: none !important;
+    }
+
     .footer-art {
       display: block;
       width: 100%;
@@ -1049,71 +1087,8 @@
       object-fit: cover;
     }
 
-    /* =========================================================
-       BOTÓN WEB DEL FOOTER
-       ========================================================= */
-    .footer-inner {
-      position: absolute;
-      top: var(--footer-bajar);
-      left: 50%;
-      transform: translateX(-50%);
-      width: min(100vw, 563px);
-      aspect-ratio: 1047 / 277;
-      pointer-events: none;
-      z-index: 5;
-    }
 
-    .footer-web-button {
-      position: absolute;
-      left: 91.6%;
-      top: 39.5%;
-      transform: translate(-50%, -50%);
-      width: 45px;
-      height: 45px;
-      min-width: 42px;
-      min-height: 42px;
-      padding: 0;
-      border: 0;
-      background: transparent;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      pointer-events: auto;
-      z-index: 5;
-      -webkit-tap-highlight-color: transparent;
-    }
 
-    .footer-web-button img {
-      display: block !important;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-
-    @media (max-width: 390px) {
-      .book-options {
-        gap: 14px;
-      }
-
-      .book-option {
-        width: 100px;
-        height: 100px;
-      }
-
-      .scan-card {
-        padding: 10px;
-      }
-
-      .camera-wrap {
-        height: min(31svh, 250px);
-        min-height: 180px;
-      }
-
-      .footer-art {
-        min-height: 58px;
-      }
-    }
 
     /* =========================================================
        CONTENEDOR CENTRAL CON IMAGEN DE FONDO
@@ -1727,22 +1702,22 @@
   <header class="app-header">
     <div class="header-content">
       <div class="brand-title">SCANNER MIND</div>
-      <div class="brand-subtitle">
-        EXPLORA - DESCUBRE - APRENDE
+      <div class="brand-subtitle" data-i18n="tagline">
+        EXPLORE - DISCOVER - LEARN
       </div>
     </div>
 
-    <h1 class="book-picker-title">PRIMERO SELECCIONA EL LIBRO</h1>
+    <h1 class="book-picker-title" data-i18n="chooseBook">PRIMERO SELECCIONA EL LIBRO</h1>
   </header>
 
-  <button class="camera-back" id="backBtn" type="button">VOLVER</button>
+  <button class="camera-back" id="backBtn" type="button" data-i18n="back">VOLVER</button>
 
   <!-- =========================================================
        17. CONTENIDO PRINCIPAL
        ========================================================= -->
   <main>
 
-    <section class="book-picker" aria-label="Selección de libro">
+    <section class="book-picker" aria-label="Selección de libro" data-i18n-aria="bookSelection">
       <div class="book-options" id="bookOptions"></div>
     </section>
 
@@ -1758,7 +1733,7 @@
             <div class="scan-header">
               <div class="header-content">
                 <div class="brand-title">SCANNER MIND</div>
-                <div class="brand-subtitle">
+                <div class="brand-subtitle" data-i18n="tagline">
                   EXPLORA - DESCUBRE - APRENDE
                 </div>
               </div>
@@ -1778,22 +1753,22 @@
 
           </div>
 
-          <div class="camera-hint" id="cameraHint">Encuadra la imagen</div>
+          <div class="camera-hint" id="cameraHint" data-i18n="frameImage">Encuadra la imagen</div>
 
-          <p class="status" id="status">
+          <p class="status" id="status" data-i18n="activateCamera">
             Cuando quieras, activá la cámara.
           </p>
 
-          <button class="primary" id="startBtn">
+          <button class="primary" id="startBtn" data-i18n="startScan">
             ▣ COMENZAR A ESCANEAR
           </button>
 
           <!-- TARJETA DE RECONOCIMIENTO -->
           <section class="result" id="result" aria-live="polite">
 
-            <div class="found-tag">✓ IMAGEN RECONOCIDA</div>
+            <div class="found-tag" data-i18n="imageRecognized">✓ IMAGEN RECONOCIDA</div>
 
-            <button class="primary secondary" id="againBtn" hidden>
+            <button class="primary secondary" id="againBtn" hidden data-i18n="scanAnother">
               ESCANEAR OTRA IMAGEN
             </button>
 
@@ -1807,7 +1782,7 @@
               </div>
             </div>
 
-            <button class="primary" id="openBtn">
+            <button class="primary" id="openBtn" data-i18n="discoverContent">
               DESCUBRIR CONTENIDO
             </button>
 
@@ -1830,7 +1805,7 @@
 
       <div id="contentAudioArea" hidden>
 
-        <button class="content-audio-button" id="contentPlayButton" type="button">
+        <button class="content-audio-button" id="contentPlayButton" type="button" data-i18n="play">
           ▶ REPRODUCIR
         </button>
 
@@ -1842,7 +1817,7 @@
           max="100"
           value="0"
           step="0.1"
-          aria-label="Progreso del audio"
+          aria-label="Progreso del audio" data-i18n-aria="audioProgress"
         >
 
         <p class="content-time" id="contentTime">0:00 / 0:00</p>
@@ -1850,7 +1825,7 @@
         <audio id="contentAudio" preload="metadata"></audio>
 
         <div class="content-code" id="contentCode" hidden>
-          <h3 class="content-code-title">¡TU CÓDIGO!</h3>
+          <h3 class="content-code-title" data-i18n="yourCode">¡TU CÓDIGO!</h3>
           <div class="content-code-circle">
             <span class="content-code-letter" id="contentCodeLetter"></span>
           </div>
@@ -1860,7 +1835,7 @@
 
       <p class="content-pending" id="contentPending" hidden></p>
 
-      <button class="content-back" id="contentBackButton" type="button">
+      <button class="content-back" id="contentBackButton" type="button" data-i18n="back">
         VOLVER
       </button>
 
@@ -1875,16 +1850,8 @@
 
     <div class="footer-inner">
 
-      <button
-        class="footer-web-button"
-        id="footerWebButton"
-        type="button"
-        aria-label="Visitar nuestro sitio web"
-      >
-        <img src="./assets/boton-web.png" alt="">
-      </button>
-
     </div>
+    <button id="languageHotspot" type="button" aria-label="Cambiar idioma" title="Cambiar idioma"></button>
 
   </footer>
 
@@ -1895,19 +1862,19 @@
 
     <div class="install-box">
 
-      <h2>¡Llevá READMIND en tu celular!</h2>
+      <h2 data-i18n="takeReadmind">¡Llevá READMIND en tu celular!</h2>
 
-      <p id="installMessage">
+      <p id="installMessage" data-i18n="installMessage">
         Instalá READMIND para acceder fácilmente desde tu pantalla de inicio.
       </p>
 
-      <button class="install-button" id="installButton">
+      <button class="install-button" id="installButton" data-i18n="install">
         INSTALAR READMIND
       </button>
 
       <div class="install-close-row">
 
-        <button class="install-close" id="installClose" type="button">
+        <button class="install-close" id="installClose" type="button" data-i18n="notNow">
           Ahora no
         </button>
 
@@ -1963,11 +1930,108 @@
   </audio>
 
   <!-- =========================================================
+       IDIOMA DE LA INTERFAZ PRINCIPAL: ESPAÑOL / ENGLISH
+       El contenido de cada QR y las páginas internas no se modifican.
+       ========================================================= -->
+  <script>
+  (() => {
+    const translations = {
+      tagline: ["EXPLORA - DESCUBRE - APRENDE", "EXPLORE - DISCOVER - LEARN"],
+      chooseBook: ["PRIMERO SELECCIONA EL LIBRO", "FIRST, SELECT A BOOK"],
+      back: ["VOLVER", "BACK"],
+      bookSelection: ["Selección de libro", "Book selection"],
+      frameImage: ["Encuadra la imagen", "Frame the image"],
+      activateCamera: ["Cuando quieras, activá la cámara.", "When you're ready, activate the camera."],
+      startScan: ["▣ COMENZAR A ESCANEAR", "▣ START SCANNING"],
+      imageRecognized: ["✓ IMAGEN RECONOCIDA", "✓ IMAGE RECOGNIZED"],
+      scanAnother: ["ESCANEAR OTRA IMAGEN", "SCAN ANOTHER IMAGE"],
+      discoverContent: ["DESCUBRIR CONTENIDO", "DISCOVER CONTENT"],
+      audioProgress: ["Progreso del audio", "Audio progress"],
+      yourCode: ["¡TU CÓDIGO!", "YOUR CODE!"],
+      takeReadmind: ["¡Llevá READMIND en tu celular!", "TAKE READMIND WITH YOU!"],
+      installMessage: ["Instalá READMIND para acceder fácilmente desde tu pantalla de inicio.", "Install READMIND for easy access from your home screen."],
+      install: ["INSTALAR READMIND", "INSTALL READMIND"],
+      notNow: ["Ahora no", "Not now"],
+      play: ["▶ REPRODUCIR", "▶ PLAY"],
+      pause: ["❚❚ PAUSAR", "❚❚ PAUSE"],
+      noScan: ["No pudimos continuar con el escaneo.", "We couldn't continue scanning."],
+      found: ["¡Imagen reconocida!", "Image recognized!"],
+      foundStatus: ["¡Lo encontramos!", "We found it!"],
+      searching: ["Buscando imagen", "Searching for image"],
+      searchingDots: ["Buscando imagen…", "Searching for image…"],
+      preparingCamera: ["Preparando cámara…", "Preparing camera…"],
+      firstChoose: ["Primero seleccioná un libro", "Please select a book first"],
+      bookComingSoon: ["¡Libro disponible proximamente!", "This book will be available soon!"],
+      selectBook: ["Seleccioná un libro para comenzar.", "Select a book to get started."],
+      placeImage: ["Colocá la imagen dentro del marco", "Place the image inside the frame"],
+      cameraReady: ["Preparando cámara…", "Preparing camera…"],
+      playAudioError: ["No se pudo reproducir el audio. Comprobá el archivo y volvé a intentarlo.", "The audio couldn't be played. Check the file and try again."],
+      coverError: ["No se pudo cargar la portada. Revisá la ruta del archivo en config.js.", "The cover couldn't be loaded. Check the file path in config.js."],
+      audioError: ["No se pudo cargar el audio. Revisá que el archivo exista en assets/mito_book/.", "The audio couldn't be loaded. Check that the file exists in assets/mito_book/."],
+      contentSoon: ["Estamos preparando este contenido. Próximamente estará disponible dentro de SCANNER MIND.", "We're preparing this content. It will be available in SCANNER MIND soon."],
+      pageNotConfigured: ["La página de este personaje todavía no está configurada.", "The page for this character hasn't been configured yet."],
+      installIOS: ["Para instalar READMIND, tocá el botón Compartir de Safari y después elegí «Agregar a pantalla de inicio».", "To install READMIND, tap Safari's Share button and then choose “Add to Home Screen”."],
+      installAndroid: ["Abrí el menú de Chrome (⋮), buscá «Instalar aplicación» o «Agregar a pantalla principal» y confirmá la instalación.", "Open the Chrome menu (⋮), choose “Install app” or “Add to Home screen”, and confirm."],
+      installMobile: ["Abrí READMIND desde el navegador de tu celular para instalar la aplicación.", "Open READMIND in your phone's browser to install the app."],
+      selectingBook: ["Libro: ", "Book: "],
+      loadMindError: ["No se pudo cargar el archivo. Verificá que el archivo exista.", "The file couldn't be loaded. Check that the file exists."],
+    };
+
+    const saved = (() => { try { return localStorage.getItem("readmind-main-language"); } catch(e) { return null; } })();
+    const deviceLanguage = (navigator.language || "es").toLowerCase();
+    let language = saved === "en" || saved === "es" ? saved : (deviceLanguage.startsWith("en") ? "en" : "es");
+
+    function translate(key) {
+      const item = translations[key];
+      if (!item) return key;
+      return item[language === "en" ? 1 : 0];
+    }
+
+    function applyLanguage() {
+      document.documentElement.lang = language;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        el.textContent = translate(el.getAttribute("data-i18n"));
+      });
+      document.querySelectorAll("[data-i18n-aria]").forEach(el => {
+        el.setAttribute("aria-label", translate(el.getAttribute("data-i18n-aria")));
+      });
+      const hotspot = document.getElementById("languageHotspot");
+      if (hotspot) {
+        const label = language === "en" ? "Switch language to Spanish" : "Switch language to English";
+        hotspot.setAttribute("aria-label", label);
+        hotspot.setAttribute("title", label);
+      }
+      document.dispatchEvent(new CustomEvent("readmind-language-change", { detail: { language } }));
+    }
+
+    function toggleLanguage() {
+      language = language === "es" ? "en" : "es";
+      try { localStorage.setItem("readmind-main-language", language); } catch(e) {}
+      applyLanguage();
+    }
+
+    window.READMIND_LANGUAGE = {
+      get: () => language,
+      t: translate,
+      apply: applyLanguage,
+      toggle: toggleLanguage
+    };
+
+    document.addEventListener("DOMContentLoaded", () => {
+      applyLanguage();
+      document.getElementById("languageHotspot")?.addEventListener("click", toggleLanguage);
+    });
+  })();
+  </script>
+
+  <!-- =========================================================
        JAVASCRIPT PRINCIPAL
        ========================================================= -->
   <script>
   (() => {
     "use strict";
+
+    const tr = key => window.READMIND_LANGUAGE?.t(key) || key;
 
     /* =========================================================
        18. REFERENCIAS A LOS ELEMENTOS
@@ -2071,6 +2135,14 @@
 
     let selectedBook = null;
 
+    document.addEventListener("readmind-language-change", () => {
+      if (!scanning) {
+        status.textContent = selectedBook
+          ? `${tr("selectingBook")}${selectedBook.name}`
+          : tr("activateCamera");
+      }
+    });
+
     /* =========================================================
        SISTEMA DE SONIDOS
        ========================================================= */
@@ -2123,7 +2195,7 @@
 
       errorBox.textContent = message;
       errorBox.classList.add("show");
-      status.textContent = "No pudimos continuar con el escaneo.";
+      status.textContent = tr("noScan");
       startBtn.disabled = false;
 
     }
@@ -2298,9 +2370,9 @@
 
       stopScanCountdown();
 
-      setHintText("¡Imagen reconocida!");
+      setHintText(tr("found"));
 
-      status.textContent = "¡Lo encontramos!";
+      status.textContent = tr("foundStatus");
 
       cameraWrap.classList.remove("scanning");
 
@@ -2326,8 +2398,8 @@
 
       const fileName = selectedBook.file;
 
-      status.textContent = "Buscando imagen…";
-      setHintText("Buscando imagen");
+      status.textContent = tr("searchingDots");
+      setHintText(tr("searching"));
 
       scanCountdown.hidden = true;
 
@@ -2359,8 +2431,8 @@
           return;
         }
 
-        status.textContent = "Buscando imagen…";
-        setHintText("Buscando imagen");
+        status.textContent = tr("searchingDots");
+        setHintText(tr("searching"));
 
         if (scanning && !recognized && token === cycleToken) {
           startScanCountdown();
@@ -2375,7 +2447,7 @@
         }
 
         status.textContent =
-          `No se pudo cargar ${fileName}. Verificá que el archivo exista.`;
+          `${tr("loadMindError")} (${fileName})`;
 
         scanning = false;
 
@@ -2409,7 +2481,7 @@
       recognized = false;
 
       if (!selectedBook) {
-        showError("Primero seleccioná un libro");
+        showError(tr("firstChoose"));
         return;
       }
 
@@ -2418,7 +2490,7 @@
       );
 
       if (!bookTargets.length) {
-        showError("¡Libro disponible proximamente!");
+        showError(tr("bookComingSoon"));
         return;
       }
 
@@ -2449,9 +2521,9 @@
 
       document.body.classList.add("is-scanning");
 
-      status.textContent = "Preparando cámara…";
+      status.textContent = tr("preparingCamera");
 
-      setHintText("Buscando imagen");
+      setHintText(tr("searching"));
 
       await startGroup(0, token);
 
@@ -2471,7 +2543,7 @@
 
       button.setAttribute(
         "aria-label",
-        `Seleccionar libro ${book.name}`
+        `${window.READMIND_LANGUAGE?.get() === "en" ? "Select book" : "Seleccionar libro"} ${book.name}`
       );
 
       button.setAttribute("aria-pressed", "false");
@@ -2508,7 +2580,7 @@
 
         errorBox.classList.remove("show");
 
-        status.textContent = `Libro: ${book.name}`;
+        status.textContent = `${tr("selectingBook")}${book.name}`;
 
       });
 
@@ -2549,12 +2621,12 @@
       againBtn.hidden = true;
 
       status.textContent = selectedBook
-        ? `Libro: ${selectedBook.name}`
-        : "Seleccioná un libro para comenzar.";
+        ? `${tr("selectingBook")}${selectedBook.name}`
+        : tr("selectBook");
 
       stopScanCountdown();
 
-      setHintText("Colocá la imagen dentro del marco");
+      setHintText(tr("placeImage"));
 
     });
 
@@ -2689,7 +2761,7 @@
       contentAudio.removeAttribute("src");
       contentAudio.load();
 
-      contentPlayButton.textContent = "▶ REPRODUCIR";
+      contentPlayButton.textContent = tr("play");
       contentProgress.value = "0";
       contentTime.textContent = "0:00 / 0:00";
 
@@ -2704,7 +2776,7 @@
           contentCover.hidden = true;
 
           contentPending.textContent =
-            "No se pudo cargar la portada. Revisá la ruta del archivo en config.js.";
+            tr("coverError");
 
           contentPending.hidden = false;
 
@@ -2725,7 +2797,7 @@
         contentAudio.onerror = () => {
 
           contentPending.textContent =
-            "No se pudo cargar el audio. Revisá que el archivo exista en assets/mito_book/.";
+            tr("audioError");
 
           contentPending.hidden = false;
 
@@ -2734,7 +2806,7 @@
       } else {
 
         contentPending.textContent =
-          "Estamos preparando este contenido. Próximamente estará disponible dentro de SCANNER MIND.";
+          tr("contentSoon");
 
         contentPending.hidden = false;
 
@@ -2763,7 +2835,7 @@
       if (!selectedTarget.page) {
 
         showError(
-          "La página de este personaje todavía no está configurada."
+          tr("pageNotConfigured")
         );
 
         return;
@@ -2787,7 +2859,7 @@
 
         contentAudio.play().then(() => {
 
-          contentPlayButton.textContent = "❚❚ PAUSAR";
+          contentPlayButton.textContent = tr("pause");
 
         }).catch(error => {
 
@@ -2797,7 +2869,7 @@
           );
 
           contentPending.textContent =
-            "No se pudo reproducir el audio. Comprobá el archivo y volvé a intentarlo.";
+            tr("playAudioError");
 
           contentPending.hidden = false;
 
@@ -2807,7 +2879,7 @@
 
         contentAudio.pause();
 
-        contentPlayButton.textContent = "▶ REPRODUCIR";
+        contentPlayButton.textContent = tr("play");
 
       }
 
@@ -2825,19 +2897,19 @@
 
     contentAudio.addEventListener("play", () => {
 
-      contentPlayButton.textContent = "❚❚ PAUSAR";
+      contentPlayButton.textContent = tr("pause");
 
     });
 
     contentAudio.addEventListener("pause", () => {
 
-      contentPlayButton.textContent = "▶ REPRODUCIR";
+      contentPlayButton.textContent = tr("play");
 
     });
 
     contentAudio.addEventListener("ended", () => {
 
-      contentPlayButton.textContent = "▶ REPRODUCIR";
+      contentPlayButton.textContent = tr("play");
 
       updateContentProgress();
 
@@ -2869,7 +2941,7 @@
       contentAudio.currentTime = 0;
       contentAudio.load();
 
-      contentPlayButton.textContent = "▶ REPRODUCIR";
+      contentPlayButton.textContent = tr("play");
 
       contentProgress.value = "0";
       contentTime.textContent = "0:00 / 0:00";
@@ -2937,6 +3009,8 @@
   <script>
   (() => {
     "use strict";
+
+    const tr = key => window.READMIND_LANGUAGE?.t(key) || key;
 
     const overlay = document.querySelector("#installOverlay");
     const message = document.querySelector("#installMessage");
@@ -3021,13 +3095,17 @@
 
     if (isInstalled) return;
 
+    document.addEventListener("readmind-language-change", () => {
+      if (!installButton.hidden) installButton.textContent = tr("install");
+      if (!message.dataset.installHelp) message.textContent = tr("installMessage");
+    });
     window.addEventListener("beforeinstallprompt", event => {
 
       event.preventDefault();
 
       deferredPrompt = event;
 
-      installButton.textContent = "INSTALAR READMIND";
+      installButton.textContent = tr("install");
 
     });
 
@@ -3061,8 +3139,8 @@
 
       if (isIOS) {
 
-        message.textContent =
-          "Para instalar READMIND, tocá el botón Compartir de Safari y después elegí «Agregar a pantalla de inicio».";
+        message.textContent = tr("installIOS");
+        message.dataset.installHelp = "true";
 
         installButton.hidden = true;
 
@@ -3072,8 +3150,8 @@
 
       if (isAndroid) {
 
-        message.textContent =
-          "Abrí el menú de Chrome (⋮), buscá «Instalar aplicación» o «Agregar a pantalla principal» y confirmá la instalación.";
+        message.textContent = tr("installAndroid");
+        message.dataset.installHelp = "true";
 
         installButton.hidden = true;
 
@@ -3081,8 +3159,8 @@
 
       }
 
-      message.textContent =
-        "Abrí READMIND desde el navegador de tu celular para instalar la aplicación.";
+      message.textContent = tr("installMobile");
+      message.dataset.installHelp = "true";
 
       installButton.hidden = true;
 
@@ -3095,40 +3173,6 @@
     });
 
   })();
-  </script>
-
-  <!-- =========================================================
-       BOTÓN WEB DEL FOOTER
-       ========================================================= -->
-  <script>
-
-    const FOOTER_URL = "https://readmindbk.github.io/WEB/";
-
-    document
-      .querySelector("#footerWebButton")
-      .addEventListener("click", () => {
-
-        if (
-          !FOOTER_URL ||
-          FOOTER_URL === "PEGAR_AQUI_TU_URL"
-        ) {
-
-          alert(
-            "Todavía falta configurar la dirección web en FOOTER_URL, al final de index.html."
-          );
-
-          return;
-
-        }
-
-        window.open(
-          FOOTER_URL,
-          "_blank",
-          "noopener,noreferrer"
-        );
-
-      });
-
   </script>
 
 </body>
