@@ -16,19 +16,19 @@ window.READMIND_BOOKS = [
     id: "egipto",
     name: "Colores Mitológicos",
     file: "targets.mind",
-    image: "./assets/web/book1.png"
+    image: "./assets/web/book1.jpg"
   },
   {
     id: "dinosaurios",
     name: "Colores Prehistóricos",
     file: "targets2.mind",
-    image: "./assets/web/book2.png"
+    image: "./assets/web/book2.jpg"
   },
   {
     id: "robots",
     name: "Colores Robóticos",
     file: "targets3.mind",
-    image: "./assets/web/book3.png"
+    image: "./assets/web/book3.jpg"
   }
 ];
 
