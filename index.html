@@ -2407,7 +2407,7 @@
       // Vibración breve al reconocer un símbolo (Android y navegadores compatibles).
       try {
         if (typeof navigator.vibrate === "function") {
-          navigator.vibrate(90);
+          navigator.vibrate(200);
         }
       } catch (error) {
         // La vibración no está disponible en todos los celulares, por ejemplo iPhone.
