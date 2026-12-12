@@ -438,6 +438,9 @@
     }
 
     .book-option {
+      -webkit-appearance: none;
+      appearance: none;
+      -webkit-tap-highlight-color: transparent;
       width: 116px;
       height: 116px;
       padding: 0;
@@ -446,7 +449,11 @@
       overflow: hidden;
       background: #fff;
       cursor: pointer;
-      transition: transform .16s, border-color .16s, box-shadow .16s;
+      user-select: none;
+      outline: none;
+      transform: translateZ(0);
+      backface-visibility: hidden;
+      transition: border-color .16s, box-shadow .16s;
     }
 
     .book-option img {
@@ -454,12 +461,18 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
     }
 
-    .book-option.selected {
+    .book-option.selected,
+    .book-option.selected:active,
+    .book-option.selected:focus {
       border: 5px solid #e5b95f;
-      transform: scale(1.06);
+      transform: translateZ(0);
       box-shadow: 0 0 0 4px #91476035, 0 4px 12px #14253f35;
+      outline: none;
     }
 
     .book-option:focus-visible {
@@ -708,22 +721,21 @@
     /* =========================================================
        QUITAR RESALTADO EN CELULARES
        ========================================================= */
-    .book-option {
-      -webkit-appearance: none;
-      appearance: none;
+    .book-option:focus,
+    .book-option:focus-visible,
+    .book-option:active {
+      outline: none !important;
       -webkit-tap-highlight-color: transparent;
     }
 
-    .book-option:focus {
-      outline: none;
-    }
-
     @media (hover: none) and (pointer: coarse) {
-      .book-option:focus,
-      .book-option:focus-visible,
-      .book-option:active {
-        outline: none;
-        box-shadow: none;
+      .book-option:not(.selected):active {
+        box-shadow: none !important;
+        border-color: #6f6a8d;
+      }
+      .book-option.selected:active {
+        box-shadow: 0 0 0 4px #91476035, 0 4px 12px #14253f35 !important;
+        border-color: #e5b95f;
       }
     }
 
@@ -1043,36 +1055,53 @@
 
     /* ================================================
        BOTÓN INVISIBLE DE IDIOMA (EDITABLE)
+       La posición horizontal sigue el ancho real del arte del footer,
+       por eso conserva la alineación en PC y celulares.
        ================================================ */
 .page-footer {
   --idioma-ancho: 80px;
-  --idioma-alto:45px;
-
-  --idioma-derecha: 3%;
-  --idioma-izquierda: 390px;
-
+  --idioma-alto: 45px;
+  --idioma-posicion-horizontal: 80%;
+  --idioma-posicion-escritorio: 390px;
   --idioma-abajo: 40%;
 }
 
 #languageHotspot {
   position: absolute;
   z-index: 30;
-
-  right: var(--idioma-derecha);
-  left: var(--idioma-izquierda);
-
+  left: var(--idioma-posicion-horizontal);
+  right: auto;
   bottom: var(--idioma-abajo);
-
   width: var(--idioma-ancho);
   height: var(--idioma-alto);
-
   padding: 0;
   margin: 0;
   border: 0;
   border-radius: 8px;
-  background: transparent;
+  background: transparent !important;
   opacity: 0;
   cursor: pointer;
+  outline: none !important;
+  box-shadow: none !important;
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+#languageHotspot:focus,
+#languageHotspot:focus-visible,
+#languageHotspot:active {
+  outline: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  -webkit-tap-highlight-color: transparent;
+}
+@media (min-width: 564px) {
+  #languageHotspot {
+    left: calc(50% - 281.5px + var(--idioma-posicion-escritorio));
+  }
 }
 
     body.is-scanning #languageHotspot {
@@ -1691,6 +1720,18 @@
       position: fixed;
     }
 
+    /* Evita el destello azul del botón invisible al tocarlo en móviles. */
+    #languageHotspot,
+    #languageHotspot:hover,
+    #languageHotspot:focus,
+    #languageHotspot:focus-visible,
+    #languageHotspot:active {
+      background: transparent !important;
+      outline: 0 !important;
+      box-shadow: none !important;
+      -webkit-tap-highlight-color: transparent !important;
+    }
+
   </style>
 </head>
 
@@ -2045,6 +2086,28 @@
     const hint = document.querySelector("#cameraHint");
 
     const SCAN_TIMEOUT_SECONDS = 10;
+
+    // Tiempo que permanece la tarjeta de reconocimiento antes de volver
+    // automáticamente a la pantalla principal mediante una recarga.
+    // Modificá este valor en segundos (15 = quince segundos).
+    const RESULT_AUTO_REFRESH_SECONDS = 15;
+    let resultAutoRefreshTimer = null;
+
+    function clearResultAutoRefresh() {
+      if (resultAutoRefreshTimer !== null) {
+        clearTimeout(resultAutoRefreshTimer);
+        resultAutoRefreshTimer = null;
+      }
+    }
+
+    function startResultAutoRefresh() {
+      clearResultAutoRefresh();
+      const delay = Math.max(0, Number(RESULT_AUTO_REFRESH_SECONDS) || 0) * 1000;
+      resultAutoRefreshTimer = setTimeout(() => {
+        window.location.reload();
+      }, delay);
+    }
+
     let scanCountdownInterval = null;
     let scanSecondsLeft = SCAN_TIMEOUT_SECONDS;
 
@@ -2341,6 +2404,17 @@
 
       playSound(soundSuccess);
 
+      // Vibración breve al reconocer un símbolo (Android y navegadores compatibles).
+      try {
+        if (typeof navigator.vibrate === "function") {
+          navigator.vibrate(35);
+        }
+      } catch (error) {
+        // La vibración no está disponible en todos los celulares, por ejemplo iPhone.
+      }
+
+      clearResultAutoRefresh();
+
       recognized = true;
       scanning = false;
       selectedTarget = item;
@@ -2384,6 +2458,10 @@
       againBtn.hidden = false;
 
       await stopCurrentScene();
+
+      // Si no se toca ninguna opción, recarga la app y libera los recursos
+      // de cámara para que el siguiente escaneo empiece desde cero.
+      startResultAutoRefresh();
 
     }
 
@@ -2466,6 +2544,8 @@
        27. BOTÓN COMENZAR A ESCANEAR
        ========================================================= */
     startBtn.addEventListener("click", async () => {
+
+      clearResultAutoRefresh();
 
       if (!skipNextScanSound) {
         playSound(soundScan);
@@ -2593,6 +2673,7 @@
        ========================================================= */
     backBtn.addEventListener("click", async () => {
 
+      clearResultAutoRefresh();
       playSound(soundBack);
 
       stopScanCountdown();
@@ -2635,6 +2716,7 @@
        ========================================================= */
     againBtn.addEventListener("click", async () => {
 
+      clearResultAutoRefresh();
       playSound(soundAgain);
 
       await stopCurrentScene();
@@ -2828,6 +2910,7 @@
        ========================================================= */
     openBtn.addEventListener("click", () => {
 
+      clearResultAutoRefresh();
       if (!selectedTarget) return;
 
       playSound(soundDiscover);
@@ -2981,6 +3064,51 @@
       });
 
     }
+
+    /* =========================================================
+       RECUPERACIÓN DEL ESCÁNER AL VOLVER A LA APP
+       Si el celular suspende la pestaña mientras la cámara está activa,
+       se reconstruye la escena MindAR al regresar al primer plano.
+       ========================================================= */
+    let resumeRecoveryInProgress = false;
+
+    async function recoverScannerAfterResume() {
+      if (
+        document.visibilityState !== "visible" ||
+        !scanning ||
+        recognized ||
+        resumeRecoveryInProgress
+      ) {
+        return;
+      }
+
+      resumeRecoveryInProgress = true;
+      const token = ++cycleToken;
+
+      try {
+        stopScanCountdown();
+        await stopCurrentScene();
+
+        if (document.visibilityState === "visible" && scanning && !recognized && token === cycleToken) {
+          status.textContent = tr("preparingCamera");
+          await startGroup(0, token);
+        }
+      } catch (error) {
+        console.warn("No se pudo recuperar automáticamente el escáner:", error);
+      } finally {
+        resumeRecoveryInProgress = false;
+      }
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") {
+        recoverScannerAfterResume();
+      }
+    });
+
+    window.addEventListener("pageshow", () => {
+      recoverScannerAfterResume();
+    });
 
     /* =========================================================
        CERRAR LA PÁGINA DEL PERSONAJE
